@@ -1,0 +1,22 @@
+server:
+  servlet:
+    context-path:
+  port: 8080
+---
+  spring:
+    profiles: juan
+    datasource:
+      url: jdbc:mariadb://localhost:13310/datacom
+      username: root
+      password: SALUD
+      driver-class-name: org.mariadb.jdbc.Driver
+    jpa:
+      show-sql: true
+      hibernate:
+        naming:
+          physical-strategy: org.hibernate.boot.model.naming.PhysicalNamingStrategyStandardImpl
+        ddl-auto: update
+      properties:
+        hibernate:
+          dialect: org.hibernate.dialect.MariaDB103Dialect
+  port: 8080
