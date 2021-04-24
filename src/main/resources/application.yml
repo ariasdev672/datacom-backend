@@ -1,7 +1,7 @@
 server:
   servlet:
     context-path:
-  port: 5000
+  port: ${PORT:28181}
 ---
   spring:
     profiles: juan
@@ -37,4 +37,3 @@ server:
       properties:
         hibernate:
           dialect: org.hibernate.dialect.MariaDB103Dialect
-  port: 5000
