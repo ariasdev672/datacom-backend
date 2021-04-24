@@ -4,10 +4,10 @@ import co.com.datacom.entity.Usuario;
 import co.com.datacom.service.CustomUserDetailService;
 import co.com.datacom.util.JwtUtil;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
-import org.springframework.security.core.context.SecurityContextHolder;
-import org.springframework.security.core.userdetails.UserDetails;
-import org.springframework.security.web.authentication.WebAuthenticationDetailsSource;
+//import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
+//import org.springframework.security.core.context.SecurityContextHolder;
+//import org.springframework.security.core.userdetails.UserDetails;
+//import org.springframework.security.web.authentication.WebAuthenticationDetailsSource;
 import org.springframework.stereotype.Component;
 import org.springframework.web.filter.OncePerRequestFilter;
 
@@ -17,9 +17,9 @@ import javax.servlet.http.HttpServletRequest;
 import javax.servlet.http.HttpServletResponse;
 import java.io.IOException;
 
-@Component
-public class JwtFilter extends OncePerRequestFilter {
-
+//@Component
+public class JwtFilter {
+/*
     @Autowired
     private JwtUtil jwtUtil;
 
@@ -41,13 +41,15 @@ public class JwtFilter extends OncePerRequestFilter {
 
         if (jwtUtil.validateToken(token,user)){
             UsernamePasswordAuthenticationToken usernamePasswordAuthenticationToken =
-                    new UsernamePasswordAuthenticationToken(user,null,user.getAuthorities());
+                    new UsernamePasswordAuthenticationToken(user,null,null);
             usernamePasswordAuthenticationToken
                     .setDetails(new WebAuthenticationDetailsSource().buildDetails(request));
             SecurityContextHolder.getContext().setAuthentication(usernamePasswordAuthenticationToken);
         }
 
     }
-        filterChain.doFilter(request, response);
+        filterChain.    doFilter(request, response);
     }
+    */
+
 }

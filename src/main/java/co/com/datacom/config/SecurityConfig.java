@@ -1,5 +1,5 @@
 package co.com.datacom.config;
-
+/*
 import co.com.datacom.filter.JwtFilter;
 import co.com.datacom.service.CustomUserDetailService;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -17,9 +17,9 @@ import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.security.web.authentication.UsernamePasswordAuthenticationFilter;
 
 
-@Configuration
-@EnableWebSecurity
-@EnableGlobalMethodSecurity(securedEnabled = true, prePostEnabled = true)
+//@Configuration
+//@EnableWebSecurity
+//@EnableGlobalMethodSecurity(securedEnabled = true, prePostEnabled = true)
 public class SecurityConfig extends WebSecurityConfigurerAdapter {
 
     @Autowired
@@ -43,9 +43,13 @@ public class SecurityConfig extends WebSecurityConfigurerAdapter {
 
     @Override
     protected void configure(HttpSecurity http) throws Exception {
-        http.csrf().disable().authorizeRequests().antMatchers("/authenticate").permitAll().anyRequest()
+       http.csrf().disable().authorizeRequests().antMatchers("/authenticate").permitAll().anyRequest()
                 .authenticated().and().exceptionHandling().and().sessionManagement()
                 .sessionCreationPolicy(SessionCreationPolicy.STATELESS);
         http.addFilterBefore(jwtFilter, UsernamePasswordAuthenticationFilter.class);
+        http.csrf().disable().authorizeRequests().antMatchers("/").permitAll().anyRequest();
+  //      http.authorizeRequests().antMatchers("/authenticate").permitAll()
+   //             .and().authorizeRequests().antMatchers("/**").authenticated().and().httpBasic();
     }
 }
+*/
