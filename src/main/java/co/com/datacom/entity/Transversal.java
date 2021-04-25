@@ -1,9 +1,18 @@
 package co.com.datacom.entity;
 
-import lombok.*;
-import lombok.experimental.SuperBuilder;
+import javax.persistence.Column;
+import javax.persistence.GeneratedValue;
+import javax.persistence.GenerationType;
+import javax.persistence.Id;
+import javax.persistence.MappedSuperclass;
+import javax.persistence.PrePersist;
+import javax.persistence.PreUpdate;
 
-import javax.persistence.*;
+import lombok.AllArgsConstructor;
+import lombok.Getter;
+import lombok.NoArgsConstructor;
+import lombok.Setter;
+import lombok.experimental.SuperBuilder;
 
 @Getter
 @Setter
@@ -27,10 +36,23 @@ public class Transversal {
     private String usuarioCreacion;
 
     @Column(name = "fecha_actualizacion")
-    private String fecha_actualizacion;
+    private String fechaActualizacion;
 
     @Column(name = "usuario_actualizacion")
     private String usuarioActualizacion;
+    
+    @PrePersist
+    public void prePersist() {
+    	this.fechaCreacion = "2021-04-25";
+    	this.usuarioCreacion = "enarvaezo";
+    	this.estado = true;
+    }
+    
+    @PreUpdate
+    public void preUpdate() {
+    	this.fechaActualizacion = "2021-04-26";
+    	this.usuarioActualizacion = "enarvaezo";
+    }
 
 
 

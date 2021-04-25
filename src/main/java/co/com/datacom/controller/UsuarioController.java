@@ -33,6 +33,7 @@ public class UsuarioController {
     @PostMapping("/authenticate")
     public String generateToken(@RequestBody AuthRequest authRequest) throws Exception{
       System.out.println("Hola Mundo");
+      System.out.println("Usuario que llega: " + authRequest.getUserName());
       try {
        //   authenticationManager.authenticate(
          //         new UsernamePasswordAuthenticationToken(authRequest.getUserName(),authRequest.getPassword())
@@ -42,6 +43,6 @@ public class UsuarioController {
       }
      Usuario usuario =  usuarioRepository.findByUserName(authRequest.getUserName()).orElse(null);
      // return jwtUtil.generateToken(authRequest.getUserName());
-        return "Hola mundo";
+        return usuario.getUserName();
     }
 }
