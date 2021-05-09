@@ -1,25 +1,22 @@
 server:
   servlet:
     context-path:
-  port: ${PORT:28181}
- 
----
- 
-  spring:
-    datasource:
-      url: jdbc:mariadb://un0jueuv2mam78uv.cbetxkdyhwsb.us-east-1.rds.amazonaws.com:3306/sx996k2irzqw3n9f
-      username: i6h2g9qu61mrj30q
-      password: k6iby82krueekx5l
-      driver-class-name: org.mariadb.jdbc.Driver
-    jpa:
-      show-sql: true
+  port: ${PORT:28181} 
+spring:
+  datasource:
+    url: jdbc:mariadb://un0jueuv2mam78uv.cbetxkdyhwsb.us-east-1.rds.amazonaws.com:3306/sx996k2irzqw3n9f
+    username: i6h2g9qu61mrj30q
+    password: k6iby82krueekx5l
+    driver-class-name: org.mariadb.jdbc.Driver
+  jpa:
+    show-sql: true
+    hibernate:
+      naming:
+        physical-strategy: org.hibernate.boot.model.naming.PhysicalNamingStrategyStandardImpl
+      ddl-auto: update
+    properties:
       hibernate:
-        naming:
-          physical-strategy: org.hibernate.boot.model.naming.PhysicalNamingStrategyStandardImpl
-        ddl-auto: update
-      properties:
-        hibernate:
-          dialect: org.hibernate.dialect.MariaDB103Dialect
+        dialect: org.hibernate.dialect.MariaDB103Dialect
 ---
 
   spring:
