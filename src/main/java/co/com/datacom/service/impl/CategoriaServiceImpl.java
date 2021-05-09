@@ -23,7 +23,7 @@ public class CategoriaServiceImpl implements ICategoriaService {
 
 	@Override
 	public List<Categoria> listar() throws Exception {
-		return repository.findAll();
+		return repository.findAllByOrderByIdDesc();
 	}
 
 	@Override
