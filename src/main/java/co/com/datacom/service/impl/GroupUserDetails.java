@@ -1,4 +1,4 @@
-package co.com.datacom.service;
+package co.com.datacom.service.impl;
 
 import co.com.datacom.entity.Usuario;
 //import org.springframework.security.core.GrantedAuthority;

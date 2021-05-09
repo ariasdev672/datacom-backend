@@ -1,7 +1,7 @@
 package co.com.datacom.config;
 /*
 import co.com.datacom.filter.JwtFilter;
-import co.com.datacom.service.CustomUserDetailService;
+import co.com.datacom.service.impl.CustomUserDetailService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;

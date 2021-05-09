@@ -3,6 +3,7 @@ server:
     context-path:
   port: ${PORT:28181}
 ---
+
   spring:
     profiles: juan
     datasource:
@@ -19,7 +20,7 @@ server:
       properties:
         hibernate:
           dialect: org.hibernate.dialect.MariaDB103Dialect
-  port: 8080
+
 ---
   spring:
     profiles: stapp
