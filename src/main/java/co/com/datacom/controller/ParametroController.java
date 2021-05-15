@@ -5,11 +5,14 @@ package co.com.datacom.controller;
 import co.com.datacom.entity.Parametro;
 import co.com.datacom.service.ParametroService;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.data.repository.query.Param;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
+import java.util.ArrayList;
+import java.util.List;
 import java.util.Optional;
 
 @RestController
@@ -56,6 +59,18 @@ public class ParametroController {
 
         return ResponseEntity.status(HttpStatus.CREATED).body(parametroService.guardar(parametroDB));
 
+    }
+
+    @GetMapping(value = "/{codigo}", produces = MediaType.APPLICATION_JSON_VALUE)
+    public ResponseEntity<List<Parametro>> listaParametroPorCategoria(@Param("codigo")List<String> codigos){
+        List<Parametro> listaParametroPorCategoria = new ArrayList<Parametro>();
+        try {
+            listaParametroPorCategoria = parametroService.findByCategoria(codigos);
+        } catch (Exception exception){
+
+            return new ResponseEntity<List<Parametro>>(listaParametroPorCategoria, HttpStatus.INTERNAL_SERVER_ERROR);
+        }
+        return new ResponseEntity<>(listaParametroPorCategoria, HttpStatus.OK);
     }
 
 }
