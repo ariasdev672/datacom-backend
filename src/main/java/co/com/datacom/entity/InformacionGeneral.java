@@ -6,9 +6,7 @@ import lombok.NoArgsConstructor;
 import lombok.Setter;
 import lombok.experimental.SuperBuilder;
 
-import javax.persistence.Column;
-import javax.persistence.Entity;
-import javax.persistence.Table;
+import javax.persistence.*;
 import java.io.Serializable;
 import java.util.Date;
 
@@ -21,6 +19,9 @@ import java.util.Date;
 @SuperBuilder
 
 public class InformacionGeneral  extends Transversal implements Serializable {
+    @OneToOne
+    @JoinColumn(name = "id_municipio", referencedColumnName = "id", nullable = true)
+    private Municipio municipio;
 @Column(name = "region")
 private String region;
 @Column(name = "extension")

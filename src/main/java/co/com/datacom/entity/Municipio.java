@@ -27,7 +27,6 @@ public class Municipio  extends Transversal implements Serializable {
     @ManyToOne
     @JoinColumn(name="departamento_id", nullable=false)
     private Departamento departamento;
-    @OneToOne
-    @JoinColumn(name = "id_informacion_general", referencedColumnName = "id", nullable = true)
+    @OneToOne(mappedBy = "municipio")
     private InformacionGeneral informacionGeneral;
 }
