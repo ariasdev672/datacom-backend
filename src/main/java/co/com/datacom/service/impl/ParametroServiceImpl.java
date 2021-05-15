@@ -29,4 +29,9 @@ public class ParametroServiceImpl implements ParametroService {
     public Optional<Parametro> listarPorId(Long id) throws Exception {
         return parametroRepository.findById(id);
     }
+
+    @Override
+    public List<Parametro> findByCategoria(List<String> codigos) {
+        return parametroRepository.finByCategoria_Id(codigos);
+    }
 }
