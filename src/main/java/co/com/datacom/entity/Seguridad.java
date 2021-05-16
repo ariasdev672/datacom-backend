@@ -6,13 +6,13 @@ import javax.persistence.Entity;
 import javax.persistence.Table;
 import java.io.Serializable;
 
-@Entity
+/*@Entity
 @Table(name = "seguridad")
 @Getter
 @Setter
 @AllArgsConstructor
 @NoArgsConstructor
 @Builder
-@ToString
+@ToString*/
 public class Seguridad extends Transversal implements Serializable {
 }

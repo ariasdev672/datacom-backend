@@ -1,6 +1,7 @@
 package co.com.datacom.entity;
 
 import lombok.*;
+import lombok.experimental.SuperBuilder;
 
 import javax.persistence.Column;
 import javax.persistence.Entity;
@@ -13,13 +14,13 @@ import java.io.Serializable;
 @Setter
 @AllArgsConstructor
 @NoArgsConstructor
-@Builder
+@SuperBuilder
 @ToString
 public class PoblacionPorRangoDeEdad extends Transversal implements Serializable {
 
     @Column(name = "de_0_a_4_anos")
     private Integer de0A4Anos;
-    @Column(name = "de_5 a_9_anos")
+    @Column(name = "de_5_a_9_anos")
     private Integer de5A9Anos;
     @Column(name = "de_10_a_14_anos")
     private Integer de10A14Anos;

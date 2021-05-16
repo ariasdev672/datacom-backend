@@ -9,14 +9,14 @@ import javax.persistence.Table;
 import java.io.Serializable;
 
 
-@Entity
+/*@Entity
 @Table(name = "educacion")
 @Getter
 @Setter
 @NoArgsConstructor
 @AllArgsConstructor
 @SuperBuilder
-@ToString
+@ToString*/
 public class Educacion  extends Transversal implements Serializable {
 
 
