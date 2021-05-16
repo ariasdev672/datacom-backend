@@ -1,0 +1,32 @@
+package co.com.datacom.entity;
+
+import lombok.*;
+import lombok.experimental.SuperBuilder;
+
+import javax.persistence.Column;
+import javax.persistence.Entity;
+import javax.persistence.Table;
+import java.io.Serializable;
+
+@Entity
+@Table(name = "vivienda")
+@Getter
+@Setter
+@AllArgsConstructor
+@NoArgsConstructor
+@SuperBuilder
+@ToString
+public class Vivienda  extends Transversal implements Serializable {
+    @Column(name = "numero_de_vivienda_urbanas")
+    private Integer numeroDeViviendasUrbanas;
+    @Column(name = "numero_de_vivienda_rurales")
+    private Integer numeroDeViviendasRurales;
+    @Column(name = "numero_de_hogares_urbanos")
+    private Integer numeroDeHogaresUrbanos;
+    @Column(name = "numero_de_hogares_rurales")
+    private Integer numeroDeHogaresRurales;
+    @Column(name = "deficit_cuantitativo")
+    private Double deficitCuantitativo;
+    @Column(name = "deficit_cualitativo")
+    private Double deficitCualitativo;
+}

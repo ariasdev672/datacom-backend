@@ -1,0 +1,82 @@
+package co.com.datacom.controller;
+
+
+import co.com.datacom.entity.InformacionGeneral;
+import co.com.datacom.entity.Municipio;
+import co.com.datacom.service.InformacionGeneralService;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.MediaType;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.*;
+
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Optional;
+
+@RestController
+@RequestMapping(value = "/informacion_general")
+public class InformacionGeneralController {
+
+    @Autowired
+    private InformacionGeneralService informacionGeneralService;
+
+    @GetMapping(value ="/", produces = MediaType.APPLICATION_JSON_VALUE)
+    public ResponseEntity<?> listar() throws Exception {
+        return ResponseEntity.ok().body(this.informacionGeneralService.listar());
+    }
+
+    @GetMapping(value ="/{id}", produces = MediaType.APPLICATION_JSON_VALUE)
+    public ResponseEntity<?> listarPorId(@PathVariable("id") Long id) throws Exception {
+        Optional<InformacionGeneral> oParametro = this.informacionGeneralService.listarPorId(id);
+        if(oParametro.isPresent()) {
+            return ResponseEntity.ok().body(oParametro.get());
+        }
+        return ResponseEntity.notFound().build();
+    }
+
+    @PostMapping(value = "/", consumes = MediaType.APPLICATION_JSON_VALUE, produces = MediaType.APPLICATION_JSON_VALUE)
+    public ResponseEntity<Long> registrar(@RequestBody InformacionGeneral informacionGeneral) throws Exception {
+        Long informacionGeneralID = this.informacionGeneralService.guardar(informacionGeneral);
+        return ResponseEntity.status(HttpStatus.CREATED).body(informacionGeneralID);
+    }
+
+    @PutMapping(value = "/{id}", consumes = MediaType.APPLICATION_JSON_VALUE, produces = MediaType.APPLICATION_JSON_VALUE)
+    public ResponseEntity<?> modificar(@RequestBody InformacionGeneral informacionGeneral, @PathVariable("id") Long id) throws Exception {
+
+        Optional<InformacionGeneral> oInformacionGeneral = this.informacionGeneralService.listarPorId(id);
+
+        if(!oInformacionGeneral.isPresent()) {
+            return ResponseEntity.notFound().build();
+        }
+
+        InformacionGeneral informacionGeneralDTO = oInformacionGeneral.get();
+        informacionGeneralDTO.setEstado(informacionGeneral.getEstado());
+        informacionGeneralDTO.setAltitud(informacionGeneral.getAltitud());
+        informacionGeneralDTO.setCategoria(informacionGeneral.getCategoria());
+        informacionGeneralDTO.setDensidad(informacionGeneral.getDensidad());
+        informacionGeneralDTO.setComposicion(informacionGeneral.getComposicion());
+        informacionGeneralDTO.setEmblema(informacionGeneral.getEmblema());
+        informacionGeneralDTO.setExtension(informacionGeneral.getExtension());
+        informacionGeneralDTO.setFechaFundacion(informacionGeneral.getFechaFundacion());
+        informacionGeneralDTO.setLimiteNorte(informacionGeneral.getLimiteNorte());
+        informacionGeneralDTO.setLimiteOriente(informacionGeneral.getLimiteOriente());
+        informacionGeneralDTO.setLimiteSur(informacionGeneral.getLimiteSur());
+        informacionGeneralDTO.setLimiteOccidente(informacionGeneral.getLimiteOccidente());
+        informacionGeneralDTO.setMunicipio(informacionGeneral.getMunicipio());
+        informacionGeneralDTO.setGentilicio(informacionGeneral.getGentilicio());
+        informacionGeneralDTO.setNoAfro(informacionGeneral.getNoAfro());
+        informacionGeneralDTO.setNoHombres(informacionGeneral.getNoHombres());
+        informacionGeneralDTO.setNoIndigenas(informacionGeneral.getNoIndigenas());
+        informacionGeneralDTO.setNoMujeres(informacionGeneral.getNoMujeres());
+        informacionGeneralDTO.setPersonajeRepresentativo(informacionGeneral.getPersonajeRepresentativo());
+        informacionGeneralDTO.setPoblacionRural(informacionGeneral.getPoblacionRural());
+        informacionGeneralDTO.setRegion(informacionGeneral.getRegion());
+        informacionGeneralDTO.setTasaFecundidad(informacionGeneral.getTasaFecundidad());
+        informacionGeneralDTO.setTasaNatalidad(informacionGeneral.getTasaNatalidad());
+        informacionGeneralDTO.setPoblacionUrbana(informacionGeneral.getPoblacionUrbana());
+
+        return ResponseEntity.status(HttpStatus.CREATED).body(informacionGeneralService.guardar(informacionGeneralDTO));
+    }
+
+}
