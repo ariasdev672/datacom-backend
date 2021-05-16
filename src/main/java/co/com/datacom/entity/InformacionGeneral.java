@@ -40,8 +40,8 @@ private String composicion;
 private String gentilicio;
 @Column(name = "altitud")
 private String altitud;
-@Column(name = "fecha_funcion")
-private Date fechaFuncion;
+@Column(name = "fecha_fundacion")
+private Date fechaFundacion;
 @Column(name = "categoria")
 private String categoria;
 @Column(name = "emblema")
