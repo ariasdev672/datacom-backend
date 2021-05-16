@@ -1,7 +1,9 @@
 package co.com.datacom.controller;
 
 
+import co.com.datacom.entity.Departamento;
 import co.com.datacom.entity.Pais;
+import co.com.datacom.service.DepartamentoService;
 import co.com.datacom.service.PaisService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
@@ -9,6 +11,8 @@ import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
+import java.util.ArrayList;
+import java.util.List;
 import java.util.Optional;
 
 @RestController
@@ -16,6 +20,9 @@ import java.util.Optional;
 public class PaisController {
     @Autowired
     private PaisService paisService;
+    
+    @Autowired
+    private DepartamentoService departamentoService;
 
     @GetMapping(value ="/", produces = MediaType.APPLICATION_JSON_VALUE)
     public ResponseEntity<?> listar() throws Exception {
@@ -29,6 +36,19 @@ public class PaisController {
             return ResponseEntity.ok().body(oParametro.get());
         }
         return ResponseEntity.notFound().build();
+    }
+    
+    @GetMapping(value="/{id}/departamentos", produces= MediaType.APPLICATION_JSON_VALUE)
+    public ResponseEntity<List<Departamento>> listarPorPais(@PathVariable("id") Long paisID) {
+        List<Departamento> departamentos = new ArrayList<>();
+        try {
+            departamentos= departamentoService.listarPorIdPais(paisID);
+        } catch (Exception e) {
+            System.out.println("error-->"+e.getMessage());
+            return new ResponseEntity<List<Departamento>>(departamentos, HttpStatus.INTERNAL_SERVER_ERROR);
+
+        }
+        return new ResponseEntity<List<Departamento>>(departamentos, HttpStatus.OK);
     }
 
     @PostMapping(value = "/", consumes = MediaType.APPLICATION_JSON_VALUE, produces = MediaType.APPLICATION_JSON_VALUE)
