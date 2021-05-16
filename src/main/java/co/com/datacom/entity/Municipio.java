@@ -5,6 +5,7 @@ import lombok.experimental.SuperBuilder;
 
 import javax.persistence.*;
 import java.io.Serializable;
+import java.util.List;
 
 
 @Entity
@@ -29,4 +30,6 @@ public class Municipio  extends Transversal implements Serializable {
     private Departamento departamento;
     @OneToOne(mappedBy = "municipio")
     private InformacionGeneral informacionGeneral;
+    @OneToMany(mappedBy = "municipioPoblacion")
+    private List<PoblacionPorRangoDeEdad> poblacionPorRangoDeEdads;
 }

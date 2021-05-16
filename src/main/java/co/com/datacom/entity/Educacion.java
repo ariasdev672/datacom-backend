@@ -4,20 +4,44 @@ package co.com.datacom.entity;
 import lombok.*;
 import lombok.experimental.SuperBuilder;
 
+import javax.persistence.Column;
 import javax.persistence.Entity;
 import javax.persistence.Table;
 import java.io.Serializable;
 
 
-/*@Entity
+@Entity
 @Table(name = "educacion")
 @Getter
 @Setter
 @NoArgsConstructor
 @AllArgsConstructor
 @SuperBuilder
-@ToString*/
+@ToString
 public class Educacion  extends Transversal implements Serializable {
+
+@Column(name = "ano")
+private String ano;
+@Column(name = "cobertura_neta_transicion")
+private Double coberturaNetaTransicion;
+@Column(name = "cobertura_neta_basica_primaria")
+private Double coberturaNetaBasicaPrimaria;
+@Column(name = "cobertura_neta_basica_secundaria")
+private Double coberturaNetaBasicaSecundaria;
+@Column(name = "cobertura_neta_educacion_media")
+private Double coberturaNetaEducacionMedia;
+@Column(name = "cobertura_neta_total")
+private Double coberturaNetaTotal;
+@Column(name = "cobertura_bruta_transicion")
+private Double coberturaBrutaTransicion;
+@Column(name = "cobertura_bruta_basica_primaria")
+private Double coberturaBrutaBasicaPrimaria;
+@Column(name = "cobertura_bruta_basica_secundaria")
+private Double coberturaBrutaBasicaSecundaria;
+@Column(name = "cobertura_bruta_educacion_media")
+private Double coberturaBrutaEducacionMedia;
+@Column(name = "cobertura_bruta_total")
+private Double coberturaBrutaTotal;
 
 
 }

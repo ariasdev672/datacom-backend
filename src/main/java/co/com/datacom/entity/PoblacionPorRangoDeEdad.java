@@ -3,9 +3,7 @@ package co.com.datacom.entity;
 import lombok.*;
 import lombok.experimental.SuperBuilder;
 
-import javax.persistence.Column;
-import javax.persistence.Entity;
-import javax.persistence.Table;
+import javax.persistence.*;
 import java.io.Serializable;
 
 @Entity
@@ -17,7 +15,8 @@ import java.io.Serializable;
 @SuperBuilder
 @ToString
 public class PoblacionPorRangoDeEdad extends Transversal implements Serializable {
-
+    @Column(name = "ano")
+    private String ano;
     @Column(name = "de_0_a_4_anos")
     private Integer de0A4Anos;
     @Column(name = "de_5_a_9_anos")
@@ -35,7 +34,7 @@ public class PoblacionPorRangoDeEdad extends Transversal implements Serializable
     @Column(name = "de_35_a_39_anos")
     private Integer de35A39Anos;
     @Column(name = "de_40_a_44_anos")
-    private Integer de40A39Anos;
+    private Integer de40A44Anos;
     @Column(name = "de_45_a_49_anos")
     private Integer de45A49Anos;
     @Column(name = "de_50_a_54_anos")
@@ -52,5 +51,8 @@ public class PoblacionPorRangoDeEdad extends Transversal implements Serializable
     private Integer de75A79Anos;
     @Column(name = "mayor_a_80_anos")
     private Integer mayorA80Anos;
+    @ManyToOne
+    @JoinColumn(name = "municipio_id")
+    private Municipio municipioPoblacion;
 
 }

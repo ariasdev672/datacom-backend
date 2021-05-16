@@ -60,7 +60,7 @@ public class MunicipioController {
 
     }
 
-    @GetMapping(value="/{idDepartamento}", produces= MediaType.APPLICATION_JSON_VALUE)
+    @GetMapping(value="/departamento/{idDepartamento}", produces= MediaType.APPLICATION_JSON_VALUE)
     public ResponseEntity<List<Municipio>> listarPorDepartamento(@PathVariable("idDepartamento") Long idDepartamento) {
         List<Municipio> municipios = new ArrayList<>();
         try {
