@@ -63,7 +63,7 @@ public class InformacionGeneralController {
         informacionGeneralDTO.setLimiteOriente(informacionGeneral.getLimiteOriente());
         informacionGeneralDTO.setLimiteSur(informacionGeneral.getLimiteSur());
         informacionGeneralDTO.setLimiteOccidente(informacionGeneral.getLimiteOccidente());
-        informacionGeneralDTO.setMunicipio(informacionGeneral.getMunicipio());
+//        informacionGeneralDTO.setMunicipio(informacionGeneral.getMunicipio());
         informacionGeneralDTO.setGentilicio(informacionGeneral.getGentilicio());
         informacionGeneralDTO.setNoAfro(informacionGeneral.getNoAfro());
         informacionGeneralDTO.setNoHombres(informacionGeneral.getNoHombres());

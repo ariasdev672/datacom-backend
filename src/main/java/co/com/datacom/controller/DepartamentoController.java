@@ -38,7 +38,7 @@ public class DepartamentoController {
             return ResponseEntity.ok().body(oParametro.get());
         }
         return ResponseEntity.notFound().build();
-    }
+    }   
     
     @GetMapping(value="/{id}/municipios", produces= MediaType.APPLICATION_JSON_VALUE)
     public ResponseEntity<List<Municipio>> listarMunicipios(@PathVariable("id") Long departamentoID) {
