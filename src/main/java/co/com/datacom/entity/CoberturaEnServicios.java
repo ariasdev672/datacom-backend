@@ -3,9 +3,7 @@ package co.com.datacom.entity;
 import lombok.*;
 import lombok.experimental.SuperBuilder;
 
-import javax.persistence.Column;
-import javax.persistence.Entity;
-import javax.persistence.Table;
+import javax.persistence.*;
 import java.io.Serializable;
 
 @Entity
@@ -17,6 +15,9 @@ import java.io.Serializable;
 @SuperBuilder
 @ToString
 public class CoberturaEnServicios extends  Transversal implements Serializable {
+    @ManyToOne
+    @JoinColumn(name = "municipio_id")
+    private Municipio municipioCoberturaServicio;
     @Column(name = "ano")
     private String ano;
     @Column(name = "cobertura_eneria_electrica")
