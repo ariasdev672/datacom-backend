@@ -37,13 +37,14 @@ public class InformacionGeneralController {
 
     @PostMapping(value = "/", consumes = MediaType.APPLICATION_JSON_VALUE, produces = MediaType.APPLICATION_JSON_VALUE)
     public ResponseEntity<Long> registrar(@RequestBody InformacionGeneral informacionGeneral) throws Exception {
+        System.out.println("guardar "+informacionGeneral.getMunicipio().getId());
         Long informacionGeneralID = this.informacionGeneralService.guardar(informacionGeneral);
         return ResponseEntity.status(HttpStatus.CREATED).body(informacionGeneralID);
     }
 
     @PutMapping(value = "/{id}", consumes = MediaType.APPLICATION_JSON_VALUE, produces = MediaType.APPLICATION_JSON_VALUE)
     public ResponseEntity<?> modificar(@RequestBody InformacionGeneral informacionGeneral, @PathVariable("id") Long id) throws Exception {
-
+        System.out.println("actualizar "+informacionGeneral.toString());
         Optional<InformacionGeneral> oInformacionGeneral = this.informacionGeneralService.listarPorId(id);
 
         if(!oInformacionGeneral.isPresent()) {

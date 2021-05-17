@@ -18,6 +18,24 @@ import java.security.PrivateKey;
 @SuperBuilder
 @ToString
 public class CalidadDeVida extends Transversal implements Serializable {
+    @Column(name = "ano")
+    private String ano;
     @Column(name = "ipm_urbana")
     private Double ipmUrbana;
+    @Column(name = "ipm_rural")
+    private Double ipmRural;
+    @Column(name = "ipm_total")
+    private Double ipmTotal;
+    @Column(name = "nbi_urbano")
+    private Double nbi_urbano;
+    @Column(name = "nbi_rural")
+    private Double nbi_rural;
+    @Column(name = "pcm")
+    private Double pcm;
+    @Column(name = "pcm_urbano")
+    private Double pcmUrbano;
+    @Column(name = "pcmRural")
+    private Double pcmRural;
+
+
 }
