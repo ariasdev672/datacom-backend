@@ -4,9 +4,7 @@ package co.com.datacom.entity;
 import lombok.*;
 import lombok.experimental.SuperBuilder;
 
-import javax.persistence.Column;
-import javax.persistence.Entity;
-import javax.persistence.Table;
+import javax.persistence.*;
 import java.io.Serializable;
 
 
@@ -18,30 +16,41 @@ import java.io.Serializable;
 @AllArgsConstructor
 @SuperBuilder
 @ToString
-public class Educacion  extends Transversal implements Serializable {
+public class Educacion extends Transversal implements Serializable {
 
-@Column(name = "ano")
-private String ano;
-@Column(name = "cobertura_neta_transicion")
-private Double coberturaNetaTransicion;
-@Column(name = "cobertura_neta_basica_primaria")
-private Double coberturaNetaBasicaPrimaria;
-@Column(name = "cobertura_neta_basica_secundaria")
-private Double coberturaNetaBasicaSecundaria;
-@Column(name = "cobertura_neta_educacion_media")
-private Double coberturaNetaEducacionMedia;
-@Column(name = "cobertura_neta_total")
-private Double coberturaNetaTotal;
-@Column(name = "cobertura_bruta_transicion")
-private Double coberturaBrutaTransicion;
-@Column(name = "cobertura_bruta_basica_primaria")
-private Double coberturaBrutaBasicaPrimaria;
-@Column(name = "cobertura_bruta_basica_secundaria")
-private Double coberturaBrutaBasicaSecundaria;
-@Column(name = "cobertura_bruta_educacion_media")
-private Double coberturaBrutaEducacionMedia;
-@Column(name = "cobertura_bruta_total")
-private Double coberturaBrutaTotal;
-
-
+    @Column(name = "ano")
+    private String ano;
+    @Column(name = "cobertura_neta_transicion")
+    private Double coberturaNetaTransicion;
+    @Column(name = "cobertura_neta_basica_primaria")
+    private Double coberturaNetaBasicaPrimaria;
+    @Column(name = "cobertura_neta_basica_secundaria")
+    private Double coberturaNetaBasicaSecundaria;
+    @Column(name = "cobertura_neta_educacion_media")
+    private Double coberturaNetaEducacionMedia;
+    @Column(name = "cobertura_neta_total")
+    private Double coberturaNetaTotal;
+    @Column(name = "cobertura_bruta_transicion")
+    private Double coberturaBrutaTransicion;
+    @Column(name = "cobertura_bruta_basica_primaria")
+    private Double coberturaBrutaBasicaPrimaria;
+    @Column(name = "cobertura_bruta_basica_secundaria")
+    private Double coberturaBrutaBasicaSecundaria;
+    @Column(name = "cobertura_bruta_educacion_media")
+    private Double coberturaBrutaEducacionMedia;
+    @Column(name = "cobertura_bruta_total")
+    private Double coberturaBrutaTotal;
+    @Column(name = "tasa_de_analfabetismo")
+    private Double tasaDeAnalfabestismo;
+    @Column(name = "tasa_de_analfabetismo_urbano")
+    private Double tasaDeAnalfabestismoUrbano;
+    @Column(name = "tasa_de_analfabetismo_rural")
+    private Double tasaDeAnalfabestismoRural;
+    @Column(name = "puntaje_promedio_saber_matematica")
+    private Double puntajePromedioSaberMatematica;
+    @Column(name = "puntaje_promedio_saber_lectura")
+    private Double puntajePromedioSaberLectura;
+    @ManyToOne
+    @JoinColumn(name = "municipio_id")
+    private Municipio municipioEducacion;
 }

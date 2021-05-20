@@ -41,7 +41,6 @@ public class CalidadDeVida extends Transversal implements Serializable {
     private Double pcmUrbano;
     @Column(name = "pcmRural")
     private Double pcmRural;
-    @JsonProperty(access = JsonProperty.Access.WRITE_ONLY)
     @ManyToOne
     @JoinColumn(name = "municipio_id")
     private Municipio municipio;

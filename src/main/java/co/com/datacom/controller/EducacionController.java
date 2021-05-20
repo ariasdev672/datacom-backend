@@ -19,15 +19,15 @@ public class EducacionController {
     @Autowired
     private EducacionService educacionService;
 
-    @GetMapping(value ="/", produces = MediaType.APPLICATION_JSON_VALUE)
+    @GetMapping(value = "/", produces = MediaType.APPLICATION_JSON_VALUE)
     public ResponseEntity<?> listar() throws Exception {
         return ResponseEntity.ok().body(this.educacionService.listar());
     }
 
-    @GetMapping(value ="/{id}", produces = MediaType.APPLICATION_JSON_VALUE)
+    @GetMapping(value = "/{id}", produces = MediaType.APPLICATION_JSON_VALUE)
     public ResponseEntity<?> listarPorId(@PathVariable("id") Long id) throws Exception {
         Optional<Educacion> oParametro = this.educacionService.listarPorId(id);
-        if(oParametro.isPresent()) {
+        if (oParametro.isPresent()) {
             return ResponseEntity.ok().body(oParametro.get());
         }
         return ResponseEntity.notFound().build();
@@ -44,7 +44,7 @@ public class EducacionController {
 
         Optional<Educacion> oParametro = this.educacionService.listarPorId(id);
 
-        if(!oParametro.isPresent()) {
+        if (!oParametro.isPresent()) {
             return ResponseEntity.notFound().build();
         }
         Educacion educacionDB = oParametro.get();
@@ -59,6 +59,11 @@ public class EducacionController {
         educacionDB.setCoberturaNetaTotal(educacion.getCoberturaNetaTotal());
         educacionDB.setCoberturaBrutaTransicion(educacion.getCoberturaBrutaTransicion());
         educacionDB.setCoberturaNetaTransicion(educacion.getCoberturaNetaTransicion());
+        educacionDB.setTasaDeAnalfabestismo(educacion.getTasaDeAnalfabestismo());
+        educacionDB.setTasaDeAnalfabestismoUrbano(educacion.getTasaDeAnalfabestismoUrbano());
+        educacionDB.setTasaDeAnalfabestismoRural(educacion.getTasaDeAnalfabestismoRural());
+        educacionDB.setPuntajePromedioSaberLectura(educacion.getPuntajePromedioSaberLectura());
+        educacionDB.setPuntajePromedioSaberMatematica(educacion.getPuntajePromedioSaberMatematica());
         return ResponseEntity.status(HttpStatus.CREATED).body(educacionService.guardar(educacionDB));
 
     }
