@@ -1,6 +1,7 @@
 package co.com.datacom.entity;
 
 import lombok.*;
+import lombok.experimental.SuperBuilder;
 import lombok.extern.apachecommons.CommonsLog;
 
 import javax.persistence.*;
@@ -13,7 +14,7 @@ import java.io.Serializable;
 @Setter
 @NoArgsConstructor
 @AllArgsConstructor
-@Builder
+@SuperBuilder
 public class InfraestructuraPublica extends Transversal implements Serializable {
 
     @OneToOne

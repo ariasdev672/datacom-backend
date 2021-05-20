@@ -3,9 +3,7 @@ package co.com.datacom.entity;
 import lombok.*;
 import lombok.experimental.SuperBuilder;
 
-import javax.persistence.Column;
-import javax.persistence.Entity;
-import javax.persistence.Table;
+import javax.persistence.*;
 import java.io.Serializable;
 
 @Entity
@@ -29,4 +27,7 @@ public class Vivienda  extends Transversal implements Serializable {
     private Double deficitCuantitativo;
     @Column(name = "deficit_cualitativo")
     private Double deficitCualitativo;
+    @ManyToOne
+    @JoinColumn(name = "municipio_id")
+    private Municipio municipioVivienda;
 }

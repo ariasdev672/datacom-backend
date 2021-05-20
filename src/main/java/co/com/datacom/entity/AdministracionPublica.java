@@ -6,9 +6,7 @@ import lombok.NoArgsConstructor;
 import lombok.Setter;
 import lombok.experimental.SuperBuilder;
 
-import javax.persistence.Column;
-import javax.persistence.JoinColumn;
-import javax.persistence.OneToOne;
+import javax.persistence.*;
 import java.io.Serializable;
 
 @Getter
@@ -16,6 +14,8 @@ import java.io.Serializable;
 @NoArgsConstructor
 @AllArgsConstructor
 @SuperBuilder
+@Entity
+@Table(name = "administracion_publica")
 public class AdministracionPublica extends Transversal implements Serializable {
 
     @OneToOne
@@ -25,4 +25,7 @@ public class AdministracionPublica extends Transversal implements Serializable {
     private String telefono;
     @Column(name = "correo")
     private String correo;
+    @ManyToOne
+    @JoinColumn(name = "id_municipio_administracion")
+    private Municipio administracionPublicaMunicipio;
 }

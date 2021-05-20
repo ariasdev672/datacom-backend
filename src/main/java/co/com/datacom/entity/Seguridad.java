@@ -1,9 +1,9 @@
 package co.com.datacom.entity;
 
 import lombok.*;
-import javax.persistence.Column;
-import javax.persistence.Entity;
-import javax.persistence.Table;
+import lombok.experimental.SuperBuilder;
+
+import javax.persistence.*;
 import java.io.Serializable;
 
 @Entity
@@ -12,7 +12,7 @@ import java.io.Serializable;
 @Setter
 @AllArgsConstructor
 @NoArgsConstructor
-@Builder
+@SuperBuilder
 @ToString
 public class Seguridad extends Transversal implements Serializable {
     @Column(name = "ano")
@@ -25,5 +25,7 @@ public class Seguridad extends Transversal implements Serializable {
     private Double poblacionVictimaDelConflicto;
     @Column(name = "otros_delitos")
     private Double otrosDelitos;
-
+    @ManyToOne
+    @JoinColumn(name = "municipio_id")
+    private Municipio municipioSeguridad;
 }

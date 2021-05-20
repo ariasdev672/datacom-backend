@@ -4,9 +4,7 @@ package co.com.datacom.entity;
 import lombok.*;
 import lombok.experimental.SuperBuilder;
 
-import javax.persistence.Column;
-import javax.persistence.Entity;
-import javax.persistence.Table;
+import javax.persistence.*;
 import java.io.Serializable;
 
 
@@ -52,5 +50,7 @@ public class Educacion extends Transversal implements Serializable {
     private Double puntajePromedioSaberMatematica;
     @Column(name = "puntaje_promedio_saber_lectura")
     private Double puntajePromedioSaberLectura;
-
+    @ManyToOne
+    @JoinColumn(name = "municipio_id")
+    private Municipio municipioEducacion;
 }
