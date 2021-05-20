@@ -27,5 +27,5 @@ public class InformacionGeneralServiceImpl implements InformacionGeneralService 
     @Override
     public Optional<InformacionGeneral> listarPorId(Long id) throws Exception {
         return informacionGeneralRepository.findById(id);
-    }
+    }	
 }

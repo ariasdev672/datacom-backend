@@ -32,6 +32,8 @@ public class Municipio  extends Transversal implements Serializable {
     private InformacionGeneral informacionGeneral;
     @OneToMany(mappedBy = "municipioPoblacion")
     private List<PoblacionPorRangoDeEdad> poblacionPorRangoDeEdads;
+    @OneToMany(mappedBy = "municipio")
+    private List<CalidadDeVida> calidadVida;
     @OneToMany(mappedBy = "municipioCoberturaServicio")
     private List<CoberturaEnServicios> coberturaEnServicios;
     @OneToMany(mappedBy = "municipioCalidadDeVida")

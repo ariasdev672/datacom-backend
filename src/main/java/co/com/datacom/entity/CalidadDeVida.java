@@ -5,7 +5,12 @@ import lombok.experimental.SuperBuilder;
 
 import javax.persistence.Column;
 import javax.persistence.Entity;
+import javax.persistence.JoinColumn;
+import javax.persistence.ManyToOne;
 import javax.persistence.Table;
+
+import com.fasterxml.jackson.annotation.JsonProperty;
+
 import java.io.Serializable;
 import java.security.PrivateKey;
 
@@ -36,6 +41,10 @@ public class CalidadDeVida extends Transversal implements Serializable {
     private Double pcmUrbano;
     @Column(name = "pcmRural")
     private Double pcmRural;
+    @JsonProperty(access = JsonProperty.Access.WRITE_ONLY)
+    @ManyToOne
+    @JoinColumn(name = "municipio_id")
+    private Municipio municipio;
 
 
 }

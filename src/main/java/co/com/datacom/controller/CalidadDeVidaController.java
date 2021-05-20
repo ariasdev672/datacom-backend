@@ -40,7 +40,7 @@ public class CalidadDeVidaController {
     }
 
     @PutMapping(value = "/{id}", consumes = MediaType.APPLICATION_JSON_VALUE, produces = MediaType.APPLICATION_JSON_VALUE)
-    public ResponseEntity<?> modificar(@RequestBody Educacion educacion, @PathVariable("id") Long id) throws Exception {
+    public ResponseEntity<?> modificar(@RequestBody CalidadDeVida calidadVida, @PathVariable("id") Long id) throws Exception {
 
         Optional<CalidadDeVida> oParametro = this.calidadDeVidaService.listarPorId(id);
 
@@ -48,15 +48,16 @@ public class CalidadDeVidaController {
             return ResponseEntity.notFound().build();
         }
         CalidadDeVida calidadDeVidaDB = oParametro.get();
-        calidadDeVidaDB.setAno(educacion.getAno());
-        calidadDeVidaDB.setEstado(educacion.getEstado());
-        calidadDeVidaDB.setIpmRural(educacion.getCoberturaBrutaEducacionMedia());
-        calidadDeVidaDB.setIpmTotal(educacion.getCoberturaNetaEducacionMedia());
-        calidadDeVidaDB.setIpmUrbana(educacion.getCoberturaBrutaBasicaPrimaria());
-        calidadDeVidaDB.setNbi_rural(educacion.getCoberturaNetaBasicaPrimaria());
-        calidadDeVidaDB.setNbi_urbano(educacion.getCoberturaBrutaBasicaSecundaria());
-        calidadDeVidaDB.setPcmRural(educacion.getCoberturaNetaBasicaSecundaria());
-        calidadDeVidaDB.setPcmUrbano(educacion.getCoberturaNetaTotal());
+        calidadDeVidaDB.setAno(calidadVida.getAno());
+        calidadDeVidaDB.setEstado(calidadVida.getEstado());
+        calidadDeVidaDB.setIpmRural(calidadVida.getIpmRural());
+        calidadDeVidaDB.setIpmTotal(calidadVida.getIpmTotal());
+        calidadDeVidaDB.setIpmUrbana(calidadVida.getIpmUrbana());
+        calidadDeVidaDB.setNbi_rural(calidadVida.getNbi_rural());
+        calidadDeVidaDB.setNbi_urbano(calidadVida.getNbi_urbano());
+        calidadDeVidaDB.setPcmRural(calidadVida.getPcmRural());
+        calidadDeVidaDB.setPcmUrbano(calidadVida.getPcmUrbano());
+        calidadDeVidaDB.setPcm(calidadVida.getPcm());
 
         return ResponseEntity.status(HttpStatus.CREATED).body(calidadDeVidaService.guardar(calidadDeVidaDB));
 
