@@ -30,4 +30,9 @@ public class PoblacionPorRangoEdadServiceImpl implements PoblacionPorRangoEdadSe
     public Optional<PoblacionPorRangoDeEdad> listarPorId(Long id) throws Exception {
         return poblacionPorRangoEdadRepository.findById(id);
     }
+    
+    @Override
+    public void eliminarPorId(Long id) {
+    	poblacionPorRangoEdadRepository.deleteById(id);
+    }
 }

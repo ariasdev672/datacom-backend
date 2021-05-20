@@ -45,9 +45,12 @@ public class PoblacionPorRangoEdadController {
         if(!optionalPoblacionPorRangoDeEdad.isPresent()) {
             return ResponseEntity.notFound().build();
         }
+        
+        System.out.println(poblacionPorRangoDeEdad.getAno());
 
         PoblacionPorRangoDeEdad poblacionPorRangoEdadDB = optionalPoblacionPorRangoDeEdad.get();
-        poblacionPorRangoEdadDB.setAno(poblacionPorRangoEdadDB.getAno());
+        
+        poblacionPorRangoEdadDB.setAno(poblacionPorRangoDeEdad.getAno());
         poblacionPorRangoEdadDB.setDe0A4Anos(poblacionPorRangoDeEdad.getDe0A4Anos());
         poblacionPorRangoEdadDB.setDe5A9Anos(poblacionPorRangoDeEdad.getDe5A9Anos());
         poblacionPorRangoEdadDB.setDe10A14Anos(poblacionPorRangoDeEdad.getDe10A14Anos());
@@ -68,6 +71,19 @@ public class PoblacionPorRangoEdadController {
         return ResponseEntity.status(HttpStatus.CREATED).body(poblacionPorRangoEdadService.guardar(poblacionPorRangoEdadDB));
 
     }
+    
+    @DeleteMapping(value = "/{id}")
+    public ResponseEntity<?> eliminar(@PathVariable("id") Long id) throws Exception {
+
+        Optional<PoblacionPorRangoDeEdad> optionalPoblacionPorRangoDeEdad = this.poblacionPorRangoEdadService.listarPorId(id);
+
+        if(!optionalPoblacionPorRangoDeEdad.isPresent()) {
+            return ResponseEntity.notFound().build();
+        }
+        this.poblacionPorRangoEdadService.eliminarPorId(id);
+        return ResponseEntity.status(HttpStatus.CREATED).body(true);
+    }
+
 
 
 }
