@@ -17,56 +17,75 @@ import java.util.Date;
 @NoArgsConstructor
 @SuperBuilder
 @ToString
-public class InformacionGeneral  extends Transversal implements Serializable {
-   @JsonProperty(access = JsonProperty.Access.WRITE_ONLY)
+public class InformacionGeneral extends Transversal implements Serializable {
+    @JsonProperty(access = JsonProperty.Access.WRITE_ONLY)
     @OneToOne
     @JoinColumn(name = "id_municipio", referencedColumnName = "id", nullable = true)
     private Municipio municipio;
-@Column(name = "region")
-private String region;
-@Column(name = "extension")
-private String extension;
-@Column(name = "limite_norte")
-private String limiteNorte;
-@Column(name = "limite_sur")
-private String limiteSur;
-@Column(name = "limite_oriente")
-private String limiteOriente;
-@Column(name = "limite_occiendente")
-private String limiteOccidente;
-@Column(name = "composicion")
-private String composicion;
-@Column(name = "gentilicio")
-private String gentilicio;
-@Column(name = "altitud")
-private String altitud;
-@Column(name = "fecha_fundacion")
-private Date fechaFundacion;
-@Column(name = "categoria")
-private String categoria;
-@Column(name = "emblema")
-private String emblema;
-@Column(name = "personaje_representativo")
-private String personajeRepresentativo;
-@Column(name = "poblacion_urbana")
-private Integer poblacionUrbana;
-@Column(name = "poblacion_rural")
-private Integer poblacionRural;
-@Column(name = "no_hombres")
-private Integer noHombres;
-@Column(name = "no_mujeres")
-private Integer noMujeres;
-@Column(name = "no_indigenas")
-private Integer noIndigenas;
-@Column(name = "no_afro")
-private Integer noAfro;
-@Column(name = "tasa_fecundidad")
-private String tasaFecundidad;
-@Column(name = "tasa_natalidad")
-private String tasaNatalidad;
-@Column(name = "densidad")
-private Integer densidad;
-
+    @Column(name = "region")
+    private String region;
+    @Column(name = "extension")
+    private String extension;
+    @Column(name = "limite_norte")
+    private String limiteNorte;
+    @Column(name = "limite_sur")
+    private String limiteSur;
+    @Column(name = "limite_oriente")
+    private String limiteOriente;
+    @Column(name = "limite_occiendente")
+    private String limiteOccidente;
+    @Column(name = "composicion")
+    private String composicion;
+    @Column(name = "gentilicio")
+    private String gentilicio;
+    @Column(name = "altitud")
+    private String altitud;
+    @Column(name = "fecha_fundacion")
+    private Date fechaFundacion;
+    @Column(name = "categoria")
+    private String categoria;
+    @Column(name = "emblema")
+    private String emblema;
+    @Column(name = "personaje_representativo")
+    private String personajeRepresentativo;
+    @Column(name = "poblacion_urbana")
+    private Integer poblacionUrbana;
+    @Column(name = "poblacion_rural")
+    private Integer poblacionRural;
+    @Column(name = "no_hombres")
+    private Integer noHombres;
+    @Column(name = "no_mujeres")
+    private Integer noMujeres;
+    @Column(name = "no_indigenas")
+    private Integer noIndigenas;
+    @Column(name = "no_afro")
+    private Integer noAfro;
+    @Column(name = "tasa_fecundidad")
+    private String tasaFecundidad;
+    @Column(name = "tasa_natalidad")
+    private String tasaNatalidad;
+    @Column(name = "densidad")
+    private Integer densidad;
+    @Column(name = "alcalde")
+    private String alcalde;
+    @Column(name = "partido_politico")
+    private String partidoPolitico;
+    @Column(name = "telefono_alcalde")
+    private String telefonoAlcalde;
+    @Column(name = "correo_alcalde")
+    private String correoAlcalde;
+    @Column(name = "direccion_alcaldia")
+    private String direccionAlcaldia;
+    @Column(name = "telefono")
+    private String telefono;
+    @Column(name = "horario_de_atencion")
+    private String horarioDeAtencion;
+    @Column(name = "correo")
+    private String correo;
+    @Column(name = "pagina_de_facebook")
+    private String paginaDeFacebook;
+    @Column(name = "pagina_web")
+    private String paginaWeb;
 
 
 }
