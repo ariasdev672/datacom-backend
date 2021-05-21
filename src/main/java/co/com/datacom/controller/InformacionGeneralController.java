@@ -76,6 +76,18 @@ public class InformacionGeneralController {
         informacionGeneralDTO.setTasaFecundidad(informacionGeneral.getTasaFecundidad());
         informacionGeneralDTO.setTasaNatalidad(informacionGeneral.getTasaNatalidad());
         informacionGeneralDTO.setPoblacionUrbana(informacionGeneral.getPoblacionUrbana());
+        
+        informacionGeneralDTO.setDireccionAlcaldia(informacionGeneral.getDireccionAlcaldia());
+        informacionGeneralDTO.setTelefono(informacionGeneral.getTelefono());
+        informacionGeneralDTO.setHorarioDeAtencion(informacionGeneral.getHorarioDeAtencion());
+        informacionGeneralDTO.setCorreo(informacionGeneral.getCorreo());
+        informacionGeneralDTO.setPaginaWeb(informacionGeneral.getPaginaWeb());
+        informacionGeneralDTO.setPaginaDeFacebook(informacionGeneral.getPaginaDeFacebook());
+        
+        informacionGeneralDTO.setAlcalde(informacionGeneral.getAlcalde());
+        informacionGeneralDTO.setPartidoPolitico(informacionGeneral.getPartidoPolitico());
+        informacionGeneralDTO.setTelefonoAlcalde(informacionGeneral.getTelefonoAlcalde());
+        informacionGeneralDTO.setCorreoAlcalde(informacionGeneral.getCorreoAlcalde());
 
         return ResponseEntity.status(HttpStatus.CREATED).body(informacionGeneralService.guardar(informacionGeneralDTO));
     }

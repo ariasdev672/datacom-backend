@@ -2,9 +2,13 @@ package co.com.datacom.service;
 
 import java.util.List;
 
+import co.com.datacom.entity.AdministracionPublica;
 import co.com.datacom.entity.CalidadDeVida;
+import co.com.datacom.entity.CoberturaEnServicios;
+import co.com.datacom.entity.Educacion;
 import co.com.datacom.entity.InformacionGeneral;
 import co.com.datacom.entity.PoblacionPorRangoDeEdad;
+import co.com.datacom.entity.Vivienda;
 
 public interface IFichaMunicipioService {
 	
@@ -13,5 +17,13 @@ public interface IFichaMunicipioService {
 	List<PoblacionPorRangoDeEdad> poblacion(Long municipioID);
 	
 	List<CalidadDeVida> calidadDeVida(Long municipioID);
+	
+	List<Vivienda> viviendas(Long municipioID);
+	
+	List<Educacion> educacion(Long municipioID);
+	
+	List<CoberturaEnServicios> coberturaServicios(Long municipioID);
+	
+	List<AdministracionPublica> secretarias(Long municipioID);
 
 }

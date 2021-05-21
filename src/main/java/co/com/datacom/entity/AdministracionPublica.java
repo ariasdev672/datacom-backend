@@ -7,6 +7,9 @@ import lombok.Setter;
 import lombok.experimental.SuperBuilder;
 
 import javax.persistence.*;
+
+import com.fasterxml.jackson.annotation.JsonProperty;
+
 import java.io.Serializable;
 
 @Getter
@@ -25,6 +28,7 @@ public class AdministracionPublica extends Transversal implements Serializable {
     private String telefono;
     @Column(name = "correo")
     private String correo;
+    @JsonProperty(access = JsonProperty.Access.WRITE_ONLY)
     @ManyToOne
     @JoinColumn(name = "id_municipio_administracion")
     private Municipio administracionPublicaMunicipio;
