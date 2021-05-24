@@ -18,10 +18,12 @@ import java.io.Serializable;
 @SuperBuilder
 @ToString
 public class CoberturaEnServicios extends  Transversal implements Serializable {
+	
 	@JsonProperty(access = JsonProperty.Access.WRITE_ONLY)
-    @ManyToOne
-    @JoinColumn(name = "municipio_id")
-    private Municipio municipioCoberturaServicio;
+    @OneToOne
+    @JoinColumn(name="encuesta_id", referencedColumnName = "id", nullable=true)
+    private Encuesta encuesta;
+	
     @Column(name = "ano")
     private String ano;
     

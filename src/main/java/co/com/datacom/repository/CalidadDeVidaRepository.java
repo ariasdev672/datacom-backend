@@ -12,7 +12,7 @@ import co.com.datacom.entity.CalidadDeVida;
 @Repository
 public interface CalidadDeVidaRepository extends JpaRepository<CalidadDeVida, Long> {
 	
-	@Query(value="SELECT c FROM CalidadDeVida c WHERE c.municipio.id=:id")
+	@Query(value="SELECT c FROM CalidadDeVida c WHERE c.encuesta.id=:id")
     List<CalidadDeVida> findByMunicipioId(@Param("id") Long id);
 	
 }

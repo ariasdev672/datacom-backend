@@ -27,9 +27,9 @@ public class Seguridad extends Transversal implements Serializable {
     @Column(name = "poblacion_victima_del_conflicto")
     private Double poblacionVictimaDelConflicto;
     @Column(name = "otros_delitos")
-    private Double otrosDelitos;
+    private String otrosDelitos;
     @JsonProperty(access = JsonProperty.Access.WRITE_ONLY)
-    @ManyToOne
-    @JoinColumn(name = "municipio_id")
-    private Municipio municipioSeguridad;
+    @OneToOne
+    @JoinColumn(name="encuesta_id", referencedColumnName = "id", nullable=true)
+    private Encuesta encuesta;
 }

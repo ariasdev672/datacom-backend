@@ -12,6 +12,6 @@ import co.com.datacom.entity.Vivienda;
 @Repository
 public interface ViviendaRepository extends JpaRepository<Vivienda, Long> {
 	
-	@Query(value="SELECT v FROM Vivienda v WHERE v.municipioVivienda.id=:id")
+	@Query(value="SELECT v FROM Vivienda v WHERE v.encuesta.id=:id")
     List<Vivienda> findByMunicipioId(@Param("id") Long id);
 }

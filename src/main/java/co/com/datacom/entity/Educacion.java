@@ -20,6 +20,8 @@ import java.io.Serializable;
 @SuperBuilder
 @ToString
 public class Educacion extends Transversal implements Serializable {
+	
+	private static final long serialVersionUID = 1L;
 
     @Column(name = "ano")
     private String ano;
@@ -54,7 +56,7 @@ public class Educacion extends Transversal implements Serializable {
     @Column(name = "puntaje_promedio_saber_lectura")
     private Double puntajePromedioSaberLectura;
     @JsonProperty(access = JsonProperty.Access.WRITE_ONLY)
-    @ManyToOne
-    @JoinColumn(name = "municipio_id")
-    private Municipio municipioEducacion;
+    @OneToOne
+    @JoinColumn(name="encuesta_id", referencedColumnName = "id", nullable=true)
+    private Encuesta encuesta;
 }

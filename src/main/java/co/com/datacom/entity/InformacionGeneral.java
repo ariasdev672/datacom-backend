@@ -17,10 +17,16 @@ import java.util.Date;
 @SuperBuilder
 @ToString
 public class InformacionGeneral extends Transversal implements Serializable {
-    @JsonProperty(access = JsonProperty.Access.WRITE_ONLY)
+	
+	@JsonProperty(access = JsonProperty.Access.WRITE_ONLY)
     @OneToOne
-    @JoinColumn(name = "id_municipio", referencedColumnName = "id", nullable = true)
-    private Municipio municipio;
+    @JoinColumn(name="encuesta_id", referencedColumnName = "id", nullable=true)
+    private Encuesta encuesta;
+    
+    @ManyToOne
+    @JoinColumn(name="id_municipio", nullable=true)
+    private Municipio municipio;    
+    
     @Column(name = "region")
     private String region;
     @Column(name = "extension")

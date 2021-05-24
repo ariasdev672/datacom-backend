@@ -22,14 +22,15 @@ import java.io.Serializable;
 public class AdministracionPublica extends Transversal implements Serializable {
 
     @OneToOne
-    @JoinColumn(name = "id_gabinete", referencedColumnName = "id", nullable = false)
+    @JoinColumn(name = "gabinete_id", referencedColumnName = "id", nullable = false)
     private Parametro idGabinete;
+    
     @Column(name = "telefono")
     private String telefono;
     @Column(name = "correo")
     private String correo;
     @JsonProperty(access = JsonProperty.Access.WRITE_ONLY)
     @ManyToOne
-    @JoinColumn(name = "id_municipio_administracion")
-    private Municipio administracionPublicaMunicipio;
+    @JoinColumn(name = "encuesta_id")
+    private Encuesta encuesta;
 }

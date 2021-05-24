@@ -12,7 +12,7 @@ import co.com.datacom.entity.AdministracionPublica;
 @Repository
 public interface IAdministracionPublicaRepository extends JpaRepository<AdministracionPublica, Long> {
 	
-	@Query(value="SELECT a FROM AdministracionPublica a WHERE a.administracionPublicaMunicipio.id=:id")
+	@Query(value="SELECT a FROM AdministracionPublica a WHERE a.encuesta.id=:id")
     List<AdministracionPublica> findByMunicipioId(@Param("id") Long id);
 
 }

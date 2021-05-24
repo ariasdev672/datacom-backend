@@ -10,13 +10,23 @@ import co.com.datacom.entity.AdministracionPublica;
 import co.com.datacom.entity.CalidadDeVida;
 import co.com.datacom.entity.CoberturaEnServicios;
 import co.com.datacom.entity.Educacion;
+import co.com.datacom.entity.Encuesta;
+import co.com.datacom.entity.Finanza;
 import co.com.datacom.entity.InformacionGeneral;
+import co.com.datacom.entity.InfraestructuraPublica;
 import co.com.datacom.entity.Municipio;
+import co.com.datacom.entity.Organizaciones;
 import co.com.datacom.entity.PoblacionPorRangoDeEdad;
+import co.com.datacom.entity.PoliticasPublicas;
 import co.com.datacom.entity.Vivienda;
 import co.com.datacom.repository.CalidadDeVidaRepository;
 import co.com.datacom.repository.EducacionRepository;
 import co.com.datacom.repository.IAdministracionPublicaRepository;
+import co.com.datacom.repository.IEncuestaRepository;
+import co.com.datacom.repository.IFinanzaRepository;
+import co.com.datacom.repository.IInfraestructuraPublicaRepository;
+import co.com.datacom.repository.IOrganizacionRepository;
+import co.com.datacom.repository.IPoliticasPublicasRepository;
 import co.com.datacom.repository.MunicipioRepository;
 import co.com.datacom.repository.ServicioRepository;
 import co.com.datacom.repository.ViviendaRepository;
@@ -42,12 +52,27 @@ public class FichaMunicipioServiceImpl implements IFichaMunicipioService {
 	
 	@Autowired
     private IAdministracionPublicaRepository iAdministracionPublicaRepository;
+	
+	@Autowired
+	private IEncuestaRepository iEncuestaRepository;
+	
+	@Autowired
+	private IPoliticasPublicasRepository iPoliticasPublicasRepository;
+	
+	@Autowired
+	private IOrganizacionRepository iOrganizacionRepository;
+	
+	@Autowired
+	private IInfraestructuraPublicaRepository iInfraestructuraPublicaRepository;
+	
+	@Autowired
+	private IFinanzaRepository iFinanzaRepository;
 
 	@Override
-	public InformacionGeneral informacionGeneral(Long municipioID) {
-		 Optional<Municipio> oMunicipio = municipioRepository.findById(municipioID);
-		 if(oMunicipio.isPresent()) {
-			 return oMunicipio.get().getInformacionGeneral();
+	public InformacionGeneral informacionGeneral(Long encuestaID) {
+		 Optional<Encuesta> oEncuesta = iEncuestaRepository.findById(encuestaID);
+		 if(oEncuesta.isPresent()) {
+			 return oEncuesta.get().getInformacionGeneral();
 		 }
 		return null;
 	}
@@ -56,7 +81,7 @@ public class FichaMunicipioServiceImpl implements IFichaMunicipioService {
 	public List<PoblacionPorRangoDeEdad> poblacion(Long municipioID) {
 		Optional<Municipio> oMunicipio = municipioRepository.findById(municipioID);
 		 if(oMunicipio.isPresent()) {
-			 return oMunicipio.get().getPoblacionPorRangoDeEdads();
+			 return null; //oMunicipio.get().getPoblacionPorRangoDeEdads();
 		 }
 		return null;
 	}
@@ -84,6 +109,26 @@ public class FichaMunicipioServiceImpl implements IFichaMunicipioService {
 	@Override
 	public List<AdministracionPublica> secretarias(Long municipioID) {
 		return iAdministracionPublicaRepository.findByMunicipioId(municipioID);
+	}
+
+	@Override
+	public List<PoliticasPublicas> politicas(Long municipioID) {
+		return iPoliticasPublicasRepository.findByEncuestaId(municipioID);
+	}
+
+	@Override
+	public List<Organizaciones> organizaciones(Long municipioID) {
+		return iOrganizacionRepository.findByEncuestaId(municipioID);
+	}
+
+	@Override
+	public List<InfraestructuraPublica> infraestructura(Long municipioID) {
+		return iInfraestructuraPublicaRepository.findByEncuestaId(municipioID);
+	}
+
+	@Override
+	public List<Finanza> finanzas(Long municipioID) {
+		return iFinanzaRepository.findByEncuestaId(municipioID);
 	}
 
 }

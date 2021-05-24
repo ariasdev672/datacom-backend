@@ -12,7 +12,7 @@ import co.com.datacom.entity.Educacion;
 @Repository
 public interface EducacionRepository extends JpaRepository<Educacion, Long> {
 	
-	@Query(value="SELECT e FROM Educacion e WHERE e.municipioEducacion.id=:id")
+	@Query(value="SELECT e FROM Educacion e WHERE e.encuesta.id=:id")
     List<Educacion> findByMunicipioId(@Param("id") Long id);
 	
 }

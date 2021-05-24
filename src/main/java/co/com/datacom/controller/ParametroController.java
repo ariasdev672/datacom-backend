@@ -61,13 +61,14 @@ public class ParametroController {
 
     }
 
-    @GetMapping(value = "/{codigo}", produces = MediaType.APPLICATION_JSON_VALUE)
-    public ResponseEntity<List<Parametro>> listaParametroPorCategoria(@Param("codigo")List<String> codigos){
+    @GetMapping(value = "/categoria/{codigo}", produces = MediaType.APPLICATION_JSON_VALUE)
+    public ResponseEntity<List<Parametro>> listaParametroPorCategoria(@PathVariable("codigo") List<String> codigo){
+    	System.out.println("Codigos: " + codigo);
         List<Parametro> listaParametroPorCategoria = new ArrayList<Parametro>();
         try {
-            listaParametroPorCategoria = parametroService.findByCategoria(codigos);
+            listaParametroPorCategoria = parametroService.findByCategoria(codigo);
         } catch (Exception exception){
-
+        	System.err.println("Error: " + exception.getMessage());
             return new ResponseEntity<List<Parametro>>(listaParametroPorCategoria, HttpStatus.INTERNAL_SERVER_ERROR);
         }
         return new ResponseEntity<>(listaParametroPorCategoria, HttpStatus.OK);

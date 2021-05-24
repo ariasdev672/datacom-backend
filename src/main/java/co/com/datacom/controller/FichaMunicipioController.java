@@ -51,5 +51,25 @@ public class FichaMunicipioController {
     public ResponseEntity<?> secretarias(@PathVariable("id") Long id) throws Exception {
 		return ResponseEntity.ok().body(this.fichaMunicipioService.secretarias(id));
     }
+	
+	@GetMapping(value ="/{id}/politicas", produces = MediaType.APPLICATION_JSON_VALUE)
+    public ResponseEntity<?> politicas(@PathVariable("id") Long id) throws Exception {
+		return ResponseEntity.ok().body(this.fichaMunicipioService.politicas(id));
+    }
+	
+	@GetMapping(value ="/{id}/organizaciones", produces = MediaType.APPLICATION_JSON_VALUE)
+    public ResponseEntity<?> organizaciones(@PathVariable("id") Long id) throws Exception {
+		return ResponseEntity.ok().body(this.fichaMunicipioService.organizaciones(id));
+    }
+	
+	@GetMapping(value ="/{id}/infraestructura", produces = MediaType.APPLICATION_JSON_VALUE)
+    public ResponseEntity<?> infraestrutura(@PathVariable("id") Long id) throws Exception {
+		return ResponseEntity.ok().body(this.fichaMunicipioService.infraestructura(id));
+    }
+	
+	@GetMapping(value ="/{id}/finanzas", produces = MediaType.APPLICATION_JSON_VALUE)
+    public ResponseEntity<?> finanzas(@PathVariable("id") Long id) throws Exception {
+		return ResponseEntity.ok().body(this.fichaMunicipioService.finanzas(id));
+    }
 
 }

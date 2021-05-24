@@ -1,0 +1,74 @@
+package co.com.datacom.entity;
+
+import java.io.Serializable;
+import java.util.List;
+
+import javax.persistence.Column;
+import javax.persistence.Entity;
+import javax.persistence.JoinColumn;
+import javax.persistence.ManyToOne;
+import javax.persistence.OneToMany;
+import javax.persistence.OneToOne;
+import javax.persistence.Table;
+
+import lombok.AllArgsConstructor;
+import lombok.Getter;
+import lombok.NoArgsConstructor;
+import lombok.Setter;
+import lombok.ToString;
+import lombok.experimental.SuperBuilder;
+
+@Entity
+@Table(name = "encuestas")
+@AllArgsConstructor
+@NoArgsConstructor
+@SuperBuilder
+@Getter
+@Setter
+@ToString
+public class Encuesta extends Transversal implements Serializable  {
+	
+	private static final long serialVersionUID = 1L;	
+    
+    @ManyToOne
+    @JoinColumn(name="tipo_encuesta_id", nullable=false)
+    private TipoEncuesta tipoEncuesta;
+    
+    @ManyToOne
+    @JoinColumn(name="tipo_estudio_id", nullable=false)
+    private Parametro tipoEstudio;
+    
+    @OneToOne(mappedBy = "encuesta")
+    private InformacionGeneral informacionGeneral;
+    
+    @OneToOne(mappedBy = "encuesta")
+    private PoblacionPorRangoDeEdad poblacionPorRangoDeEdads;
+    
+    @OneToOne(mappedBy = "encuesta")
+    private CalidadDeVida calidadVida;
+    
+    @OneToOne(mappedBy = "encuesta")
+    private CoberturaEnServicios coberturaEnServicios;
+    
+    @OneToOne(mappedBy = "encuesta")
+    private Educacion educacion;
+    
+    @OneToOne(mappedBy = "encuesta")
+    private Vivienda vivienda;
+    
+    @OneToOne(mappedBy = "encuesta")
+    private Seguridad seguridad;
+    
+    @OneToMany(mappedBy = "encuesta")
+    private List<AdministracionPublica> administracionPublica;
+    
+    @Column(name = "anio" , nullable = true, length = 4)
+    private String anio;
+    
+    @Column(name = "mes" , nullable = true, length = 2)
+    private String mes;
+    
+    @Column(name = "dia" , nullable = true, length = 2)
+    private String dia;
+
+}

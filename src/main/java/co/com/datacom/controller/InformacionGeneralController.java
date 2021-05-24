@@ -37,7 +37,7 @@ public class InformacionGeneralController {
 
     @PostMapping(value = "/", consumes = MediaType.APPLICATION_JSON_VALUE, produces = MediaType.APPLICATION_JSON_VALUE)
     public ResponseEntity<Long> registrar(@RequestBody InformacionGeneral informacionGeneral) throws Exception {
-        System.out.println("guardar "+informacionGeneral.getMunicipio().getId());
+//        System.out.println("guardar "+informacionGeneral.getMunicipio().getId());
         Long informacionGeneralID = this.informacionGeneralService.guardar(informacionGeneral);
         return ResponseEntity.status(HttpStatus.CREATED).body(informacionGeneralID);
     }
