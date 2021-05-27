@@ -30,4 +30,9 @@ public class EncuestaServiceImpl implements IEncuestaService {
 		return repository.findById(id);
 	}
 
+	@Override
+	public List<Encuesta> findEncuestasEnProceso() {
+		return repository.findByEncuestaCerradaFalse();
+	}
+
 }

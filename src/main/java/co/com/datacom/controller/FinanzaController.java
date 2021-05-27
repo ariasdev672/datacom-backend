@@ -15,9 +15,7 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
 import co.com.datacom.entity.Finanza;
-import co.com.datacom.entity.PoliticasPublicas;
 import co.com.datacom.service.IFinanzaService;
-import co.com.datacom.service.IPoliticasPublicasService;
 
 @RestController
 @RequestMapping(value = "/finanza")

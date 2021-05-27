@@ -1,5 +1,6 @@
 package co.com.datacom.entity;
 
+import com.fasterxml.jackson.annotation.JsonFormat;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import lombok.*;
 import lombok.experimental.SuperBuilder;
@@ -17,6 +18,8 @@ import java.util.Date;
 @SuperBuilder
 @ToString
 public class InformacionGeneral extends Transversal implements Serializable {
+	
+	private static final long serialVersionUID = 1L;
 	
 	@JsonProperty(access = JsonProperty.Access.WRITE_ONLY)
     @OneToOne
@@ -45,8 +48,10 @@ public class InformacionGeneral extends Transversal implements Serializable {
     private String gentilicio;
     @Column(name = "altitud")
     private String altitud;
+    
     @Column(name = "fecha_fundacion")
-    private Date fechaFundacion;
+    private String fechaFundacion;
+    
     @Column(name = "categoria")
     private String categoria;
     @Column(name = "emblema")
@@ -91,6 +96,29 @@ public class InformacionGeneral extends Transversal implements Serializable {
     private String paginaDeFacebook;
     @Column(name = "pagina_web")
     private String paginaWeb;
+    @Column(name = "numero_funcionarios")
+    private String numeroFuncionarios;
+    
+    @Column(name = "porcentaje_elecciones", nullable = true, length = 5)
+    private String porcentajeElecciones;
+    
+    @Column(name = "total_votos_alcalde", nullable = true, length = 15)
+    private String totalVotosAlcalde;
+    
+    @Column(name = "porcentaje_votos", nullable = true, length = 5)
+    private String porcentajeVotos;
+    
+    @Column(name = "producto_artesanal", nullable = true, length = 155)
+    private String productoArtesanal;
+    
+    @Column(name = "riquesa_natural", nullable = true, length = 155)
+    private String riquesaNatural;
+    
+    @Column(name = "expresion_cultural", nullable = true, length = 155)
+    private String expresionCultural;
+    
+    @Column(name = "expresion_artistica", nullable = true, length = 155)
+    private String expresionArtistica;
 
 
 }

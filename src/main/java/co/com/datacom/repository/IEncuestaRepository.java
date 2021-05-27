@@ -11,5 +11,7 @@ import co.com.datacom.entity.Encuesta;
 public interface IEncuestaRepository extends JpaRepository<Encuesta, Long> {
 	
 	List<Encuesta> findAllByOrderByIdDesc();
+	
+	List<Encuesta> findByEncuestaCerradaFalse();
 
 }

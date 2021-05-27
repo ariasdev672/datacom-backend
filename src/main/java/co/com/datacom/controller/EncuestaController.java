@@ -42,5 +42,10 @@ public class EncuestaController {
 		Long encuestaID = this.service.guardar(encuesta);
 		return ResponseEntity.status(HttpStatus.CREATED).body(encuestaID);
 	}
+	
+	@GetMapping(value ="/en-proceso", produces = MediaType.APPLICATION_JSON_VALUE)
+	public ResponseEntity<?> enProceso() throws Exception {
+		return ResponseEntity.ok().body(this.service.findEncuestasEnProceso());
+	}
 
 }

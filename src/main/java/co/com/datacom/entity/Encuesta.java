@@ -59,6 +59,12 @@ public class Encuesta extends Transversal implements Serializable  {
     @OneToOne(mappedBy = "encuesta")
     private Seguridad seguridad;
     
+    @OneToOne(mappedBy = "encuesta")
+    private IndicadoresDeGestion indicadores;
+    
+    @OneToOne(mappedBy = "encuesta")
+    private Territorio territorio;
+    
     @OneToMany(mappedBy = "encuesta")
     private List<AdministracionPublica> administracionPublica;
     
@@ -70,5 +76,12 @@ public class Encuesta extends Transversal implements Serializable  {
     
     @Column(name = "dia" , nullable = true, length = 2)
     private String dia;
+    
+    @Column(name = "descripcion" , nullable = true)
+    private String descripcion;
+    
+    @Column(name = "encuesta_cerrada", columnDefinition = "boolean default false")
+    private Boolean encuestaCerrada;   
+    
 
 }
