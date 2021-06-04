@@ -6,10 +6,13 @@ import lombok.NoArgsConstructor;
 import lombok.Setter;
 
 import javax.persistence.*;
+
+import com.fasterxml.jackson.annotation.JsonProperty;
+
 import java.io.Serializable;
 
 @Entity
-@Table(name = "")
+@Table(name = "organizaciones")
 @Getter
 @Setter
 @AllArgsConstructor
@@ -30,4 +33,9 @@ public class Organizaciones extends Transversal implements Serializable {
     private String correo;
     @Column(name = "direccion")
     private String direccion;
+    
+    @JsonProperty(access = JsonProperty.Access.WRITE_ONLY)
+    @ManyToOne
+    @JoinColumn(name = "encuesta_id")
+    private Encuesta encuesta;
 }

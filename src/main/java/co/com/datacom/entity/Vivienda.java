@@ -4,6 +4,9 @@ import lombok.*;
 import lombok.experimental.SuperBuilder;
 
 import javax.persistence.*;
+
+import com.fasterxml.jackson.annotation.JsonProperty;
+
 import java.io.Serializable;
 
 @Entity
@@ -27,7 +30,8 @@ public class Vivienda  extends Transversal implements Serializable {
     private Double deficitCuantitativo;
     @Column(name = "deficit_cualitativo")
     private Double deficitCualitativo;
-    @ManyToOne
-    @JoinColumn(name = "municipio_id")
-    private Municipio municipioVivienda;
+    @JsonProperty(access = JsonProperty.Access.WRITE_ONLY)
+    @OneToOne
+    @JoinColumn(name="encuesta_id", referencedColumnName = "id", nullable=true)
+    private Encuesta encuesta;
 }

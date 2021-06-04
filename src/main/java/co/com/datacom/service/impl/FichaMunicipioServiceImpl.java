@@ -6,12 +6,37 @@ import java.util.Optional;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
+import co.com.datacom.entity.AdministracionPublica;
 import co.com.datacom.entity.CalidadDeVida;
+import co.com.datacom.entity.CoberturaEnServicios;
+import co.com.datacom.entity.Educacion;
+import co.com.datacom.entity.Encuesta;
+import co.com.datacom.entity.Finanza;
+import co.com.datacom.entity.IndicadoresDeGestion;
 import co.com.datacom.entity.InformacionGeneral;
+import co.com.datacom.entity.InfraestructuraPublica;
+import co.com.datacom.entity.MediosDeComunicacion;
 import co.com.datacom.entity.Municipio;
+import co.com.datacom.entity.Organizaciones;
 import co.com.datacom.entity.PoblacionPorRangoDeEdad;
+import co.com.datacom.entity.PoliticasPublicas;
+import co.com.datacom.entity.Seguridad;
+import co.com.datacom.entity.Territorio;
+import co.com.datacom.entity.Vivienda;
 import co.com.datacom.repository.CalidadDeVidaRepository;
+import co.com.datacom.repository.EducacionRepository;
+import co.com.datacom.repository.IAdministracionPublicaRepository;
+import co.com.datacom.repository.IEncuestaRepository;
+import co.com.datacom.repository.IFinanzaRepository;
+import co.com.datacom.repository.IIndicadorGestionRepository;
+import co.com.datacom.repository.IInfraestructuraPublicaRepository;
+import co.com.datacom.repository.IMedioDeComunicacionRepository;
+import co.com.datacom.repository.IOrganizacionRepository;
+import co.com.datacom.repository.IPoliticasPublicasRepository;
+import co.com.datacom.repository.ITerritorioRepository;
 import co.com.datacom.repository.MunicipioRepository;
+import co.com.datacom.repository.ServicioRepository;
+import co.com.datacom.repository.ViviendaRepository;
 import co.com.datacom.service.IFichaMunicipioService;
 
 @Service
@@ -22,28 +47,152 @@ public class FichaMunicipioServiceImpl implements IFichaMunicipioService {
 	
 	@Autowired
     private CalidadDeVidaRepository calidadDeVidaRepository;
+	
+	@Autowired
+    private ViviendaRepository viviendaRepository;
+	
+	@Autowired
+    private EducacionRepository educacionRepository;
+	
+	@Autowired
+    private ServicioRepository servicioRepository;
+	
+	@Autowired
+    private IAdministracionPublicaRepository iAdministracionPublicaRepository;
+	
+	@Autowired
+	private IEncuestaRepository iEncuestaRepository;
+	
+	@Autowired
+	private IPoliticasPublicasRepository iPoliticasPublicasRepository;
+	
+	@Autowired
+	private IOrganizacionRepository iOrganizacionRepository;
+	
+	@Autowired
+	private IInfraestructuraPublicaRepository iInfraestructuraPublicaRepository;
+	
+	@Autowired
+	private IFinanzaRepository iFinanzaRepository;
+	
+	@Autowired
+	private IMedioDeComunicacionRepository iMedioDeComunicacionRepository;
+	
+	@Autowired
+	private IIndicadorGestionRepository iIndicadorGestionRepository;
+	
+	@Autowired
+	private ITerritorioRepository iTerritorioRepository;
 
 	@Override
-	public InformacionGeneral informacionGeneral(Long municipioID) {
-		 Optional<Municipio> oMunicipio = municipioRepository.findById(municipioID);
-		 if(oMunicipio.isPresent()) {
-			 return oMunicipio.get().getInformacionGeneral();
+	public InformacionGeneral informacionGeneral(Long encuestaID) {
+		 Optional<Encuesta> oEncuesta = iEncuestaRepository.findById(encuestaID);
+		 if(oEncuesta.isPresent()) {
+			 return oEncuesta.get().getInformacionGeneral();
 		 }
 		return null;
 	}
 
 	@Override
-	public List<PoblacionPorRangoDeEdad> poblacion(Long municipioID) {
-		Optional<Municipio> oMunicipio = municipioRepository.findById(municipioID);
-		 if(oMunicipio.isPresent()) {
-			 return oMunicipio.get().getPoblacionPorRangoDeEdads();
+	public PoblacionPorRangoDeEdad poblacion(Long encuestaID) {
+		Optional<Encuesta> oEncuesta = iEncuestaRepository.findById(encuestaID);
+		 if(oEncuesta.isPresent()) {
+			 return oEncuesta.get().getPoblacionPorRangoDeEdads();
 		 }
 		return null;
 	}
 
 	@Override
-	public List<CalidadDeVida> calidadDeVida(Long municipioID) {
-		return calidadDeVidaRepository.findByMunicipioId(municipioID);
+	public CalidadDeVida calidadDeVida(Long encuestaID) {
+		Optional<Encuesta> oEncuesta = iEncuestaRepository.findById(encuestaID);
+		 if(oEncuesta.isPresent()) {
+			 return oEncuesta.get().getCalidadVida();
+		 }
+		return null;
+	}
+
+	@Override
+	public Vivienda viviendas(Long encuestaID) {
+		Optional<Encuesta> oEncuesta = iEncuestaRepository.findById(encuestaID);
+		 if(oEncuesta.isPresent()) {
+			 return oEncuesta.get().getVivienda();
+		 }
+		return null;
+	}
+
+	@Override
+	public Educacion educacion(Long encuestaID) {
+		Optional<Encuesta> oEncuesta = iEncuestaRepository.findById(encuestaID);
+		 if(oEncuesta.isPresent()) {
+			 return oEncuesta.get().getEducacion();
+		 }
+		return null;
+	}
+
+	@Override
+	public CoberturaEnServicios coberturaServicios(Long encuestaID) {
+		Optional<Encuesta> oEncuesta = iEncuestaRepository.findById(encuestaID);
+		 if(oEncuesta.isPresent()) {
+			 return oEncuesta.get().getCoberturaEnServicios();
+		 }
+		return null;
+	}
+
+	@Override
+	public List<AdministracionPublica> secretarias(Long municipioID) {
+		return iAdministracionPublicaRepository.findByMunicipioId(municipioID);
+	}
+
+	@Override
+	public List<PoliticasPublicas> politicas(Long municipioID) {
+		return iPoliticasPublicasRepository.findByEncuestaId(municipioID);
+	}
+
+	@Override
+	public List<Organizaciones> organizaciones(Long municipioID) {
+		return iOrganizacionRepository.findByEncuestaId(municipioID);
+	}
+
+	@Override
+	public List<InfraestructuraPublica> infraestructura(Long municipioID) {
+		return iInfraestructuraPublicaRepository.findByEncuestaId(municipioID);
+	}
+
+	@Override
+	public List<Finanza> finanzas(Long municipioID) {
+		return iFinanzaRepository.findByEncuestaId(municipioID);
+	}
+
+	@Override
+	public List<MediosDeComunicacion> mediosDeComunicacion(Long municipioID) {
+		return iMedioDeComunicacionRepository.findByMunicipioId(municipioID);
+	}
+
+	@Override
+	public Seguridad seguridad(Long encuestaID) {
+		Optional<Encuesta> oEncuesta = iEncuestaRepository.findById(encuestaID);
+		 if(oEncuesta.isPresent()) {
+			 return oEncuesta.get().getSeguridad();
+		 }
+		return null;
+	}
+
+	@Override
+	public IndicadoresDeGestion indicador(Long encuestaID) {
+		Optional<Encuesta> oEncuesta = iEncuestaRepository.findById(encuestaID);
+		 if(oEncuesta.isPresent()) {
+			 return oEncuesta.get().getIndicadores();
+		 }
+		return null;
+	}
+
+	@Override
+	public Territorio territorio(Long encuestaID) {
+		Optional<Encuesta> oEncuesta = iEncuestaRepository.findById(encuestaID);
+		 if(oEncuesta.isPresent()) {
+			 return oEncuesta.get().getTerritorio();
+		 }
+		return null;
 	}
 
 }

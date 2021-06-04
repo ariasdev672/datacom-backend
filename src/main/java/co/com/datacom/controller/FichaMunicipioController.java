@@ -31,5 +31,65 @@ public class FichaMunicipioController {
     public ResponseEntity<?> calidad_vida(@PathVariable("id") Long id) throws Exception {
 		return ResponseEntity.ok().body(this.fichaMunicipioService.calidadDeVida(id));
     }
+	
+	@GetMapping(value ="/{id}/viviendas", produces = MediaType.APPLICATION_JSON_VALUE)
+    public ResponseEntity<?> viviendas(@PathVariable("id") Long id) throws Exception {
+		return ResponseEntity.ok().body(this.fichaMunicipioService.viviendas(id));
+    }
+	
+	@GetMapping(value ="/{id}/educacion", produces = MediaType.APPLICATION_JSON_VALUE)
+    public ResponseEntity<?> educacion(@PathVariable("id") Long id) throws Exception {
+		return ResponseEntity.ok().body(this.fichaMunicipioService.educacion(id));
+    }
+	
+	@GetMapping(value ="/{id}/cobertura-servicios", produces = MediaType.APPLICATION_JSON_VALUE)
+    public ResponseEntity<?> coberturaServicio(@PathVariable("id") Long id) throws Exception {
+		return ResponseEntity.ok().body(this.fichaMunicipioService.coberturaServicios(id));
+    }
+	
+	@GetMapping(value ="/{id}/secretarias", produces = MediaType.APPLICATION_JSON_VALUE)
+    public ResponseEntity<?> secretarias(@PathVariable("id") Long id) throws Exception {
+		return ResponseEntity.ok().body(this.fichaMunicipioService.secretarias(id));
+    }
+	
+	@GetMapping(value ="/{id}/politicas", produces = MediaType.APPLICATION_JSON_VALUE)
+    public ResponseEntity<?> politicas(@PathVariable("id") Long id) throws Exception {
+		return ResponseEntity.ok().body(this.fichaMunicipioService.politicas(id));
+    }
+	
+	@GetMapping(value ="/{id}/organizaciones", produces = MediaType.APPLICATION_JSON_VALUE)
+    public ResponseEntity<?> organizaciones(@PathVariable("id") Long id) throws Exception {
+		return ResponseEntity.ok().body(this.fichaMunicipioService.organizaciones(id));
+    }
+	
+	@GetMapping(value ="/{id}/infraestructura", produces = MediaType.APPLICATION_JSON_VALUE)
+    public ResponseEntity<?> infraestrutura(@PathVariable("id") Long id) throws Exception {
+		return ResponseEntity.ok().body(this.fichaMunicipioService.infraestructura(id));
+    }
+	
+	@GetMapping(value ="/{id}/finanzas", produces = MediaType.APPLICATION_JSON_VALUE)
+    public ResponseEntity<?> finanzas(@PathVariable("id") Long id) throws Exception {
+		return ResponseEntity.ok().body(this.fichaMunicipioService.finanzas(id));
+    }
+	
+	@GetMapping(value ="/{id}/medio-comunicacion", produces = MediaType.APPLICATION_JSON_VALUE)
+    public ResponseEntity<?> medios(@PathVariable("id") Long id) throws Exception {
+		return ResponseEntity.ok().body(this.fichaMunicipioService.mediosDeComunicacion(id));
+    }
+	
+	@GetMapping(value ="/{id}/seguridad", produces = MediaType.APPLICATION_JSON_VALUE)
+    public ResponseEntity<?> seguridad(@PathVariable("id") Long id) throws Exception {
+		return ResponseEntity.ok().body(this.fichaMunicipioService.seguridad(id));
+    }
+	
+	@GetMapping(value ="/{id}/indicadores", produces = MediaType.APPLICATION_JSON_VALUE)
+    public ResponseEntity<?> indicadores(@PathVariable("id") Long id) throws Exception {
+		return ResponseEntity.ok().body(this.fichaMunicipioService.indicador(id));
+    }
+	
+	@GetMapping(value ="/{id}/territorio", produces = MediaType.APPLICATION_JSON_VALUE)
+    public ResponseEntity<?> territorio(@PathVariable("id") Long id) throws Exception {
+		return ResponseEntity.ok().body(this.fichaMunicipioService.territorio(id));
+    }
 
 }

@@ -28,21 +28,30 @@ public class Municipio  extends Transversal implements Serializable {
     @ManyToOne
     @JoinColumn(name="departamento_id", nullable=false)
     private Departamento departamento;
-    @OneToOne(mappedBy = "municipio")
-    private InformacionGeneral informacionGeneral;
-    @OneToMany(mappedBy = "municipioPoblacion")
-    private List<PoblacionPorRangoDeEdad> poblacionPorRangoDeEdads;
-    @OneToMany(mappedBy = "municipio")
-    private List<CalidadDeVida> calidadVida;
-    @OneToMany(mappedBy = "municipioCoberturaServicio")
-    private List<CoberturaEnServicios> coberturaEnServicios;
-    @OneToMany(mappedBy = "municipioEducacion")
-    private List<Educacion> listaEducacion;
-    @OneToMany(mappedBy = "municipioVivienda")
-    private List<Vivienda> listaVivienda;
-    @OneToMany(mappedBy = "municipioSeguridad")
-    private List<Seguridad> listaSeguridad;
-    @OneToMany(mappedBy = "administracionPublicaMunicipio")
-    private List<AdministracionPublica> administracionPublica;
+    
+//    @OneToOne(mappedBy = "municipio")
+//    private InformacionGeneral informacionGeneral;
+    
+//    @OneToMany(mappedBy = "municipioPoblacion")
+//    private List<PoblacionPorRangoDeEdad> poblacionPorRangoDeEdads;
+    
+    
+//    @OneToMany(mappedBy = "municipio")
+//    private List<CalidadDeVida> calidadVida;
+    
+//    @OneToMany(mappedBy = "municipioCoberturaServicio")
+//    private List<CoberturaEnServicios> coberturaEnServicios;
+    
+//    @OneToMany(mappedBy = "municipioEducacion")
+//    private List<Educacion> listaEducacion;
+    
+//    @OneToMany(mappedBy = "municipioVivienda")
+//    private List<Vivienda> listaVivienda;
+    
+//    @OneToMany(mappedBy = "municipioSeguridad")
+//    private List<Seguridad> listaSeguridad;
+    
+//    @OneToMany(mappedBy = "administracionPublicaMunicipio")
+//    private List<AdministracionPublica> administracionPublica;
 
 }

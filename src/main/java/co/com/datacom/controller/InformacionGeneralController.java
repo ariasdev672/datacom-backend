@@ -14,6 +14,8 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
 
+import javax.persistence.Column;
+
 @RestController
 @RequestMapping(value = "/informacion_general")
 public class InformacionGeneralController {
@@ -37,7 +39,8 @@ public class InformacionGeneralController {
 
     @PostMapping(value = "/", consumes = MediaType.APPLICATION_JSON_VALUE, produces = MediaType.APPLICATION_JSON_VALUE)
     public ResponseEntity<Long> registrar(@RequestBody InformacionGeneral informacionGeneral) throws Exception {
-        System.out.println("guardar "+informacionGeneral.getMunicipio().getId());
+//        System.out.println("guardar "+informacionGeneral.getMunicipio().getId());
+    	 System.err.println(informacionGeneral.getFechaFundacion());
         Long informacionGeneralID = this.informacionGeneralService.guardar(informacionGeneral);
         return ResponseEntity.status(HttpStatus.CREATED).body(informacionGeneralID);
     }
@@ -50,6 +53,8 @@ public class InformacionGeneralController {
         if(!oInformacionGeneral.isPresent()) {
             return ResponseEntity.notFound().build();
         }
+        
+        System.err.println(informacionGeneral.getFechaFundacion());
 
         InformacionGeneral informacionGeneralDTO = oInformacionGeneral.get();
         informacionGeneralDTO.setEstado(informacionGeneral.getEstado());
@@ -76,6 +81,28 @@ public class InformacionGeneralController {
         informacionGeneralDTO.setTasaFecundidad(informacionGeneral.getTasaFecundidad());
         informacionGeneralDTO.setTasaNatalidad(informacionGeneral.getTasaNatalidad());
         informacionGeneralDTO.setPoblacionUrbana(informacionGeneral.getPoblacionUrbana());
+        
+        informacionGeneralDTO.setDireccionAlcaldia(informacionGeneral.getDireccionAlcaldia());
+        informacionGeneralDTO.setNumeroFuncionarios(informacionGeneral.getNumeroFuncionarios());
+        informacionGeneralDTO.setTelefono(informacionGeneral.getTelefono());
+        informacionGeneralDTO.setHorarioDeAtencion(informacionGeneral.getHorarioDeAtencion());
+        informacionGeneralDTO.setCorreo(informacionGeneral.getCorreo());
+        informacionGeneralDTO.setPaginaWeb(informacionGeneral.getPaginaWeb());
+        informacionGeneralDTO.setPaginaDeFacebook(informacionGeneral.getPaginaDeFacebook());
+        
+        informacionGeneralDTO.setAlcalde(informacionGeneral.getAlcalde());
+        informacionGeneralDTO.setPartidoPolitico(informacionGeneral.getPartidoPolitico());
+        informacionGeneralDTO.setTelefonoAlcalde(informacionGeneral.getTelefonoAlcalde());
+        informacionGeneralDTO.setCorreoAlcalde(informacionGeneral.getCorreoAlcalde());
+        
+        informacionGeneralDTO.setPorcentajeElecciones(informacionGeneral.getPorcentajeElecciones());
+        informacionGeneralDTO.setTotalVotosAlcalde(informacionGeneral.getTotalVotosAlcalde());
+        informacionGeneralDTO.setPorcentajeVotos(informacionGeneral.getPorcentajeVotos());
+        
+        informacionGeneralDTO.setProductoArtesanal(informacionGeneral.getProductoArtesanal());
+        informacionGeneralDTO.setRiquesaNatural(informacionGeneral.getRiquesaNatural());
+        informacionGeneralDTO.setExpresionCultural(informacionGeneral.getExpresionCultural());
+        informacionGeneralDTO.setExpresionArtistica(informacionGeneral.getExpresionArtistica());
 
         return ResponseEntity.status(HttpStatus.CREATED).body(informacionGeneralService.guardar(informacionGeneralDTO));
     }

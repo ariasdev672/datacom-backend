@@ -5,6 +5,9 @@ import lombok.*;
 import lombok.experimental.SuperBuilder;
 
 import javax.persistence.*;
+
+import com.fasterxml.jackson.annotation.JsonProperty;
+
 import java.io.Serializable;
 
 
@@ -17,6 +20,8 @@ import java.io.Serializable;
 @SuperBuilder
 @ToString
 public class Educacion extends Transversal implements Serializable {
+	
+	private static final long serialVersionUID = 1L;
 
     @Column(name = "ano")
     private String ano;
@@ -50,7 +55,8 @@ public class Educacion extends Transversal implements Serializable {
     private Double puntajePromedioSaberMatematica;
     @Column(name = "puntaje_promedio_saber_lectura")
     private Double puntajePromedioSaberLectura;
-    @ManyToOne
-    @JoinColumn(name = "municipio_id")
-    private Municipio municipioEducacion;
+    @JsonProperty(access = JsonProperty.Access.WRITE_ONLY)
+    @OneToOne
+    @JoinColumn(name="encuesta_id", referencedColumnName = "id", nullable=true)
+    private Encuesta encuesta;
 }

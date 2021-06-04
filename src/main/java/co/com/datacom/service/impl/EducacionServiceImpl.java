@@ -30,4 +30,10 @@ public class EducacionServiceImpl implements EducacionService {
     public Optional<Educacion> listarPorId(Long id) throws Exception {
         return educacionRepository.findById(id);
     }
+
+	@Override
+	public void eliminarPorId(Long id) {
+		educacionRepository.deleteById(id);
+		
+	}
 }

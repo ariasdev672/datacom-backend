@@ -6,7 +6,13 @@ import lombok.experimental.SuperBuilder;
 
 import javax.persistence.Column;
 import javax.persistence.Entity;
+import javax.persistence.JoinColumn;
+import javax.persistence.ManyToOne;
+import javax.persistence.OneToOne;
 import javax.persistence.Table;
+
+import com.fasterxml.jackson.annotation.JsonProperty;
+
 import java.io.Serializable;
 
 @Entity
@@ -18,12 +24,31 @@ import java.io.Serializable;
 @Setter
 @ToString
 public class MediosDeComunicacion extends Transversal implements Serializable {
+	
+	private static final long serialVersionUID = 1L;
+	
+	@OneToOne
+    @JoinColumn(name = "tipo_medio_id", referencedColumnName = "id", nullable = false)
+    private Parametro tipoMedio;
 
-    @Column(name = "medios_periodisticos_locales")
-    private Boolean MedioPeriodisticosLocales;
-    @Column(name = "nombre_periodico")
-    private String nombrePeriodico;
-    @Column(name = "nombre_contacto_periodico")
-    private String nombreContactoPeriodico;
+    @Column(name = "nombre")
+    private String nombre;
+    
+    @Column(name = "contacto")
+    private String contacto;
+    
+    @Column(name = "telefono")
+    private String telefono;
+    
+    @Column(name = "alcance")
+    private String alcance;
+    
+    @Column(name = "publico")
+    private Boolean publico;
+    
+    @JsonProperty(access = JsonProperty.Access.WRITE_ONLY)
+    @ManyToOne
+    @JoinColumn(name = "encuesta_id")
+    private Encuesta encuesta;
 
 }
