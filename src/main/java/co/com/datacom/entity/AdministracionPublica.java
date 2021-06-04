@@ -29,6 +29,7 @@ public class AdministracionPublica extends Transversal implements Serializable {
     private String telefono;
     @Column(name = "correo")
     private String correo;
+    
     @JsonProperty(access = JsonProperty.Access.WRITE_ONLY)
     @ManyToOne
     @JoinColumn(name = "encuesta_id")

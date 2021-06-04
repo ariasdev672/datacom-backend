@@ -20,6 +20,8 @@ import java.io.Serializable;
 @AllArgsConstructor
 @SuperBuilder
 public class PoliticasPublicas extends Transversal implements Serializable {
+	
+	private static final long serialVersionUID = 1L;
 
     @OneToOne
     @JoinColumn(name = "politica_id", referencedColumnName = "id", nullable = false)

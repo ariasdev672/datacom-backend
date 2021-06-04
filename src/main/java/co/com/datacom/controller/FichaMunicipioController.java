@@ -91,5 +91,10 @@ public class FichaMunicipioController {
     public ResponseEntity<?> territorio(@PathVariable("id") Long id) throws Exception {
 		return ResponseEntity.ok().body(this.fichaMunicipioService.territorio(id));
     }
+	
+	@GetMapping(value ="/{id}/productos", produces = MediaType.APPLICATION_JSON_VALUE)
+    public ResponseEntity<?> productos(@PathVariable("id") Long id) throws Exception {
+		return ResponseEntity.ok().body(this.fichaMunicipioService.productos(id));
+    }
 
 }

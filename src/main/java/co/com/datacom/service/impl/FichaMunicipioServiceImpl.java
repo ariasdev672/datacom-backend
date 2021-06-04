@@ -16,10 +16,10 @@ import co.com.datacom.entity.IndicadoresDeGestion;
 import co.com.datacom.entity.InformacionGeneral;
 import co.com.datacom.entity.InfraestructuraPublica;
 import co.com.datacom.entity.MediosDeComunicacion;
-import co.com.datacom.entity.Municipio;
 import co.com.datacom.entity.Organizaciones;
 import co.com.datacom.entity.PoblacionPorRangoDeEdad;
 import co.com.datacom.entity.PoliticasPublicas;
+import co.com.datacom.entity.Producto;
 import co.com.datacom.entity.Seguridad;
 import co.com.datacom.entity.Territorio;
 import co.com.datacom.entity.Vivienda;
@@ -33,6 +33,7 @@ import co.com.datacom.repository.IInfraestructuraPublicaRepository;
 import co.com.datacom.repository.IMedioDeComunicacionRepository;
 import co.com.datacom.repository.IOrganizacionRepository;
 import co.com.datacom.repository.IPoliticasPublicasRepository;
+import co.com.datacom.repository.IProductosRepository;
 import co.com.datacom.repository.ITerritorioRepository;
 import co.com.datacom.repository.MunicipioRepository;
 import co.com.datacom.repository.ServicioRepository;
@@ -83,6 +84,9 @@ public class FichaMunicipioServiceImpl implements IFichaMunicipioService {
 	
 	@Autowired
 	private ITerritorioRepository iTerritorioRepository;
+	
+	@Autowired
+	private IProductosRepository iProductosRepository;
 
 	@Override
 	public InformacionGeneral informacionGeneral(Long encuestaID) {
@@ -193,6 +197,11 @@ public class FichaMunicipioServiceImpl implements IFichaMunicipioService {
 			 return oEncuesta.get().getTerritorio();
 		 }
 		return null;
+	}
+
+	@Override
+	public List<Producto> productos(Long municipioID) {
+		return iProductosRepository.findByEncuestaId(municipioID);
 	}
 
 }

@@ -1,20 +1,22 @@
 package co.com.datacom.controller;
 
 
-import co.com.datacom.entity.InformacionGeneral;
-import co.com.datacom.entity.Municipio;
-import co.com.datacom.service.InformacionGeneralService;
+import java.util.Optional;
+
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.annotation.*;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.PutMapping;
+import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RestController;
 
-import java.util.ArrayList;
-import java.util.List;
-import java.util.Optional;
-
-import javax.persistence.Column;
+import co.com.datacom.entity.InformacionGeneral;
+import co.com.datacom.service.InformacionGeneralService;
 
 @RestController
 @RequestMapping(value = "/informacion_general")
@@ -103,6 +105,16 @@ public class InformacionGeneralController {
         informacionGeneralDTO.setRiquesaNatural(informacionGeneral.getRiquesaNatural());
         informacionGeneralDTO.setExpresionCultural(informacionGeneral.getExpresionCultural());
         informacionGeneralDTO.setExpresionArtistica(informacionGeneral.getExpresionArtistica());
+        
+        informacionGeneralDTO.setNoManzanas(informacionGeneral.getNoManzanas());
+        informacionGeneralDTO.setDistanciaTiempo(informacionGeneral.getDistanciaTiempo());
+        informacionGeneralDTO.setDistanciaKm(informacionGeneral.getDistanciaKm());
+        informacionGeneralDTO.setLongitudOleoducto(informacionGeneral.getLongitudOleoducto());
+        informacionGeneralDTO.setNombreInspector(informacionGeneral.getNombreInspector());
+        informacionGeneralDTO.setDireccionInspector(informacionGeneral.getDireccionInspector());
+        informacionGeneralDTO.setTelefonoInspector(informacionGeneral.getTelefonoInspector());
+        informacionGeneralDTO.setPromedio_personas_hogar(informacionGeneral.getPromedio_personas_hogar());
+        informacionGeneralDTO.setTieneComiteEmergencia(informacionGeneral.getTieneComiteEmergencia());
 
         return ResponseEntity.status(HttpStatus.CREATED).body(informacionGeneralService.guardar(informacionGeneralDTO));
     }

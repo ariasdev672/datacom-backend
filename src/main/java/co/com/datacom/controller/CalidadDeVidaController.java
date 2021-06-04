@@ -1,15 +1,21 @@
 package co.com.datacom.controller;
 
-import co.com.datacom.entity.CalidadDeVida;
-import co.com.datacom.entity.Educacion;
-import co.com.datacom.service.CalidadDeVidaService;
+import java.util.Optional;
+
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.annotation.*;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.PutMapping;
+import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RestController;
 
-import java.util.Optional;
+import co.com.datacom.entity.CalidadDeVida;
+import co.com.datacom.service.CalidadDeVidaService;
 
 @RestController
 @RequestMapping(value = "/calidad-de-vida")
@@ -58,6 +64,8 @@ public class CalidadDeVidaController {
         calidadDeVidaDB.setPcmRural(calidadVida.getPcmRural());
         calidadDeVidaDB.setPcmUrbano(calidadVida.getPcmUrbano());
         calidadDeVidaDB.setPcm(calidadVida.getPcm());
+        calidadDeVidaDB.setNoPersonasContributivo(calidadVida.getNoPersonasContributivo());
+        calidadDeVidaDB.setNoPersonasSubsidiado(calidadVida.getNoPersonasSubsidiado());
 
         return ResponseEntity.status(HttpStatus.CREATED).body(calidadDeVidaService.guardar(calidadDeVidaDB));
 

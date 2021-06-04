@@ -1,13 +1,22 @@
 package co.com.datacom.entity;
 
-import com.fasterxml.jackson.annotation.JsonFormat;
-import com.fasterxml.jackson.annotation.JsonProperty;
-import lombok.*;
-import lombok.experimental.SuperBuilder;
-
-import javax.persistence.*;
 import java.io.Serializable;
-import java.util.Date;
+
+import javax.persistence.Column;
+import javax.persistence.Entity;
+import javax.persistence.JoinColumn;
+import javax.persistence.ManyToOne;
+import javax.persistence.OneToOne;
+import javax.persistence.Table;
+
+import com.fasterxml.jackson.annotation.JsonProperty;
+
+import lombok.AllArgsConstructor;
+import lombok.Getter;
+import lombok.NoArgsConstructor;
+import lombok.Setter;
+import lombok.ToString;
+import lombok.experimental.SuperBuilder;
 
 @Table(name = "informacion_general")
 @Entity
@@ -28,7 +37,11 @@ public class InformacionGeneral extends Transversal implements Serializable {
     
     @ManyToOne
     @JoinColumn(name="id_municipio", nullable=true)
-    private Municipio municipio;    
+    private Municipio municipio;
+    
+    @ManyToOne
+    @JoinColumn(name="comunidad_id", nullable=true)
+    private Comunidad comunidad;  
     
     @Column(name = "region")
     private String region;
@@ -59,7 +72,7 @@ public class InformacionGeneral extends Transversal implements Serializable {
     @Column(name = "personaje_representativo")
     private String personajeRepresentativo;
     @Column(name = "poblacion_urbana")
-    private Integer poblacionUrbana;
+    private double poblacionUrbana;
     @Column(name = "poblacion_rural")
     private Integer poblacionRural;
     @Column(name = "no_hombres")
@@ -119,6 +132,33 @@ public class InformacionGeneral extends Transversal implements Serializable {
     
     @Column(name = "expresion_artistica", nullable = true, length = 155)
     private String expresionArtistica;
+    
+    @Column(name = "no_manzanas", nullable = true, length = 15)
+    private String noManzanas;
+    
+    @Column(name = "distancia_tiempo", nullable = true, length = 45)
+    private String distanciaTiempo;
+    
+    @Column(name = "distancia_km", nullable = true, length = 15)
+    private String distanciaKm;
+    
+    @Column(name = "longitud_oleoducto", nullable = true, length = 150)
+    private String longitudOleoducto;
+    
+    @Column(name = "nombre_inspector", nullable = true, length = 150)
+    private String nombreInspector;
+    
+    @Column(name = "direccion_inspector", nullable = true, length = 150)
+    private String direccionInspector;
+    
+    @Column(name = "telefono_inspector", nullable = true, length = 15)
+    private String telefonoInspector;
+    
+    @Column(name = "promedio_personas_hogar", nullable = true, length = 15)
+    private String promedio_personas_hogar;
+    
+    @Column(name = "tiene_comite_emergencia")
+    private Boolean tieneComiteEmergencia;
 
 
 }

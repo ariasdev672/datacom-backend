@@ -14,6 +14,7 @@ import co.com.datacom.entity.MediosDeComunicacion;
 import co.com.datacom.entity.Organizaciones;
 import co.com.datacom.entity.PoblacionPorRangoDeEdad;
 import co.com.datacom.entity.PoliticasPublicas;
+import co.com.datacom.entity.Producto;
 import co.com.datacom.entity.Seguridad;
 import co.com.datacom.entity.Territorio;
 import co.com.datacom.entity.Vivienda;
@@ -49,5 +50,7 @@ public interface IFichaMunicipioService {
 	Territorio territorio(Long municipioID);
 	
 	List<MediosDeComunicacion> mediosDeComunicacion(Long municipioID);
+	
+	List<Producto> productos(Long municipioID);
 
 }

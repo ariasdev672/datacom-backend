@@ -9,11 +9,13 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
 import co.com.datacom.entity.Encuesta;
+import co.com.datacom.entity.Producto;
 import co.com.datacom.service.IEncuestaService;
 
 @RestController
@@ -42,6 +44,22 @@ public class EncuestaController {
 		Long encuestaID = this.service.guardar(encuesta);
 		return ResponseEntity.status(HttpStatus.CREATED).body(encuestaID);
 	}
+	
+	@PutMapping(value = "/{id}", consumes = MediaType.APPLICATION_JSON_VALUE, produces = MediaType.APPLICATION_JSON_VALUE)
+    public ResponseEntity<?> modificar(@RequestBody Encuesta encuesta, @PathVariable("id") Long id) throws Exception {
+
+        Optional<Encuesta> oEncuesta = this.service.listarPorId(id);
+
+        if(!oEncuesta.isPresent()) {
+            return ResponseEntity.notFound().build();
+        }
+        
+        Encuesta encuestaDB = oEncuesta.get();
+        encuestaDB.setEncuestaCerrada(encuesta.getEncuestaCerrada());
+
+        return ResponseEntity.status(HttpStatus.CREATED).body(service.guardar(encuestaDB));
+
+    }
 	
 	@GetMapping(value ="/en-proceso", produces = MediaType.APPLICATION_JSON_VALUE)
 	public ResponseEntity<?> enProceso() throws Exception {
