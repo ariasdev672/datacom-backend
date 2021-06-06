@@ -20,6 +20,8 @@ import java.io.Serializable;
 @Entity
 @Table(name = "administracion_publica")
 public class AdministracionPublica extends Transversal implements Serializable {
+	
+	private static final long serialVersionUID = 1L;
 
     @OneToOne
     @JoinColumn(name = "gabinete_id", referencedColumnName = "id", nullable = false)
@@ -29,6 +31,7 @@ public class AdministracionPublica extends Transversal implements Serializable {
     private String telefono;
     @Column(name = "correo")
     private String correo;
+    
     @JsonProperty(access = JsonProperty.Access.WRITE_ONLY)
     @ManyToOne
     @JoinColumn(name = "encuesta_id")
