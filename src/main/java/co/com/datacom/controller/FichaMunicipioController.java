@@ -96,5 +96,25 @@ public class FichaMunicipioController {
     public ResponseEntity<?> productos(@PathVariable("id") Long id) throws Exception {
 		return ResponseEntity.ok().body(this.fichaMunicipioService.productos(id));
     }
+	
+	@GetMapping(value ="/{id}/vias", produces = MediaType.APPLICATION_JSON_VALUE)
+    public ResponseEntity<?> vias(@PathVariable("id") Long id) throws Exception {
+		return ResponseEntity.ok().body(this.fichaMunicipioService.vias(id));
+    }
+	
+	@GetMapping(value ="/{id}/ecosistemas", produces = MediaType.APPLICATION_JSON_VALUE)
+    public ResponseEntity<?> ecosistemas(@PathVariable("id") Long id) throws Exception {
+		return ResponseEntity.ok().body(this.fichaMunicipioService.ecosistemas(id));
+    }
+	
+	@GetMapping(value ="/{id}/infrasalud", produces = MediaType.APPLICATION_JSON_VALUE)
+    public ResponseEntity<?> infraestructuraSalud(@PathVariable("id") Long id) throws Exception {
+		return ResponseEntity.ok().body(this.fichaMunicipioService.infraestructuraSalud(id));
+    }
+	
+	@GetMapping(value ="/{id}/atencion-poblacion-infantil", produces = MediaType.APPLICATION_JSON_VALUE)
+    public ResponseEntity<?> atencionPoblacionInfantil(@PathVariable("id") Long id) throws Exception {
+		return ResponseEntity.ok().body(this.fichaMunicipioService.atencionPoblacionInfantil(id));
+    }
 
 }

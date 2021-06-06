@@ -7,14 +7,17 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
 import co.com.datacom.entity.AdministracionPublica;
+import co.com.datacom.entity.AtencionPoblacionInfantil;
 import co.com.datacom.entity.CalidadDeVida;
 import co.com.datacom.entity.CoberturaEnServicios;
+import co.com.datacom.entity.Ecosistema;
 import co.com.datacom.entity.Educacion;
 import co.com.datacom.entity.Encuesta;
 import co.com.datacom.entity.Finanza;
 import co.com.datacom.entity.IndicadoresDeGestion;
 import co.com.datacom.entity.InformacionGeneral;
 import co.com.datacom.entity.InfraestructuraPublica;
+import co.com.datacom.entity.InfraestructuraSalud;
 import co.com.datacom.entity.MediosDeComunicacion;
 import co.com.datacom.entity.Organizaciones;
 import co.com.datacom.entity.PoblacionPorRangoDeEdad;
@@ -22,42 +25,25 @@ import co.com.datacom.entity.PoliticasPublicas;
 import co.com.datacom.entity.Producto;
 import co.com.datacom.entity.Seguridad;
 import co.com.datacom.entity.Territorio;
+import co.com.datacom.entity.ViasAcceso;
 import co.com.datacom.entity.Vivienda;
-import co.com.datacom.repository.CalidadDeVidaRepository;
-import co.com.datacom.repository.EducacionRepository;
 import co.com.datacom.repository.IAdministracionPublicaRepository;
+import co.com.datacom.repository.IAtencionPoblacionInfantilRepository;
+import co.com.datacom.repository.IEcosistemaRepository;
 import co.com.datacom.repository.IEncuestaRepository;
 import co.com.datacom.repository.IFinanzaRepository;
-import co.com.datacom.repository.IIndicadorGestionRepository;
 import co.com.datacom.repository.IInfraestructuraPublicaRepository;
+import co.com.datacom.repository.IInfraestructuraSaludRepository;
 import co.com.datacom.repository.IMedioDeComunicacionRepository;
 import co.com.datacom.repository.IOrganizacionRepository;
 import co.com.datacom.repository.IPoliticasPublicasRepository;
 import co.com.datacom.repository.IProductosRepository;
-import co.com.datacom.repository.ITerritorioRepository;
-import co.com.datacom.repository.MunicipioRepository;
-import co.com.datacom.repository.ServicioRepository;
-import co.com.datacom.repository.ViviendaRepository;
+import co.com.datacom.repository.IViasAccesoRepository;
 import co.com.datacom.service.IFichaMunicipioService;
 
 @Service
 public class FichaMunicipioServiceImpl implements IFichaMunicipioService {
-	
-	@Autowired
-    private MunicipioRepository municipioRepository;
-	
-	@Autowired
-    private CalidadDeVidaRepository calidadDeVidaRepository;
-	
-	@Autowired
-    private ViviendaRepository viviendaRepository;
-	
-	@Autowired
-    private EducacionRepository educacionRepository;
-	
-	@Autowired
-    private ServicioRepository servicioRepository;
-	
+			
 	@Autowired
     private IAdministracionPublicaRepository iAdministracionPublicaRepository;
 	
@@ -80,13 +66,19 @@ public class FichaMunicipioServiceImpl implements IFichaMunicipioService {
 	private IMedioDeComunicacionRepository iMedioDeComunicacionRepository;
 	
 	@Autowired
-	private IIndicadorGestionRepository iIndicadorGestionRepository;
-	
-	@Autowired
-	private ITerritorioRepository iTerritorioRepository;
-	
-	@Autowired
 	private IProductosRepository iProductosRepository;
+	
+	@Autowired
+	private IViasAccesoRepository iViasAccesoRepository;
+	
+	@Autowired
+	private IEcosistemaRepository iEcosistemaRepository;
+	
+	@Autowired
+	private IInfraestructuraSaludRepository iInfraestructuraSaludRepository;
+	
+	@Autowired
+	private IAtencionPoblacionInfantilRepository iAtencionPoblacionInfantilRepository;
 
 	@Override
 	public InformacionGeneral informacionGeneral(Long encuestaID) {
@@ -202,6 +194,26 @@ public class FichaMunicipioServiceImpl implements IFichaMunicipioService {
 	@Override
 	public List<Producto> productos(Long municipioID) {
 		return iProductosRepository.findByEncuestaId(municipioID);
+	}
+
+	@Override
+	public List<ViasAcceso> vias(Long municipioID) {
+		return iViasAccesoRepository.findByEncuestaId(municipioID);
+	}
+
+	@Override
+	public List<Ecosistema> ecosistemas(Long encuestaID) {
+		return iEcosistemaRepository.findByEncuestaId(encuestaID);
+	}
+
+	@Override
+	public List<InfraestructuraSalud> infraestructuraSalud(Long encuestaID) {
+		return iInfraestructuraSaludRepository.findByEncuestaId(encuestaID);
+	}
+
+	@Override
+	public List<AtencionPoblacionInfantil> atencionPoblacionInfantil(Long encuestaID) {
+		return iAtencionPoblacionInfantilRepository.findByEncuestaId(encuestaID);
 	}
 
 }
