@@ -18,6 +18,7 @@ import co.com.datacom.entity.IndicadoresDeGestion;
 import co.com.datacom.entity.InformacionGeneral;
 import co.com.datacom.entity.InfraestructuraPublica;
 import co.com.datacom.entity.InfraestructuraSalud;
+import co.com.datacom.entity.InstitucionesEducativas;
 import co.com.datacom.entity.MediosDeComunicacion;
 import co.com.datacom.entity.Organizaciones;
 import co.com.datacom.entity.PoblacionPorRangoDeEdad;
@@ -39,6 +40,7 @@ import co.com.datacom.repository.IOrganizacionRepository;
 import co.com.datacom.repository.IPoliticasPublicasRepository;
 import co.com.datacom.repository.IProductosRepository;
 import co.com.datacom.repository.IViasAccesoRepository;
+import co.com.datacom.repository.InstitucionesEducativasRepository;
 import co.com.datacom.service.IFichaMunicipioService;
 
 @Service
@@ -79,6 +81,9 @@ public class FichaMunicipioServiceImpl implements IFichaMunicipioService {
 	
 	@Autowired
 	private IAtencionPoblacionInfantilRepository iAtencionPoblacionInfantilRepository;
+	
+	@Autowired
+	private InstitucionesEducativasRepository iInstitucionesEducativasRepository;
 
 	@Override
 	public InformacionGeneral informacionGeneral(Long encuestaID) {
@@ -214,6 +219,11 @@ public class FichaMunicipioServiceImpl implements IFichaMunicipioService {
 	@Override
 	public List<AtencionPoblacionInfantil> atencionPoblacionInfantil(Long encuestaID) {
 		return iAtencionPoblacionInfantilRepository.findByEncuestaId(encuestaID);
+	}
+
+	@Override
+	public List<InstitucionesEducativas> institucionesEducativas(Long encuestaID) {
+		return iInstitucionesEducativasRepository.findByEncuestaId(encuestaID);
 	}
 
 }
