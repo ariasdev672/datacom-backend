@@ -29,4 +29,9 @@ public class PersonalInstitucionEducativaServiceImpl implements PersonalInstituc
     public Optional<PersonalInstitucionEducativa> listarPorId(Long id) throws Exception {
         return personalInstitucionEducacionRepository.findById(id);
     }
+
+	@Override
+	public List<PersonalInstitucionEducativa> listarPorIdInstitucion(Long institucionID) {
+		return personalInstitucionEducacionRepository.findByInstitucion_Id(institucionID);
+	}
 }
