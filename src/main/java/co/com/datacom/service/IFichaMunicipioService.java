@@ -13,6 +13,7 @@ import co.com.datacom.entity.IndicadoresDeGestion;
 import co.com.datacom.entity.InformacionGeneral;
 import co.com.datacom.entity.InfraestructuraPublica;
 import co.com.datacom.entity.InfraestructuraSalud;
+import co.com.datacom.entity.InstitucionesEducativas;
 import co.com.datacom.entity.MediosDeComunicacion;
 import co.com.datacom.entity.Organizaciones;
 import co.com.datacom.entity.PoblacionPorRangoDeEdad;
@@ -64,5 +65,7 @@ public interface IFichaMunicipioService {
 	List<InfraestructuraSalud> infraestructuraSalud(Long encuestaID);
 	
 	List<AtencionPoblacionInfantil> atencionPoblacionInfantil(Long encuestaID);
+	
+	List<InstitucionesEducativas> institucionesEducativas(Long encuestaID);
 
 }

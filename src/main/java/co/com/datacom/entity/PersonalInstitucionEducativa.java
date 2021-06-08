@@ -9,6 +9,7 @@ import lombok.Setter;
 import javax.persistence.Entity;
 import javax.persistence.JoinColumn;
 import javax.persistence.ManyToOne;
+import javax.persistence.OneToOne;
 import javax.persistence.Table;
 
 @Entity
@@ -22,4 +23,8 @@ public class PersonalInstitucionEducativa extends DatosPersonales {
     @ManyToOne
     @JoinColumn(name = "id_institucion_educativa")
     private InstitucionesEducativas intitucionesEducativas;
+    
+    @OneToOne
+    @JoinColumn(name = "cargo_id", referencedColumnName = "id", nullable = false)
+    private Parametro cargo;
 }

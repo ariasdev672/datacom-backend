@@ -1,5 +1,7 @@
 package co.com.datacom.controller;
 
+import java.util.ArrayList;
+import java.util.List;
 import java.util.Optional;
 
 import org.springframework.beans.factory.annotation.Autowired;
@@ -15,7 +17,11 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
 import co.com.datacom.entity.InfraestructuraSalud;
+import co.com.datacom.entity.PersonaInfraestructuraSalud;
+import co.com.datacom.entity.ServicioInfraestructuraSalud;
 import co.com.datacom.service.IInfraestructuraSaludService;
+import co.com.datacom.service.IPersonalInfraestructuraSaludService;
+import co.com.datacom.service.IServicioInfraestructuraSaludService;
 
 @RestController
 @RequestMapping(value = "infrasalud")
@@ -23,6 +29,12 @@ public class InfraestructuraSaludController {
 	
 	@Autowired
 	private IInfraestructuraSaludService service;
+	
+	@Autowired
+	private IPersonalInfraestructuraSaludService personalService;
+	
+	@Autowired
+	private IServicioInfraestructuraSaludService serviciosService;
 	
 	@GetMapping(value ="/", produces = MediaType.APPLICATION_JSON_VALUE)
     public ResponseEntity<?> listar() throws Exception {
@@ -59,6 +71,30 @@ public class InfraestructuraSaludController {
 
         return ResponseEntity.status(HttpStatus.CREATED).body(service.guardar(infraSaludDB));
 
+    }
+    
+    @GetMapping(value = "/{id}/personal")
+    public ResponseEntity<?> listarPersonal(@PathVariable("id") Long id) throws Exception {
+    	List<PersonaInfraestructuraSalud> personal = new ArrayList<>();
+        try {
+        	personal = personalService.listarPorIdInstitucion(id);
+        } catch (Exception e) {
+            System.err.println("error-->"+e.getMessage());
+            return new ResponseEntity<List<PersonaInfraestructuraSalud>>(personal, HttpStatus.INTERNAL_SERVER_ERROR);
+        }
+        return new ResponseEntity<List<PersonaInfraestructuraSalud>>(personal, HttpStatus.OK);
+    }
+    
+    @GetMapping(value = "/{id}/servicios")
+    public ResponseEntity<?> listarServicios(@PathVariable("id") Long id) throws Exception {
+    	List<ServicioInfraestructuraSalud> servicioSalud = new ArrayList<>();
+        try {
+        	servicioSalud = serviciosService.listarPorIdInstitucion(id);
+        } catch (Exception e) {
+            System.err.println("error-->"+e.getMessage());
+            return new ResponseEntity<List<ServicioInfraestructuraSalud>>(servicioSalud, HttpStatus.INTERNAL_SERVER_ERROR);
+        }
+        return new ResponseEntity<List<ServicioInfraestructuraSalud>>(servicioSalud, HttpStatus.OK);
     }
 
 }
