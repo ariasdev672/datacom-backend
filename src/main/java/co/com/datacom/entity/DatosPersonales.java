@@ -7,12 +7,14 @@ import lombok.Setter;
 import lombok.experimental.SuperBuilder;
 
 import javax.persistence.Column;
+import javax.persistence.MappedSuperclass;
 
 @AllArgsConstructor
 @NoArgsConstructor
 @SuperBuilder
 @Getter
 @Setter
+@MappedSuperclass
 public class DatosPersonales extends Transversal{
     @Column(name = "nombre")
     private String nombre;

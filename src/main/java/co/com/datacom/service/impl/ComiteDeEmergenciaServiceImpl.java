@@ -29,4 +29,8 @@ public class ComiteDeEmergenciaServiceImpl implements ComiteDeEmergenciaService 
     public Optional<ComiteEmergencia> listarPorId(Long id) throws Exception {
         return comiteDeEmergenciaRepository.findById(id);
     }
+    @Override
+    public List<ComiteEmergencia> listarPorEncuesta(Long id) throws Exception {
+        return comiteDeEmergenciaRepository.findByEncuesta_Id(id);
+    }
 }

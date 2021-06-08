@@ -49,4 +49,9 @@ public class ComiteDeEmergenciaController {
         }
         return ResponseEntity.notFound().build();
     }
+    @GetMapping(value = "/encuesta/{id}")
+    public ResponseEntity<?> listarPorEncuesta(@PathVariable("id") Long id) throws Exception {
+        return ResponseEntity.ok(comiteDeEmergenciaService.listarPorEncuesta(id));
+    }
+
     }

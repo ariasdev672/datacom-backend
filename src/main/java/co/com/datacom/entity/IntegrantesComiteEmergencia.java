@@ -1,9 +1,20 @@
 package co.com.datacom.entity;
 
-import javax.persistence.JoinColumn;
-import javax.persistence.ManyToOne;
-import javax.persistence.OneToOne;
+import lombok.AllArgsConstructor;
+import lombok.Getter;
+import lombok.NoArgsConstructor;
+import lombok.Setter;
+import lombok.experimental.SuperBuilder;
 
+import javax.persistence.*;
+
+@Entity
+@Table(name = "integrante_comite_emergencia")
+@AllArgsConstructor
+@NoArgsConstructor
+@Getter
+@Setter
+@SuperBuilder
 public class IntegrantesComiteEmergencia extends DatosPersonales{
     @OneToOne
     @JoinColumn(name="tipo_cargo_id", referencedColumnName = "id", nullable=true)
