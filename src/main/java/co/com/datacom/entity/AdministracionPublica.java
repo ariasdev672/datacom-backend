@@ -27,8 +27,12 @@ public class AdministracionPublica extends Transversal implements Serializable {
     @JoinColumn(name = "gabinete_id", referencedColumnName = "id", nullable = false)
     private Parametro idGabinete;
     
+    @Column(name = "nombre_contacto")
+    private String nombreContacto;
+    
     @Column(name = "telefono")
     private String telefono;
+    
     @Column(name = "correo")
     private String correo;
     

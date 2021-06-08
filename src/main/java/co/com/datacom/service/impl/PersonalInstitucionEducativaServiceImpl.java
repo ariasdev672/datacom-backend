@@ -34,4 +34,9 @@ public class PersonalInstitucionEducativaServiceImpl implements PersonalInstituc
 	public List<PersonalInstitucionEducativa> listarPorIdInstitucion(Long institucionID) {
 		return personalInstitucionEducacionRepository.findByInstitucion_Id(institucionID);
 	}
+
+	@Override
+	public void eliminarPorId(Long id) {
+		personalInstitucionEducacionRepository.deleteById(id);		
+	}
 }

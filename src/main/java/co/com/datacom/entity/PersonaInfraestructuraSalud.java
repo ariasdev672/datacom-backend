@@ -10,7 +10,7 @@ import lombok.experimental.SuperBuilder;
 import javax.persistence.*;
 
 @Entity
-@Table
+@Table(name = "personal_infrasalud")
 @NoArgsConstructor
 @AllArgsConstructor
 @SuperBuilder
