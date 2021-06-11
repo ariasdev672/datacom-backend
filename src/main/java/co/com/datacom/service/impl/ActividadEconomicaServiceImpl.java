@@ -27,4 +27,9 @@ public class ActividadEconomicaServiceImpl implements ActividadEconomicaService 
     public Optional<ActividadEconomica> listarPorId(Long id) throws Exception {
         return actividadesEconomicasRepository.findById(id);
     }
+
+    @Override
+    public List<ActividadEconomica> listarPorEncuesta(Long id) throws Exception {
+        return actividadesEconomicasRepository.findByEncuesta_Id(id);
+    }
 }

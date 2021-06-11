@@ -29,4 +29,9 @@ public class ParticipacionCiudadanaServiceImpl implements ParticipacionCuidadana
     public Optional<ParticipacionCiudadana> listarPorId(Long id) throws Exception {
         return participacionCiudadanaRepository.findById(id);
     }
+
+    @Override
+    public List<ParticipacionCiudadana> listarPorEncuesta(Long id) {
+        return participacionCiudadanaRepository.findByEncuesta_Id(id);
+    }
 }

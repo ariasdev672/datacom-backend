@@ -23,4 +23,8 @@ public class ParticipacionCiudadana extends Transversal{
 
     @Column(name = "observacion")
     private String  observacion;
+
+    @ManyToOne
+    @JoinColumn(name="encuesta_id", referencedColumnName = "id", nullable=true)
+    private Encuesta encuesta;
 }

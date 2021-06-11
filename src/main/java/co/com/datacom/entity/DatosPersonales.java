@@ -15,7 +15,7 @@ import javax.persistence.MappedSuperclass;
 @MappedSuperclass
 @Getter
 @Setter
-@MappedSuperclass
+
 public class DatosPersonales extends Transversal{
 	
     @Column(name = "nombre")
