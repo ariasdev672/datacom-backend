@@ -14,6 +14,7 @@ import co.com.datacom.entity.Ecosistema;
 import co.com.datacom.entity.Educacion;
 import co.com.datacom.entity.Encuesta;
 import co.com.datacom.entity.Finanza;
+import co.com.datacom.entity.IcoDetalleAutoevaluacion;
 import co.com.datacom.entity.IndicadoresDeGestion;
 import co.com.datacom.entity.InformacionGeneral;
 import co.com.datacom.entity.InfraestructuraPublica;
@@ -33,6 +34,7 @@ import co.com.datacom.repository.IAtencionPoblacionInfantilRepository;
 import co.com.datacom.repository.IEcosistemaRepository;
 import co.com.datacom.repository.IEncuestaRepository;
 import co.com.datacom.repository.IFinanzaRepository;
+import co.com.datacom.repository.IIcoDetalleAutoevaluacionRepository;
 import co.com.datacom.repository.IInfraestructuraPublicaRepository;
 import co.com.datacom.repository.IInfraestructuraSaludRepository;
 import co.com.datacom.repository.IMedioDeComunicacionRepository;
@@ -84,6 +86,9 @@ public class FichaMunicipioServiceImpl implements IFichaMunicipioService {
 	
 	@Autowired
 	private InstitucionesEducativasRepository iInstitucionesEducativasRepository;
+	
+	@Autowired
+	private IIcoDetalleAutoevaluacionRepository iIcoDetalleAutoevaluacionRepository;
 
 	@Override
 	public InformacionGeneral informacionGeneral(Long encuestaID) {
@@ -224,6 +229,11 @@ public class FichaMunicipioServiceImpl implements IFichaMunicipioService {
 	@Override
 	public List<InstitucionesEducativas> institucionesEducativas(Long encuestaID) {
 		return iInstitucionesEducativasRepository.findByEncuestaId(encuestaID);
+	}
+
+	@Override
+	public List<IcoDetalleAutoevaluacion> detalleAutoevaluacion(Long encuestaID) {
+		return iIcoDetalleAutoevaluacionRepository.findByEncuestaId(encuestaID);
 	}
 
 }

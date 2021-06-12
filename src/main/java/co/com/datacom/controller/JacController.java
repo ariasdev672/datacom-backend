@@ -55,6 +55,7 @@ public class JacController {
         jacDB.setComunidad(jac.getComunidad());
         jacDB.setNit(jac.getNit());
         jacDB.setNombre(jac.getNombre());
+        jacDB.setAreaInfluencia(jac.getAreaInfluencia());
         jacDB.setRepresentanteLegal(jac.getRepresentanteLegal());
 
         return ResponseEntity.status(HttpStatus.CREATED).body(service.guardar(jacDB));

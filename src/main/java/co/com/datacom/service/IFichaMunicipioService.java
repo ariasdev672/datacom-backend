@@ -9,6 +9,7 @@ import co.com.datacom.entity.CoberturaEnServicios;
 import co.com.datacom.entity.Ecosistema;
 import co.com.datacom.entity.Educacion;
 import co.com.datacom.entity.Finanza;
+import co.com.datacom.entity.IcoDetalleAutoevaluacion;
 import co.com.datacom.entity.IndicadoresDeGestion;
 import co.com.datacom.entity.InformacionGeneral;
 import co.com.datacom.entity.InfraestructuraPublica;
@@ -67,5 +68,7 @@ public interface IFichaMunicipioService {
 	List<AtencionPoblacionInfantil> atencionPoblacionInfantil(Long encuestaID);
 	
 	List<InstitucionesEducativas> institucionesEducativas(Long encuestaID);
+	
+	List<IcoDetalleAutoevaluacion> detalleAutoevaluacion(Long encuestaID);
 
 }

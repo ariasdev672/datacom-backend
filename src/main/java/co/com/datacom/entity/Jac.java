@@ -36,7 +36,10 @@ public class Jac extends Transversal implements Serializable {
 	@Column(name = "representante_legal", length=150)
     private String representanteLegal;
 	
-	@JsonProperty(access = JsonProperty.Access.WRITE_ONLY)
+	@Column(name = "area_influencia")
+    private Boolean areaInfluencia;
+	
+	//@JsonProperty(access = JsonProperty.Access.WRITE_ONLY)
     @ManyToOne
     @JoinColumn(name = "comunidad_id")
     private Comunidad comunidad;
