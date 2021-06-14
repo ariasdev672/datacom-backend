@@ -52,12 +52,14 @@ public class JacController {
             return ResponseEntity.notFound().build();
         }
         Jac jacDB = oJac.get();
-        jacDB.setComunidad(jac.getComunidad());
-        jacDB.setNit(jac.getNit());
-        jacDB.setNombre(jac.getNombre());
-        jacDB.setRepresentanteLegal(jac.getRepresentanteLegal());
+        jac.setUsuarioActualizacion(jacDB.getUsuarioActualizacion());
+        jac.setUsuarioCreacion(jacDB.getUsuarioCreacion());
+        jac.setFechaActualizacion(jacDB.getFechaActualizacion());
+        jac.setFechaCreacion(jacDB.getFechaCreacion());
 
-        return ResponseEntity.status(HttpStatus.CREATED).body(service.guardar(jacDB));
+
+
+        return ResponseEntity.status(HttpStatus.CREATED).body(service.guardar(jac));
 
     }
 
