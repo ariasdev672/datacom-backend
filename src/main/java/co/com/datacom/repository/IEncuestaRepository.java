@@ -20,7 +20,7 @@ public interface IEncuestaRepository extends JpaRepository<Encuesta, Long> {
 	
 	List<Encuesta> findByEncuestaCerradaTrue();
 	
-	@Query(value = "select e.id, c.nombre_comunidad comunidad, j.nit, j.nombre organizacion, AVG(ida.calificacion) calificacion, e.fecha_creacion fecha from datacom.ico_detalle_autoevaluacion ida\n"
+	@Query(value = "select e.id, c.nombre_comunidad comunidad, j.nit, j.nombre organizacion, ROUND(AVG(ida.calificacion),2) calificacion, e.fecha_creacion fecha from datacom.ico_detalle_autoevaluacion ida\n"
 			+ "inner join datacom.encuestas e on ida.encuesta_id = e.id\n"
 			+ "inner join datacom.informacion_general ig on ig.encuesta_id = e.id\n"
 			+ "inner join datacom.jac j on ig.jac_id = j.id\n"

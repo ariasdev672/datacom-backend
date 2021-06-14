@@ -16,6 +16,7 @@ import org.springframework.web.bind.annotation.RestController;
 
 import co.com.datacom.entity.Encuesta;
 import co.com.datacom.service.IEncuestaService;
+import co.com.datacom.service.IIcoPlanTrabajoService;
 
 @RestController
 @RequestMapping(value = "/encuesta")
@@ -23,6 +24,9 @@ public class EncuestaController {
 	
 	@Autowired
 	private IEncuestaService service;
+	
+	@Autowired
+	private IIcoPlanTrabajoService planTrabajoService;
 	
 	@GetMapping(value ="/", produces = MediaType.APPLICATION_JSON_VALUE)
 	public ResponseEntity<?> listar() throws Exception {
@@ -73,6 +77,11 @@ public class EncuestaController {
 	@GetMapping(value ="/{id}/tipo-encuesta", produces = MediaType.APPLICATION_JSON_VALUE)
 	public ResponseEntity<?> listarPorTipoEncuesta(@PathVariable("id") Long id) throws Exception {
 		return ResponseEntity.ok().body(this.service.findByTipoEncuesta(id));
+	}
+	
+	@GetMapping(value ="/{id}/plan-trabajo", produces = MediaType.APPLICATION_JSON_VALUE)
+	public ResponseEntity<?> listarPlanTrabajo(@PathVariable("id") Long id) throws Exception {
+		return ResponseEntity.ok().body(this.planTrabajoService.findByEncuestaID(id));
 	}
 
 }

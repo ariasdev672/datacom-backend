@@ -14,4 +14,5 @@ public interface IEncuestaService extends IGenericoService<Encuesta> {
 	Long actualizar(Encuesta e);
 	
 	List<IAutoevaluacionDTO> findByTipoEncuesta(Long tipoEncuestaID);
+	
 }
