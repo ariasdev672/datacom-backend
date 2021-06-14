@@ -6,18 +6,50 @@ import java.util.Optional;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
+import co.com.datacom.dto.IAutoevaluacionDTO;
 import co.com.datacom.entity.Encuesta;
+import co.com.datacom.entity.IcoDetalleAutoevaluacion;
+import co.com.datacom.entity.IcoIndicador;
 import co.com.datacom.repository.IEncuestaRepository;
+import co.com.datacom.repository.IIcoDetalleAutoevaluacionRepository;
+import co.com.datacom.repository.IIcoIndicadorRepository;
 import co.com.datacom.service.IEncuestaService;
 @Service
 public class EncuestaServiceImpl implements IEncuestaService {
 	
+	static final int ENCUESTA_TIPO_JAC = 4;
+	static final int CALIFICACION_DEFAULT = 1;
+	
 	@Autowired
 	private IEncuestaRepository repository;
+	
+	@Autowired
+	private IIcoIndicadorRepository icoIndicadorRepository;
+	
+	@Autowired
+	private IIcoDetalleAutoevaluacionRepository detalleAutoevaluacionRepository;
 
 	@Override
 	public Long guardar(Encuesta t) throws Exception {
-		return repository.save(t).getId();
+		
+		Encuesta encuestaDB = repository.save(t);
+		
+		if(encuestaDB.getId() > 0 && encuestaDB.getTipoEncuesta().getId() == ENCUESTA_TIPO_JAC) {
+									
+			List<IcoIndicador> indicadores = icoIndicadorRepository.findAll();
+			
+			indicadores.stream().forEach(indicador -> {	
+				IcoDetalleAutoevaluacion detalle = IcoDetalleAutoevaluacion.builder()
+					.encuesta(encuestaDB)
+					.indicador(indicador)
+					.calificacion(CALIFICACION_DEFAULT)
+					.build();
+				detalleAutoevaluacionRepository.save(detalle);
+			});
+			
+		}
+		
+		return encuestaDB.getId();
 	}
 
 	@Override
@@ -33,6 +65,21 @@ public class EncuestaServiceImpl implements IEncuestaService {
 	@Override
 	public List<Encuesta> findEncuestasEnProceso() {
 		return repository.findByEncuestaCerradaFalse();
+	}
+
+	@Override
+	public List<Encuesta> findEncuestasCerradas() {
+		return repository.findByEncuestaCerradaTrue();
+	}
+
+	@Override
+	public Long actualizar(Encuesta e) {
+		return repository.save(e).getId();
+	}
+
+	@Override
+	public List<IAutoevaluacionDTO> findByTipoEncuesta(Long tipoEncuestaID) {
+		return repository.findByTipoEncuesta(tipoEncuestaID);
 	}
 
 }

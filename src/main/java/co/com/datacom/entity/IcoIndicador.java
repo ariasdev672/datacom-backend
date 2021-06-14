@@ -33,7 +33,7 @@ public class IcoIndicador extends Transversal implements Serializable {
 	@Column(name = "porcentaje", length=150)
     private Double porcentaje;
 	
-	@JsonProperty(access = JsonProperty.Access.WRITE_ONLY)
+	//@JsonProperty(access = JsonProperty.Access.WRITE_ONLY)
     @ManyToOne
     @JoinColumn(name = "tema_id")
     private IcoTema tema;

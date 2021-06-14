@@ -57,8 +57,6 @@ public class JacController {
         jac.setFechaActualizacion(jacDB.getFechaActualizacion());
         jac.setFechaCreacion(jacDB.getFechaCreacion());
 
-
-
         return ResponseEntity.status(HttpStatus.CREATED).body(service.guardar(jac));
 
     }

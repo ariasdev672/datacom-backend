@@ -41,7 +41,11 @@ public class InformacionGeneral extends Transversal implements Serializable {
     
     @ManyToOne
     @JoinColumn(name="comunidad_id", nullable=true)
-    private Comunidad comunidad;  
+    private Comunidad comunidad;
+    
+    @ManyToOne
+    @JoinColumn(name="jac_id", nullable=true)
+    private Jac jac; 
     
     @Column(name = "region")
     private String region;
