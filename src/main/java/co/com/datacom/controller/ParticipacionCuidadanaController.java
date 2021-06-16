@@ -9,6 +9,7 @@ import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
+import java.util.List;
 import java.util.Optional;
 
 @RestController
@@ -49,5 +50,14 @@ public class ParticipacionCuidadanaController {
             return ResponseEntity.ok(optionalParticipacionCiudadana.get());
         }
         return ResponseEntity.notFound().build();
+    }
+
+    @GetMapping(value = "/encuesta/{id}")
+    public ResponseEntity<?> listarPorEncuesta(@PathVariable("id") Long id) throws Exception {
+        List<ParticipacionCiudadana> optionalParticipacionCiudadana = participacionCuidadanaService.listarPorEncuesta(id);
+        if (optionalParticipacionCiudadana.size()>0){
+            return ResponseEntity.ok(optionalParticipacionCiudadana);
+        }
+        return ResponseEntity.ok(optionalParticipacionCiudadana);
     }
 }

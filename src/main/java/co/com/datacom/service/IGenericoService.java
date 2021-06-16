@@ -7,4 +7,5 @@ public interface IGenericoService<T> {
 	Long guardar(T t) throws Exception;
 	List<T> listar() throws Exception;
 	Optional<T> listarPorId(Long id) throws Exception;
+
 }

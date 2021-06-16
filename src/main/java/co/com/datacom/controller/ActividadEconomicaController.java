@@ -8,6 +8,8 @@ import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
+import java.util.ArrayList;
+import java.util.List;
 import java.util.Optional;
 
 @RestController
@@ -30,7 +32,7 @@ public class ActividadEconomicaController {
     @PutMapping(value = "/{id}")
     public ResponseEntity<?> modificar(@RequestBody ActividadEconomica actividadEconomica, @PathVariable("id") Long id) throws Exception {
         Optional<ActividadEconomica> optionalActividadEconomica = actividadEconomicaService.listarPorId(id);
-
+        System.out.println("actualizo "+ id);
         if (!optionalActividadEconomica.isPresent()){
             return ResponseEntity.notFound().build();
         }
@@ -43,10 +45,19 @@ public class ActividadEconomicaController {
     @GetMapping(value = "/{id}")
     public ResponseEntity<?> listarPorId(@PathVariable("id") Long id) throws Exception {
         Optional<ActividadEconomica> optionalActividadEconomica = actividadEconomicaService.listarPorId(id);
-
+        List<ActividadEconomica> lista = new ArrayList<>();
         if (optionalActividadEconomica.isPresent()){
             return ResponseEntity.ok(optionalActividadEconomica.get());
         }
-        return ResponseEntity.notFound().build();
+        return ResponseEntity.ok(optionalActividadEconomica.get());
+    }
+    @GetMapping(value = "/encuesta/{id}")
+    public ResponseEntity<?> listarPorIdEncuesta(@PathVariable("id") Long id) throws Exception {
+        List<ActividadEconomica> optionalActividadEconomica = actividadEconomicaService.listarPorEncuesta(id);
+        System.out.println("encuesta "+id +" size "+optionalActividadEconomica.size());
+        if (optionalActividadEconomica.size()>0){
+            return ResponseEntity.ok(optionalActividadEconomica);
+        }
+        return ResponseEntity.ok(optionalActividadEconomica);
     }
 }
