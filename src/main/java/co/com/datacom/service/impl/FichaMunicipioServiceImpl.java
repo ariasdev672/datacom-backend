@@ -17,6 +17,7 @@ import co.com.datacom.entity.Finanza;
 import co.com.datacom.entity.IcoDetalleAutoevaluacion;
 import co.com.datacom.entity.IndicadoresDeGestion;
 import co.com.datacom.entity.InformacionGeneral;
+import co.com.datacom.entity.InformacionVivienda;
 import co.com.datacom.entity.InfraestructuraPublica;
 import co.com.datacom.entity.InfraestructuraSalud;
 import co.com.datacom.entity.InstitucionesEducativas;
@@ -234,6 +235,15 @@ public class FichaMunicipioServiceImpl implements IFichaMunicipioService {
 	@Override
 	public List<IcoDetalleAutoevaluacion> detalleAutoevaluacion(Long encuestaID) {
 		return iIcoDetalleAutoevaluacionRepository.findByEncuestaId(encuestaID);
+	}
+
+	@Override
+	public InformacionVivienda infoVivienda(Long encuestaID) {
+		Optional<Encuesta> oEncuesta = iEncuestaRepository.findById(encuestaID);
+		 if(oEncuesta.isPresent()) {
+			 return oEncuesta.get().getInfoVivienda();
+		 }
+		return null;
 	}
 
 }

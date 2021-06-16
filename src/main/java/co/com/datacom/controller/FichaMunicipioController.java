@@ -126,5 +126,10 @@ public class FichaMunicipioController {
     public ResponseEntity<?> detalleAutoevaluacion(@PathVariable("id") Long id) throws Exception {
 		return ResponseEntity.ok().body(this.fichaMunicipioService.detalleAutoevaluacion(id));
     }
+	
+	@GetMapping(value ="/{id}/info-vivienda", produces = MediaType.APPLICATION_JSON_VALUE)
+    public ResponseEntity<?> infoVivienda(@PathVariable("id") Long id) throws Exception {
+		return ResponseEntity.ok().body(this.fichaMunicipioService.infoVivienda(id));
+    }
 
 }

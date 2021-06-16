@@ -40,15 +40,19 @@ public class FichaVivienda  extends Transversal{
     private String materialPredominanteTecho;
     @Column(name = "estado_techos")
     private Integer estadoTechos;
+    
     @ManyToMany(cascade = CascadeType.MERGE)
     @JoinTable( name = "ficha_vivienda_serviciosPublicos",
             joinColumns = {@JoinColumn(name = "serviciosFichaVivienda_id")},
             inverseJoinColumns = {@JoinColumn(name = "serviciosPublicos_id")})
     private List<Parametro> serviciosPublicos;
+    
     @Column(name = "calidad_de_agua")
     private Integer calidadDelAgua;
+    
     @Column(name = "frecuencia_servicio_acueducto")
     private Integer frecuenciaServicioAcueducto;
+    
     @ManyToMany(cascade = CascadeType.MERGE)
     @JoinTable( name = "ficha_vivienda_otrasFuentesDeCaptacionDeAgua",
             joinColumns = {@JoinColumn(name = "otrasfuentesDeCapatacionDeAguaFichavivienda_id")},

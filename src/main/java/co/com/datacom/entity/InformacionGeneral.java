@@ -45,7 +45,11 @@ public class InformacionGeneral extends Transversal implements Serializable {
     
     @ManyToOne
     @JoinColumn(name="jac_id", nullable=true)
-    private Jac jac; 
+    private Jac jac;
+    
+    @ManyToOne
+    @JoinColumn(name="area_id", nullable=true)
+    private Parametro area; 
     
     @Column(name = "region")
     private String region;
@@ -163,6 +167,9 @@ public class InformacionGeneral extends Transversal implements Serializable {
     
     @Column(name = "tiene_comite_emergencia")
     private Boolean tieneComiteEmergencia;
+    
+    @Column(name = "direccion_vivienda")
+    private String direccionVivienda;
 
 
 }

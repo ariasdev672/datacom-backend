@@ -12,6 +12,7 @@ import co.com.datacom.entity.Finanza;
 import co.com.datacom.entity.IcoDetalleAutoevaluacion;
 import co.com.datacom.entity.IndicadoresDeGestion;
 import co.com.datacom.entity.InformacionGeneral;
+import co.com.datacom.entity.InformacionVivienda;
 import co.com.datacom.entity.InfraestructuraPublica;
 import co.com.datacom.entity.InfraestructuraSalud;
 import co.com.datacom.entity.InstitucionesEducativas;
@@ -40,6 +41,8 @@ public interface IFichaMunicipioService {
 	CoberturaEnServicios coberturaServicios(Long municipioID);
 	
 	Seguridad seguridad(Long municipioID);
+	
+	InformacionVivienda infoVivienda(Long encuestaID);
 	
 	List<AdministracionPublica> secretarias(Long municipioID);
 	

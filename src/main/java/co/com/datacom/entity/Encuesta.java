@@ -65,6 +65,9 @@ public class Encuesta extends Transversal implements Serializable  {
     @OneToOne(mappedBy = "encuesta")
     private Territorio territorio;
     
+    @OneToOne(mappedBy = "encuesta")
+    private InformacionVivienda infoVivienda;
+    
     @OneToMany(mappedBy = "encuesta")
     private List<AdministracionPublica> administracionPublica;
     
