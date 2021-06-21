@@ -1,13 +1,22 @@
 package co.com.datacom.entity;
 
-import com.fasterxml.jackson.annotation.JsonIgnore;
-import lombok.*;
-import lombok.experimental.SuperBuilder;
-
-import javax.persistence.*;
 import java.io.Serializable;
 import java.time.LocalDate;
-import java.util.List;
+
+import javax.persistence.Column;
+import javax.persistence.Entity;
+import javax.persistence.JoinColumn;
+import javax.persistence.OneToOne;
+import javax.persistence.Table;
+
+import com.fasterxml.jackson.annotation.JsonProperty;
+
+import lombok.AllArgsConstructor;
+import lombok.Getter;
+import lombok.NoArgsConstructor;
+import lombok.Setter;
+import lombok.ToString;
+import lombok.experimental.SuperBuilder;
 @Entity
 @Table(name = "integrantes_hogar")
 @AllArgsConstructor
@@ -17,57 +26,91 @@ import java.util.List;
 @Setter
 @ToString
 public class Integrante extends Transversal implements Serializable {
+	
+	private static final long serialVersionUID = 1L;
+	
     @Column(name = "no_orden")
     private Integer noOrden;
+    
     @Column(name = "es_jefe_de_hogar")
     private Boolean esJefeDeHogar;
+    
     @OneToOne
-    @JoinColumn(name = "id_tipo_documento", referencedColumnName = "id", nullable = false)
+    @JoinColumn(name = "id_tipo_documento", referencedColumnName = "id", nullable = true)
     private Parametro tipoDocumento;
+    
     @Column(name = "no_documento")
     private String noDocumento;
+    
     @Column(name = "nombre")
     private String nombre;
+    
     @Column(name = "primer_apellido")
     private String primerApellido;
+    
     @Column(name = "segundo_apellido")
     private String segundoApellido;
+    
     @Column(name = "fecha_nacimiento")
     private LocalDate fechaNacimiento;
+    
     @OneToOne
-    @JoinColumn(name = "id_nivel_educativo", referencedColumnName = "id", nullable = false)
+    @JoinColumn(name = "id_nivel_educativo", referencedColumnName = "id", nullable = true)
     private Parametro nivelEducativo;
+    
     @OneToOne
-    @JoinColumn(name = "id_etnia", referencedColumnName = "id", nullable = false)
+    @JoinColumn(name = "id_etnia", referencedColumnName = "id", nullable = true)
     private Parametro etnia;
+    
     @OneToOne
-    @JoinColumn(name = "id_ocupacion", referencedColumnName = "id", nullable = false)
+    @JoinColumn(name = "id_ocupacion", referencedColumnName = "id", nullable = true)
     private Parametro ocupacion;
+    
     @OneToOne
     @JoinColumn(name = "id_seguridad_social", referencedColumnName = "id")
     private Parametro seguridadSocial;
+    
     @OneToOne
     @JoinColumn(name = "id_nivel_ingreso", referencedColumnName = "id")
     private Parametro nivelIngreso;
-    @Column(name = "presenta_incapacidad")
-    private Boolean presentaIncapacidad;
-    @ManyToMany(cascade = CascadeType.MERGE)
-    @JoinTable( name = "integrantes_hogar_discapacidadesReportadas",
-            joinColumns = {@JoinColumn(name = "discapacidadIntegrante_id")},
-            inverseJoinColumns = {@JoinColumn(name = "discapacidadesReportadas_id")})
-    private List<Parametro> discapacidadesReportadas;
-    @Column(name = "esta_afiliado_programas_gobierno")
-    private Boolean estaAfiliadoProgramasGobierno;
-    @ManyToMany(cascade = CascadeType.MERGE)
-    @JoinTable( name = "integrantes_hogar_programasReportado",
-            joinColumns = {@JoinColumn(name = "programasIntegrante_id")},
-            inverseJoinColumns = {@JoinColumn(name = "programasReportado_id")})
-    private List<Parametro> programasReportado;
+    
+    @Column(name = "discapacidad_visual", columnDefinition = "boolean default false")
+    private Boolean discapacidadVisual;
+    
+    @Column(name = "discapacidad_mental", columnDefinition = "boolean default false")
+    private Boolean discapacidadMental;
+    
+    @Column(name = "discapacidad_fisica", columnDefinition = "boolean default false")
+    private Boolean discapacidadFisica;
+    
+    @Column(name = "discapacidad_auditiva", columnDefinition = "boolean default false")
+    private Boolean discapacidadAuditiva;
+    
+    @Column(name = "discapacidad_no_presenta", columnDefinition = "boolean default false")
+    private Boolean discapacidadNoPresenta;
+    
+    @Column(name = "programa_familias_en_accion", columnDefinition = "boolean default false")
+    private Boolean programaFamiliasEnAccion;
+    
+    @Column(name = "programa_desplazado_victima", columnDefinition = "boolean default false")
+    private Boolean programaDesplazadoVictima;
+    
+    @Column(name = "programa_jovenes_en_accion", columnDefinition = "boolean default false")
+    private Boolean programaJovenesEnAccion;
+    
+    @Column(name = "programa_ingreso_solidario", columnDefinition = "boolean default false")
+    private Boolean programaIngresoSolidario;
+    
+    @Column(name = "programa_adulto_mayor", columnDefinition = "boolean default false")
+    private Boolean programaAdultoMayor;    
+    
     @OneToOne
     @JoinColumn(name = "id_parentesco_jefe_de_hogar", referencedColumnName = "id")
     private Parametro parentescoJefeDeHogar;
-    @JsonIgnore
-    @ManyToOne
-    @JoinColumn(name = "id_fichavivienda")
-    private FichaVivienda hogar;
+    
+    @JsonProperty(access = JsonProperty.Access.WRITE_ONLY)
+    @OneToOne
+    @JoinColumn(name="encuesta_id", referencedColumnName = "id", nullable=true)
+    private Encuesta encuesta;
+    
 }

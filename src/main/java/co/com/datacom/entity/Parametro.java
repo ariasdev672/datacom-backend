@@ -42,10 +42,5 @@ public class Parametro extends Transversal implements Serializable {
     @JsonIgnore
     @ManyToMany(mappedBy = "serviciosPublicos")
     private List<FichaVivienda> serviciosFichaVivienda;
-    @JsonIgnore
-    @ManyToMany( mappedBy = "discapacidadesReportadas")
-    private List<Integrante> discapacidadIntegrante;
-    @JsonIgnore
-    @ManyToMany(mappedBy = "programasReportado")
-    private List<Integrante> programasIntegrante;
+    
 }

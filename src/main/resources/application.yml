@@ -3,6 +3,10 @@ server:
     context-path:
   port: ${PORT:28181} 
 spring:
+  servlet:
+    multipart:
+      max-file-size: -1
+      max-request-size: -1
   datasource:
     url: jdbc:mariadb://localhost:13306/datacom
     username: root

@@ -31,17 +31,37 @@ public class Territorio extends Transversal implements Serializable {
     @Column(name = "plan_de_ordenamiento")
     private Boolean planDeOrdenamiento;
     
+    @OneToOne
+    @JoinColumn(name = "plan_de_ordenamiento_file_id", referencedColumnName = "id", nullable = true)
+    private DocumentoAdjunto planDeOrdenamientoFile;
+    
     @Column(name = "plan_de_gestion_ambiental")
     private Boolean planDeGestionAmbiental;
+        
+    @OneToOne
+    @JoinColumn(name = "plan_de_gestion_ambiental_file_id", referencedColumnName = "id", nullable = true)
+    private DocumentoAdjunto planDeGestionAmbientalFile;
     
     @Column(name = "delimitacion_de_areas_protegidas")
     private Boolean delimitacionDeAreasProtegidas;
     
+    @OneToOne
+    @JoinColumn(name = "delimitacion_de_areas_protegidas_file_id", referencedColumnName = "id", nullable = true)
+    private DocumentoAdjunto delimitacionDeAreasProtegidasFile;
+    
     @Column(name = "plan_de_ordenamiento_de_cuentas_hidricas")
     private Boolean planDeOrdenamientoDeCuentasHidricas;
     
+    @OneToOne
+    @JoinColumn(name = "plan_de_ordenamiento_de_cuentas_hidricas_file_id", referencedColumnName = "id", nullable = true)
+    private DocumentoAdjunto planDeOrdenamientoDeCuentasHidricasFile;
+    
     @Column(name = "zona_forestales_protectoras")
     private Boolean zonasForestalesProtectoras;
+    
+    @OneToOne
+    @JoinColumn(name = "zona_forestales_protectoras_file_id", referencedColumnName = "id", nullable = true)
+    private DocumentoAdjunto zonasForestalesProtectorasFile;
     
     @Column(name = "en_zona_de_parque_naturales")
     private Boolean enZonaDeParquesNaturales;
@@ -51,6 +71,10 @@ public class Territorio extends Transversal implements Serializable {
     
     @Column(name = "catastro_actualizado")
     private Boolean catastroActualizado;
+    
+    @OneToOne
+    @JoinColumn(name = "catastro_actualizado_file_id", referencedColumnName = "id", nullable = true)
+    private DocumentoAdjunto catastroActualizadoFile;
     
     @JsonProperty(access = JsonProperty.Access.WRITE_ONLY)
     @OneToOne

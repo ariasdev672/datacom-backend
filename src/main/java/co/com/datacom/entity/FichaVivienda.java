@@ -63,8 +63,7 @@ public class FichaVivienda  extends Transversal{
     private Parametro formaTenecia;
     @Column(name = "no_integrantes_del_hogar")
     private Integer noIntegrantesDelHogar;
-    @OneToMany(cascade = CascadeType.ALL, mappedBy = "hogar", orphanRemoval = true)
-    private List<Integrante> integrantes;
+    
     @OneToOne
     @JoinColumn(name = "id", referencedColumnName = "id", nullable = false)
     private Parametro manejoExcresiones;

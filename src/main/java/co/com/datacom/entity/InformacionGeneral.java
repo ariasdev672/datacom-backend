@@ -75,8 +75,10 @@ public class InformacionGeneral extends Transversal implements Serializable {
     
     @Column(name = "categoria")
     private String categoria;
-    @Column(name = "emblema")
+    
+    @Column(name = "emblema", columnDefinition = "LONGTEXT default ''")
     private String emblema;
+    
     @Column(name = "personaje_representativo")
     private String personajeRepresentativo;
     @Column(name = "poblacion_urbana")
@@ -129,16 +131,16 @@ public class InformacionGeneral extends Transversal implements Serializable {
     @Column(name = "porcentaje_votos", nullable = true, length = 5)
     private String porcentajeVotos;
     
-    @Column(name = "producto_artesanal", nullable = true, length = 155)
+    @Column(name = "producto_artesanal", columnDefinition = "LONGTEXT default ''")
     private String productoArtesanal;
     
-    @Column(name = "riquesa_natural", nullable = true, length = 155)
+    @Column(name = "riquesa_natural", columnDefinition = "LONGTEXT default ''")
     private String riquesaNatural;
     
-    @Column(name = "expresion_cultural", nullable = true, length = 155)
+    @Column(name = "expresion_cultural", columnDefinition = "LONGTEXT default ''")
     private String expresionCultural;
     
-    @Column(name = "expresion_artistica", nullable = true, length = 155)
+    @Column(name = "expresion_artistica", columnDefinition = "LONGTEXT default ''")
     private String expresionArtistica;
     
     @Column(name = "no_manzanas", nullable = true, length = 15)
