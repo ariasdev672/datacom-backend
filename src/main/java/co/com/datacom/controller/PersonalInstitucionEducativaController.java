@@ -17,7 +17,9 @@ import org.springframework.web.bind.annotation.RestController;
 
 import co.com.datacom.entity.PersonalInstitucionEducativa;
 import co.com.datacom.service.PersonalInstitucionEducativaService;
+import lombok.extern.slf4j.Slf4j;
 
+@Slf4j
 @RestController
 @RequestMapping(value = "personal-institucion")
 public class PersonalInstitucionEducativaController {
@@ -32,7 +34,9 @@ public class PersonalInstitucionEducativaController {
 
     @PostMapping(value = "/", consumes = MediaType.APPLICATION_JSON_VALUE)
     public ResponseEntity<?> registrar(@RequestBody PersonalInstitucionEducativa personalInstitucionEducativa) throws Exception {
-        Long personalInstitucionDB = personalInstitucionEducativaService.guardar(personalInstitucionEducativa);
+            	
+    	Long personalInstitucionDB = personalInstitucionEducativaService.guardar(personalInstitucionEducativa);
+        
         return ResponseEntity.ok(personalInstitucionDB);
     }
 
