@@ -30,7 +30,7 @@ public class JuntaDirectivaController {
         return ResponseEntity.status(HttpStatus.CREATED).body(juntaDirectivaID);
     }
 
-    @PutMapping(value = "/", consumes = MediaType.APPLICATION_JSON_VALUE)
+    @PutMapping(value = "/{id}", consumes = MediaType.APPLICATION_JSON_VALUE)
     public ResponseEntity<?> actualizar(@RequestBody JuntaDirectivaJac juntaDirectivaJac, @PathVariable("id") Long id) throws Exception {
         Optional<JuntaDirectivaJac> optionalJuntaDirectivaJac = juntaDIrectivaJacService.listarPorId(id);
 

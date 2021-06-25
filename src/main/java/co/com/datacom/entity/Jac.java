@@ -1,10 +1,12 @@
 package co.com.datacom.entity;
 
 import java.io.Serializable;
+import java.time.LocalDate;
 import java.util.Date;
 
 import javax.persistence.*;
 
+import com.fasterxml.jackson.annotation.JsonFormat;
 import com.fasterxml.jackson.annotation.JsonProperty;
 
 import lombok.AllArgsConstructor;
@@ -41,7 +43,8 @@ public class Jac extends Transversal implements Serializable {
     private String personeriaJuridicaOtorgadaPor;
 
     @Column(name = "fecha_expedicion_personaria")
-    private Date fechaExpedicionPersoneria;
+    @JsonFormat(pattern = "yyyy/MM/dd")
+    private LocalDate fechaExpedicionPersoneria;
 
     @Column(name = "tiene_rut")
     private Boolean tieneRut;
@@ -50,7 +53,8 @@ public class Jac extends Transversal implements Serializable {
     private Integer noRut;
 
     @Column(name = "fecha_expedicion_rut")
-    private Date fechaExpedicionRut;
+    @JsonFormat(pattern = "yyyy/MM/dd")
+    private LocalDate fechaExpedicionRut;
 
     @Column(name = "tiene_ruc")
     private Boolean tieneRuc;
@@ -59,7 +63,8 @@ public class Jac extends Transversal implements Serializable {
     private Integer noRuc;
 
     @Column(name = "fecha_expedicion_ruc")
-    private Date fechaExpedicionRuc;
+    @JsonFormat(pattern = "yyyy/MM/dd")
+    private LocalDate fechaExpedicionRuc;
 
     @Column(name = "tiene_autoreconocimiento")
     private Boolean tieneAutoreconocimiento;
@@ -68,7 +73,8 @@ public class Jac extends Transversal implements Serializable {
     private Integer autorecocimientoExpedidoPor;
 
     @Column(name = "fecha_expedicion_autoreconocimiento")
-    private Date fechaExpedicionAutoreconocimiento;
+    @JsonFormat(pattern = "yyyy/MM/dd")
+    private LocalDate fechaExpedicionAutoreconocimiento;
 
     @OneToOne
     @JoinColumn(name = "tipo_identificacion_representante_legal_id", referencedColumnName = "id")
@@ -78,7 +84,8 @@ public class Jac extends Transversal implements Serializable {
     private String noIdentificacionRepresentanteLegal;
 
     @Column(name = "fecha_nacimiento")
-    private Date fechaNacimiento;
+    @JsonFormat(pattern = "yyyy/MM/dd")
+    private LocalDate fechaNacimiento;
 
     @Column(name = "genero")
     private String genero;
@@ -130,7 +137,7 @@ public class Jac extends Transversal implements Serializable {
     private String representanteLegal;
 
     @Column(name = "necesidad_capacitacion")
-    private String necesidadCapacitacion;
+    private Boolean necesidadCapacitacion;
 	
 	@Column(name = "area_influencia")
     private Boolean areaInfluencia;
@@ -139,5 +146,8 @@ public class Jac extends Transversal implements Serializable {
     @ManyToOne
     @JoinColumn(name = "comunidad_id")
     private Comunidad comunidad;
+    @Column(name = "fecha_actualizacion_jac")
+    @JsonFormat(pattern = "yyyy/MM/dd")
+    private LocalDate fechaActualizacionJac;
 
 }

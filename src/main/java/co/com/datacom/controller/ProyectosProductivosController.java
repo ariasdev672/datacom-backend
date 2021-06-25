@@ -12,7 +12,7 @@ import java.util.List;
 import java.util.Optional;
 
 @RestController
-@RequestMapping(value = "proyectos-prductivos")
+@RequestMapping(value = "proyectos-productivos")
 public class ProyectosProductivosController {
 
     @Autowired
@@ -29,14 +29,13 @@ public class ProyectosProductivosController {
         return ResponseEntity.status(HttpStatus.CREATED).body(proyectoSProductivosID);
     }
 
-    @PutMapping(value = "/", consumes = MediaType.APPLICATION_JSON_VALUE)
+    @PutMapping(value = "/{id}")
     public ResponseEntity<?> actualizar(@RequestBody ProyectosProductivos proyectosProductivos, @PathVariable("id") Long id) throws Exception {
         Optional<ProyectosProductivos> optionalProyectosProductivos = proyectosProductivosService.listarPorId(id);
 
         if(!optionalProyectosProductivos.isPresent()) {
             return ResponseEntity.notFound().build();
         }
-
         ProyectosProductivos proyectosProductivosDB = optionalProyectosProductivos.get();
         proyectosProductivosDB.setDescripcion(proyectosProductivos.getDescripcion());
         proyectosProductivosDB.setLinea(proyectosProductivos.getLinea());

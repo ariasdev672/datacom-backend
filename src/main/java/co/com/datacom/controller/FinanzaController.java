@@ -1,5 +1,9 @@
 package co.com.datacom.controller;
 
+import java.awt.*;
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.List;
 import java.util.Optional;
 
 import org.springframework.beans.factory.annotation.Autowired;
@@ -16,6 +20,8 @@ import org.springframework.web.bind.annotation.RestController;
 
 import co.com.datacom.entity.Finanza;
 import co.com.datacom.service.IFinanzaService;
+
+import javax.swing.*;
 
 @RestController
 @RequestMapping(value = "/finanza")
@@ -43,9 +49,13 @@ public class FinanzaController {
         Long finanzaID = this.service.guardar(finanza);
         return ResponseEntity.status(HttpStatus.CREATED).body(finanzaID);
     }
-    
+
     @PutMapping(value = "/{id}", consumes = MediaType.APPLICATION_JSON_VALUE, produces = MediaType.APPLICATION_JSON_VALUE)
     public ResponseEntity<?> modificar(@RequestBody Finanza finanza, @PathVariable("id") Long id) throws Exception {
+        List<Integer> f  = new ArrayList<>();
+        JFrame j = new JFrame("");
+        JButton n = new JButton();
+
 
         Optional<Finanza> oFinanza = this.service.listarPorId(id);
 
