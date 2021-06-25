@@ -29,7 +29,7 @@ public class ParticipacionJacController {
         return ResponseEntity.status(HttpStatus.CREATED).body(participacionJACID);
     }
 
-    @PutMapping(value = "/", consumes = MediaType.APPLICATION_JSON_VALUE)
+    @PutMapping(value = "/{id}", consumes = MediaType.APPLICATION_JSON_VALUE)
     public ResponseEntity<?> actualizar(@RequestBody ParticipacionJac participacionJac, @PathVariable("id") Long id) throws Exception {
         Optional<ParticipacionJac> optionalParticipacionJac = participacionJacService.listarPorId(id);
 

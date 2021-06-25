@@ -65,8 +65,29 @@ public class Encuesta extends Transversal implements Serializable  {
     @OneToOne(mappedBy = "encuesta")
     private Territorio territorio;
     
+    @OneToOne(mappedBy = "encuesta")
+    private InformacionVivienda infoVivienda;
+    
     @OneToMany(mappedBy = "encuesta")
     private List<AdministracionPublica> administracionPublica;
+    
+    @OneToMany(mappedBy = "encuesta")
+    private List<PoliticasPublicas> politicas;
+    
+    @OneToMany(mappedBy = "encuesta")
+    private List<Organizaciones> organizaciones;
+    
+    @OneToMany(mappedBy = "encuesta")
+    private List<InfraestructuraPublica> infraestructuras;
+    
+    @OneToMany(mappedBy = "encuesta")
+    private List<Finanza> finanzas;
+    
+    @OneToMany(mappedBy = "encuesta")
+    private List<MediosDeComunicacion> medios;
+    
+    @OneToMany(mappedBy = "encuesta")
+    private List<Producto> productos;
     
     @OneToMany(mappedBy = "encuesta")
     private List<IcoDetalleAutoevaluacion> detalleAutoevaluacion;

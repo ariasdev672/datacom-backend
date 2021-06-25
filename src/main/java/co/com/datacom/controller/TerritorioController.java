@@ -55,6 +55,7 @@ public class TerritorioController {
         
         Territorio territorioDB = oTerritorio.get();
         territorioDB.setPlanDeOrdenamiento(territorio.getPlanDeOrdenamiento());
+        territorioDB.setPlanDeOrdenamientoFile(territorio.getPlanDeOrdenamientoFile());
         territorioDB.setPlanDeGestionAmbiental(territorio.getPlanDeGestionAmbiental());
         territorioDB.setDelimitacionDeAreasProtegidas(territorio.getDelimitacionDeAreasProtegidas());
         territorioDB.setPlanDeOrdenamientoDeCuentasHidricas(territorio.getPlanDeOrdenamientoDeCuentasHidricas());

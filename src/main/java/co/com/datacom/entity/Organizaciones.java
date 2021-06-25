@@ -23,8 +23,10 @@ public class Organizaciones extends Transversal implements Serializable {
     private Parametro idOrganizacion;
     @Column(name = "nombre")
     private String nombre;
-    @Column(name = "tipo_actividad")
+    
+    @Column(name = "tipo_actividad", columnDefinition = "LONGTEXT default ''")
     private String tipoActividad;
+    
     @Column(name = "contacto")
     private String contacto;
     @Column(name = "telefono")

@@ -12,7 +12,7 @@ import java.util.List;
 import java.util.Optional;
 
 @RestController
-@RequestMapping(value = "contratos-jac")
+@RequestMapping(value = "contratos")
 public class ContratosJacController {
     @Autowired
     private ContratosJacService contratosJacService;

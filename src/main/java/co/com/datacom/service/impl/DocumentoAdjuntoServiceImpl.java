@@ -6,6 +6,7 @@ import java.net.MalformedURLException;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.Paths;
+import java.util.List;
 import java.util.UUID;
 
 import org.springframework.beans.factory.annotation.Autowired;
@@ -39,18 +40,22 @@ public class DocumentoAdjuntoServiceImpl implements IDocumentoAdjuntoService {
 	}
 
 	@Override
-	public Long subirArchivo(MultipartFile archivo) throws IOException {
+	public DocumentoAdjunto subirArchivo(MultipartFile archivo) throws IOException {
 		String nombreArchivo = UUID.randomUUID().toString() + "_" +  archivo.getOriginalFilename().replace(" ", "");
 		
 		Path rutaArchivo = getPath(nombreArchivo);		
+		
+		
 		
 		Files.copy(archivo.getInputStream(), rutaArchivo);
 		
 		DocumentoAdjunto da = new DocumentoAdjunto();
 		da.setNombre(nombreArchivo);
 		da.setNombreOriginal(archivo.getOriginalFilename());
+		da.setContentType(archivo.getContentType());
+		da.setTamanio(archivo.getSize());
 		
-		return repository.save(da).getId();
+		return repository.save(da);
 	}
 
 	@Override
@@ -82,6 +87,16 @@ public class DocumentoAdjuntoServiceImpl implements IDocumentoAdjuntoService {
 			e.printStackTrace();
 		}
 		return null;
+	}
+
+	@Override
+	public List<DocumentoAdjunto> listar() {
+		return repository.findAll();
+	}
+
+	@Override
+	public DocumentoAdjunto listarPorId(Long id) {
+		return repository.findById(id).get();
 	}
 
 	

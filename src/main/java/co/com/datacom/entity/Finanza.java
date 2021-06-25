@@ -33,6 +33,9 @@ public class Finanza extends Transversal implements Serializable {
     @Column(name = "valor")
     private Double valor;
     
+    @Column(name = "periodo")
+    private String periodo;
+    
     @Column(name = "observacion")
     private String observacion;
 

@@ -29,6 +29,8 @@ public class DocumentoAdjunto extends Transversal implements Serializable {
 	
 	private Long tamanio;
 	
+	private String contentType;
+	
 	@Column(name="nombre_original", nullable= false, length=150)
 	private String nombreOriginal;
 

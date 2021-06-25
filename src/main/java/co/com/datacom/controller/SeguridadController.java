@@ -53,6 +53,7 @@ public class SeguridadController {
         }
         Seguridad seguridadDB = optionalSeguridad.get();
         seguridadDB.setEncuesta(seguridad.getEncuesta());
+        seguridadDB.setAno(seguridad.getAno());
         seguridadDB.setHomicidiosPorAno(seguridad.getHomicidiosPorAno());
         seguridadDB.setTasaHomicidios(seguridad.getTasaHomicidios());
         seguridadDB.setPoblacionVictimaDelConflicto(seguridad.getPoblacionVictimaDelConflicto());

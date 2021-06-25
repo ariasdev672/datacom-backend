@@ -66,6 +66,7 @@ public class FinanzaController {
         Finanza finanzaDB = oFinanza.get();
         finanzaDB.setTipoIndicadorFinanza(finanza.getTipoIndicadorFinanza());
         finanzaDB.setValor(finanza.getValor());
+        finanzaDB.setPeriodo(finanza.getPeriodo());
         finanzaDB.setObservacion(finanza.getObservacion());        
 
         return ResponseEntity.status(HttpStatus.CREATED).body(service.guardar(finanzaDB));

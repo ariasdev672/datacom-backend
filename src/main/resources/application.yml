@@ -4,6 +4,10 @@ server:
   port: ${PORT:28181} 
 spring:
 
+  servlet:
+    multipart:
+      max-file-size: -1
+      max-request-size: -1
   datasource:
     url: jdbc:mariadb://localhost:13306/datacom
     username: root
@@ -19,7 +23,7 @@ spring:
       hibernate:
         dialect: org.hibernate.dialect.MariaDB103Dialect
 datacom:
-  path-files: /home/enarvaezo/code/datacom-project/upload
+  path-files: /home/datacom/datacom-backend/upload
 ---
 
   spring:
