@@ -21,6 +21,7 @@ public class ParticipacionJac  extends Transversal implements Serializable {
     @ManyToOne
     @JoinColumn(name = "jac_id", referencedColumnName = "id")
     private Jac jac;
+    
     @OneToOne
     @JoinColumn(name = "espacio_participacion_id")
     private Parametro espacioParticipacion;

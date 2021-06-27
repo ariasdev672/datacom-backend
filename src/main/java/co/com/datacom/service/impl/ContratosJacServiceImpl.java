@@ -14,6 +14,7 @@ public class ContratosJacServiceImpl implements ContratosJacService {
 
     @Autowired
     private ContratosJacRepository contratosJacRepository;
+    
     @Override
     public List<ContratosJac> listaPorJac(Long id) {
         return contratosJacRepository.findByJac_Id(id) ;

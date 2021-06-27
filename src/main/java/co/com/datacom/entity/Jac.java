@@ -30,51 +30,53 @@ public class Jac extends Transversal implements Serializable {
     @JoinColumn(name = "tipo_id", referencedColumnName = "id")
     private Parametro tipo;
 
-    @Column(name = "email")
+    @Column(name = "email", nullable = true, length = 250)
     private String email;
 
     @Column(name = "tienePersoneriaJuridica")
     private Boolean tienePersoneriaJuridica;
 
-    @Column(name = "no_personeria_juridica")
-    private Integer noPersoneriaJuridica;
+    @Column(name = "no_personeria_juridica", nullable = true, length = 25)
+    private String noPersoneriaJuridica;
 
-    @Column(name = "personeria_juridica_otorgada_por")
+    @Column(name = "personeria_juridica_otorgada_por", nullable = true, length = 100)
     private String personeriaJuridicaOtorgadaPor;
 
-    @Column(name = "fecha_expedicion_personaria")
-    @JsonFormat(pattern = "yyyy/MM/dd")
-    private LocalDate fechaExpedicionPersoneria;
+    @Column(name = "fecha_expedicion_personaria", nullable = true, length = 15)
+    private String fechaExpedicionPersoneria;
 
     @Column(name = "tiene_rut")
     private Boolean tieneRut;
 
-    @Column(name = "no_rut")
-    private Integer noRut;
+    @Column(name = "no_rut", nullable = true, length = 25)
+    private String noRut;
 
-    @Column(name = "fecha_expedicion_rut")
-    @JsonFormat(pattern = "yyyy/MM/dd")
-    private LocalDate fechaExpedicionRut;
+    @Column(name = "fecha_expedicion_rut", nullable = true, length = 15)
+    private String fechaExpedicionRut;
 
     @Column(name = "tiene_ruc")
     private Boolean tieneRuc;
 
-    @Column(name = "no_ruc")
-    private Integer noRuc;
+    @Column(name = "no_ruc", nullable = true, length = 25)
+    private String noRuc;
 
-    @Column(name = "fecha_expedicion_ruc")
-    @JsonFormat(pattern = "yyyy/MM/dd")
-    private LocalDate fechaExpedicionRuc;
+    @Column(name = "fecha_expedicion_ruc", nullable = true, length = 15)
+    private String fechaExpedicionRuc;
 
     @Column(name = "tiene_autoreconocimiento")
     private Boolean tieneAutoreconocimiento;
 
-    @Column(name = "autoreconocimiento_expedido_por")
-    private Integer autorecocimientoExpedidoPor;
+    @Column(name = "no_autoreconocimiento", nullable = true, length = 100)
+    private String noAutorecocimiento;
+    
+    @Column(name = "autoreconocimiento_expedido_por", nullable = true, length = 100)
+    private String autorecocimientoExpedidoPor;
 
-    @Column(name = "fecha_expedicion_autoreconocimiento")
-    @JsonFormat(pattern = "yyyy/MM/dd")
-    private LocalDate fechaExpedicionAutoreconocimiento;
+    @Column(name = "fecha_expedicion_autoreconocimiento", nullable = true, length = 15)
+    private String fechaExpedicionAutoreconocimiento;
+    
+    @Column(name = "representante_legal", length = 150)
+    private String representanteLegal;
 
     @OneToOne
     @JoinColumn(name = "tipo_identificacion_representante_legal_id", referencedColumnName = "id")
@@ -83,12 +85,12 @@ public class Jac extends Transversal implements Serializable {
     @Column(name = "no_identificacion_representante_legal")
     private String noIdentificacionRepresentanteLegal;
 
-    @Column(name = "fecha_nacimiento")
-    @JsonFormat(pattern = "yyyy/MM/dd")
-    private LocalDate fechaNacimiento;
+    @Column(name = "fecha_nacimiento", nullable = true, length = 15)
+    private String fechaNacimiento;
 
-    @Column(name = "genero")
-    private String genero;
+    @OneToOne
+    @JoinColumn(name = "genero", referencedColumnName = "id")
+    private Parametro genero;
 
     @OneToOne
     @JoinColumn(name = "nivel_educativa_id", referencedColumnName = "id")
@@ -102,6 +104,18 @@ public class Jac extends Transversal implements Serializable {
 
     @Column(name = "email_representante_legal")
     private String emailRepresentanteLegal;
+    
+    @Column(name = "fiscal", length = 150)
+    private String fiscal;
+    
+    @Column(name = "no_identificacion_fiscal")
+    private String noIdentificacionFiscal;
+    
+    @Column(name = "celular_fiscal")
+    private String celularFiscal;
+    
+    @Column(name = "email_fiscal")
+    private String emailFiscal;
 
     @Column(name = "no_hombres")
     private Integer noHombres;
@@ -110,7 +124,7 @@ public class Jac extends Transversal implements Serializable {
     private Integer noMujeres;
 
     @Column(name = "no_afros")
-    private Integer noAfros;
+    private Integer noAfros;    
 
     @Column(name = "no_indigenas")
     private Integer noIndigenas;
@@ -119,7 +133,7 @@ public class Jac extends Transversal implements Serializable {
     private Integer noPoblacionDiscapacitada;
 
     @Column(name = "no_poblacion_entre_14_y_28")
-    private Integer noPoblacionEntre14y28;
+    private Integer noPoblacionEntre14y28;    
 
     @Column(name = "no_hombres_jovenes")
     private Integer noHombresJovenes;
@@ -127,14 +141,8 @@ public class Jac extends Transversal implements Serializable {
     @Column(name = "no_mujeres_jovenes")
     private Integer noMujeresJovenes;
 
-    @Column(name = "nit", length = 15)
-    private String nit;
-
     @Column(name = "nombre", length = 150)
-    private String nombre;
-
-    @Column(name = "representante_legal", length = 150)
-    private String representanteLegal;
+    private String nombre;    
 
     @Column(name = "necesidad_capacitacion")
     private Boolean necesidadCapacitacion;
@@ -146,8 +154,159 @@ public class Jac extends Transversal implements Serializable {
     @ManyToOne
     @JoinColumn(name = "comunidad_id")
     private Comunidad comunidad;
-    @Column(name = "fecha_actualizacion_jac")
-    @JsonFormat(pattern = "yyyy/MM/dd")
-    private LocalDate fechaActualizacionJac;
+    
+    @Column(name = "fecha_actualizacion_jac", nullable = true, length = 15)
+    private String fechaActualizacionJac;
+    
+    /**Nivel Gerencial*/
+    
+    @Column(name = "frecuencia_reunion_directiva", nullable = true, length = 15)
+    private String frecuenciaReunionDirectiva;
+    
+    @Column(name = "tiempo_junta_directiva", nullable = true, length = 15)
+    private String tiempoJuntaDirectiva;
+    
+    @Column(name = "anios_permanencia_directiva",  nullable = true, length = 35)
+    private String aniosPermanenciaDirectiva;
+    
+    @Column(name = "frecuencia_reunion_socios",  nullable = true, length = 15)
+    private String frecuenciaReunionSocios;
+    
+    @Column(name = "fecha_ultima_asamblea",  nullable = true, length = 15)
+    private String fechaUltimaAsamblea;
+    
+    @Column(name = "no_socios_asistentes",  nullable = true, length = 25)
+    private String noSociosAsistentes;
+    
+    @Column(name= "no_dignatarios_computacion",  nullable = true, length = 15)
+    private Integer noDignatariosComputacion;
+    
+    @Column(name="tiene_plan_veredal")
+    private Boolean tienePlanVeredal;
+    
+    @Column(name="tiene_plan_accion")
+    private Boolean tienePlanAccion;
+    
+    /**Nivel Administrativo*/
+    
+    @Column(name="estatutos_vigentes")
+    private Boolean estatutosVigentes;
+    
+    @Column(name = "fecha_actualizacion_estatutos",  nullable = true, length = 15)
+    private String fechaActualizacionEstatutos;
+    
+    @Column(name = "reglamento_interno")
+    private Boolean reglamentoInterno;
+    
+    @Column(name="fecha_actualizacion_reglamento",  nullable = true, length = 15)
+    private String fechaActualizacionReglamento;
+    
+    @Column(name="libro_actas")
+    private Boolean libroActas;
+    
+    @Column(name = "fecha_ultimo_registro",  nullable = true, length = 15)
+    private String fechaUltimoRegistro;
+    
+    @Column(name = "libros_afiliados")
+    private Boolean librosAfiliados;
+    
+    @Column(name = "fecha_actualizacion_afiliados",  nullable = true, length = 15)
+    private String fechaActualizacionAfiliados;
+    
+    @Column(name = "libro_registros_financieros")
+    private Boolean libroRegistrosFinancieros;
+    
+    @Column(name = "registros_actualizados")
+    private Boolean registrosActualizados;
+    
+    @Column(name = "libro_inventario")
+    private Boolean libroInventario;
+    
+    @Column(name = "inventario_actualizados")
+    private Boolean inventarioActualizados;
+    
+    @Column(name = "caja_menor")
+    private Boolean cajaMenor;
+    
+    @Column(name = "monto_aprobado",  nullable = true, length = 150)
+    private String montoAprobado;
+    
+    @Column(name = "cuenta_bancaria")
+    private Boolean cuentaBancaria;
+    
+    @Column(name = "tipo_cuenta_bancaria",  nullable = true, length = 12)
+    private String tipoCuentaBancaria;
+    
+    @Column(name = "numero_cuenta_bancaria",  nullable = true, length = 20)
+    private String numeroCuentaBancaria;
+    
+    @OneToOne
+    @JoinColumn(name = "id_entidad_cuenta_bancaria", referencedColumnName= "id")
+    private Parametro entidadCuentaBancaria;
+    
+    @Column(name = "resolucion_facturacion")
+    private Boolean resolucionFacturacion;
+    
+    @Column(name = "rango_facturacion", nullable = true, length = 150)
+    private String rangoFacturacion;
+    
+    @Column(name = "factura_electronica")
+    private Boolean facturaElectronica;
+    
+    @Column(name = "balance_contable")
+    private Boolean balanceContable;
+    
+    @Column(name = "capital_trabajo")
+    private Boolean capitalTrabajo;
+    
+    @Column(name = "monto_capital_trabajo", nullable = true, length = 150)
+    private String montoCapitalTrabajo;
+    
+    /**Situación Financiera*/
+    
+    @Column(name = "caja", nullable = true)
+    private Double caja;
+    
+    @Column(name = "bancos", nullable = true)
+    private Double bancos;
+    
+    @Column(name = "cta_cobrar", nullable = true)
+    private Double ctaCobrar;
+    
+    @Column(name = "otros_activos_corrientes", nullable = true)
+    private Double otrosActivosCorrientes;
+    
+    @Column(name = "muebles_enseres", nullable = true)
+    private Double mueblesEnseres;
+    
+    @Column(name = "construcciones", nullable = true)
+    private Double construcciones;
+    
+    @Column(name = "terrenos", nullable = true)
+    private Double terrenos;
+    
+    @Column(name = "otros_activos_fijos", nullable = true)
+    private Double otrosActivosFijos;
+    
+    @Column(name = "obligaciones_bancarias", nullable = true)
+    private Double obligacionesBancarias;
+    
+    @Column(name = "obligaciones_tributarias", nullable = true)
+    private Double obligacionestributarias;
+    
+    @Column(name = "cta_pagar", nullable = true)
+    private Double ctaPagar;
+    
+    /**Capacidad relacionamiento */
+    
+    @Column(name = "han_ejecutado_contratos")
+    private Boolean hanEjecutadoContratos;
+    
+    @Column(name = "han_ejecutado_proyectos")
+    private Boolean hanEjecutadoProyectos;
+    
+    @Column(name = "tiene_proyectos_productivos")
+    private Boolean tieneProyectosproductivos;
+    
 
 }

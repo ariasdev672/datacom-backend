@@ -21,9 +21,11 @@ public class HabilidadesJac extends Transversal implements Serializable {
     @ManyToOne
     @JoinColumn(name = "jac_id", referencedColumnName = "id")
     private Jac jac;
+    
     @OneToOne
     @JoinColumn(name = "tema_capacitacion_id")
     private Parametro temaCapacitacion;
+    
     @Column(name = "entidad_que_capacita")
     private String entidadQueCapacita;
 }
