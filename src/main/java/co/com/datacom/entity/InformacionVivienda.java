@@ -143,5 +143,22 @@ public class InformacionVivienda extends Transversal implements Serializable {
     
     @Column(name = "no_familias")
     private Integer noFamilias;
+    
+    /**Datos de la persona que brinda la información*/
+    
+    @Column(name = "nombre", nullable = true, length = 100)
+    private String nombre;
+    
+    @Column(name = "primer_apellido", nullable = true, length = 50)
+    private String primerApellido;
+    
+    @Column(name = "segundo_apellido", nullable = true, length = 50)
+    private String segundoApellido;
+    
+    @Column(name = "telefono", nullable = true, length = 15)
+    private String telefono;
+    
+    @Column(name = "email", nullable = true)
+    private String email;
 
 }

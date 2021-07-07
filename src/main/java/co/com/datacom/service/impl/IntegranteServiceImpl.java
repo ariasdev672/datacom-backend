@@ -31,4 +31,9 @@ public class IntegranteServiceImpl implements IIntegranteService {
 		return repository.findById(id);
 	}
 
+	@Override
+	public void eliminarPorId(Long id) {
+		repository.deleteById(id);		
+	}
+
 }

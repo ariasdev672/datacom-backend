@@ -90,6 +90,12 @@ public class Encuesta extends Transversal implements Serializable  {
     private List<Producto> productos;
     
     @OneToMany(mappedBy = "encuesta")
+    private List<ProductosVivienda> productosVivienda;
+    
+    @OneToMany(mappedBy = "encuesta")
+    private List<Integrante> integrantes;
+    
+    @OneToMany(mappedBy = "encuesta")
     private List<IcoDetalleAutoevaluacion> detalleAutoevaluacion;
     
     @Column(name = "anio" , nullable = true, length = 4)

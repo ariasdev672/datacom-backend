@@ -131,5 +131,15 @@ public class FichaMunicipioController {
     public ResponseEntity<?> infoVivienda(@PathVariable("id") Long id) throws Exception {
 		return ResponseEntity.ok().body(this.fichaMunicipioService.infoVivienda(id));
     }
+	
+	@GetMapping(value ="/{id}/personas", produces = MediaType.APPLICATION_JSON_VALUE)
+    public ResponseEntity<?> integrantes(@PathVariable("id") Long id) throws Exception {
+		return ResponseEntity.ok().body(this.fichaMunicipioService.integrantes(id));
+    }
+	
+	@GetMapping(value ="/{id}/productos-vivienda", produces = MediaType.APPLICATION_JSON_VALUE)
+    public ResponseEntity<?> productosVivienda(@PathVariable("id") Long id) throws Exception {
+		return ResponseEntity.ok().body(this.fichaMunicipioService.productosVivienda(id));
+    }
 
 }

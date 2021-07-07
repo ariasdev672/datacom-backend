@@ -23,7 +23,8 @@ spring:
       hibernate:
         dialect: org.hibernate.dialect.MariaDB103Dialect
 datacom:
-  path-files: /home/datacom/datacom-backend/upload
+  #path-files: /home/datacom/datacom-backend/upload
+  path-files: /home/enarvaezo/code/datacom-project/upload
 ---
 
   spring:

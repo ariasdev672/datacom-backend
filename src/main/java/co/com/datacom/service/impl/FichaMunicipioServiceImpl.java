@@ -21,11 +21,13 @@ import co.com.datacom.entity.InformacionVivienda;
 import co.com.datacom.entity.InfraestructuraPublica;
 import co.com.datacom.entity.InfraestructuraSalud;
 import co.com.datacom.entity.InstitucionesEducativas;
+import co.com.datacom.entity.Integrante;
 import co.com.datacom.entity.MediosDeComunicacion;
 import co.com.datacom.entity.Organizaciones;
 import co.com.datacom.entity.PoblacionPorRangoDeEdad;
 import co.com.datacom.entity.PoliticasPublicas;
 import co.com.datacom.entity.Producto;
+import co.com.datacom.entity.ProductosVivienda;
 import co.com.datacom.entity.Seguridad;
 import co.com.datacom.entity.Territorio;
 import co.com.datacom.entity.ViasAcceso;
@@ -38,10 +40,12 @@ import co.com.datacom.repository.IFinanzaRepository;
 import co.com.datacom.repository.IIcoDetalleAutoevaluacionRepository;
 import co.com.datacom.repository.IInfraestructuraPublicaRepository;
 import co.com.datacom.repository.IInfraestructuraSaludRepository;
+import co.com.datacom.repository.IIntegranteRepository;
 import co.com.datacom.repository.IMedioDeComunicacionRepository;
 import co.com.datacom.repository.IOrganizacionRepository;
 import co.com.datacom.repository.IPoliticasPublicasRepository;
 import co.com.datacom.repository.IProductosRepository;
+import co.com.datacom.repository.IProductosViviendaRepository;
 import co.com.datacom.repository.IViasAccesoRepository;
 import co.com.datacom.repository.InstitucionesEducativasRepository;
 import co.com.datacom.service.IFichaMunicipioService;
@@ -90,6 +94,12 @@ public class FichaMunicipioServiceImpl implements IFichaMunicipioService {
 	
 	@Autowired
 	private IIcoDetalleAutoevaluacionRepository iIcoDetalleAutoevaluacionRepository;
+	
+	@Autowired
+	private IIntegranteRepository iIntegranteRepository;
+	
+	@Autowired
+	private IProductosViviendaRepository iProductosViviendaRepository;
 
 	@Override
 	public InformacionGeneral informacionGeneral(Long encuestaID) {
@@ -244,6 +254,16 @@ public class FichaMunicipioServiceImpl implements IFichaMunicipioService {
 			 return oEncuesta.get().getInfoVivienda();
 		 }
 		return null;
+	}
+
+	@Override
+	public List<Integrante> integrantes(Long encuestaID) {
+		return iIntegranteRepository.findByEncuestaId(encuestaID);
+	}
+
+	@Override
+	public List<ProductosVivienda> productosVivienda(Long encuestaID) {
+		return iProductosViviendaRepository.findByEncuestaId(encuestaID);
 	}
 
 }
