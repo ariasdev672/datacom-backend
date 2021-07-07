@@ -6,6 +6,7 @@ import java.time.LocalDate;
 import javax.persistence.Column;
 import javax.persistence.Entity;
 import javax.persistence.JoinColumn;
+import javax.persistence.ManyToOne;
 import javax.persistence.OneToOne;
 import javax.persistence.Table;
 
@@ -32,27 +33,24 @@ public class Integrante extends Transversal implements Serializable {
     @Column(name = "no_orden")
     private Integer noOrden;
     
-    @Column(name = "es_jefe_de_hogar")
-    private Boolean esJefeDeHogar;
-    
     @OneToOne
     @JoinColumn(name = "id_tipo_documento", referencedColumnName = "id", nullable = true)
     private Parametro tipoDocumento;
     
-    @Column(name = "no_documento")
+    @Column(name = "no_documento", nullable = true, length = 25)
     private String noDocumento;
     
-    @Column(name = "nombre")
+    @Column(name = "nombre", nullable = true, length = 100)
     private String nombre;
     
-    @Column(name = "primer_apellido")
+    @Column(name = "primer_apellido", nullable = true, length = 50)
     private String primerApellido;
     
-    @Column(name = "segundo_apellido")
+    @Column(name = "segundo_apellido", nullable = true, length = 50)
     private String segundoApellido;
     
-    @Column(name = "fecha_nacimiento")
-    private LocalDate fechaNacimiento;
+    @Column(name = "fecha_nacimiento", nullable = true, length = 15)
+    private String fechaNacimiento;
     
     @OneToOne
     @JoinColumn(name = "id_nivel_educativo", referencedColumnName = "id", nullable = true)
@@ -61,6 +59,13 @@ public class Integrante extends Transversal implements Serializable {
     @OneToOne
     @JoinColumn(name = "id_etnia", referencedColumnName = "id", nullable = true)
     private Parametro etnia;
+    
+    @OneToOne
+    @JoinColumn(name = "sexo", referencedColumnName = "id", nullable = true)
+    private Parametro sexo;
+    
+    @Column(name = "edad_al_encuestar")
+    private Integer edad;
     
     @OneToOne
     @JoinColumn(name = "id_ocupacion", referencedColumnName = "id", nullable = true)
@@ -109,8 +114,8 @@ public class Integrante extends Transversal implements Serializable {
     private Parametro parentescoJefeDeHogar;
     
     @JsonProperty(access = JsonProperty.Access.WRITE_ONLY)
-    @OneToOne
-    @JoinColumn(name="encuesta_id", referencedColumnName = "id", nullable=true)
+    @ManyToOne
+    @JoinColumn(name = "encuesta_id")
     private Encuesta encuesta;
     
 }

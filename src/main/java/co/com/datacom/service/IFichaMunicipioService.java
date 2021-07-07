@@ -16,11 +16,13 @@ import co.com.datacom.entity.InformacionVivienda;
 import co.com.datacom.entity.InfraestructuraPublica;
 import co.com.datacom.entity.InfraestructuraSalud;
 import co.com.datacom.entity.InstitucionesEducativas;
+import co.com.datacom.entity.Integrante;
 import co.com.datacom.entity.MediosDeComunicacion;
 import co.com.datacom.entity.Organizaciones;
 import co.com.datacom.entity.PoblacionPorRangoDeEdad;
 import co.com.datacom.entity.PoliticasPublicas;
 import co.com.datacom.entity.Producto;
+import co.com.datacom.entity.ProductosVivienda;
 import co.com.datacom.entity.Seguridad;
 import co.com.datacom.entity.Territorio;
 import co.com.datacom.entity.ViasAcceso;
@@ -73,5 +75,9 @@ public interface IFichaMunicipioService {
 	List<InstitucionesEducativas> institucionesEducativas(Long encuestaID);
 	
 	List<IcoDetalleAutoevaluacion> detalleAutoevaluacion(Long encuestaID);
+	
+	List<Integrante> integrantes(Long encuestaID);
+	
+	List<ProductosVivienda> productosVivienda(Long encuestaID);
 
 }

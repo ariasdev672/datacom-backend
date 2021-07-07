@@ -21,13 +21,15 @@ public class ContratosJac  extends Transversal implements Serializable {
     @ManyToOne
     @JoinColumn(name = "jac_id", referencedColumnName = "id")
     private Jac jac;
+    
     @OneToOne
     @JoinColumn(name = "tipo_contrato_id", referencedColumnName = "id")
     private Parametro tipoContrato;
+    
     @Column(name = "descripcion")
     private String descripcion;
     @Column(name = "fecha_ejecucion")
-    private Date fechaEjecucion;
+    private String fechaEjecucion;
     @Column(name = "valor")
     private Double valor;
     @Column(name = "entidad")

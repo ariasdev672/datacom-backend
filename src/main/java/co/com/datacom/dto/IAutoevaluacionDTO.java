@@ -4,7 +4,7 @@ public interface IAutoevaluacionDTO {
 	
 	int getId();
 	String getComunidad();
-	String getNit();
+	String getRut();
 	String getOrganizacion();
 	String getCalificacion();
 	String getFecha();	
