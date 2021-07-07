@@ -1,48 +1,47 @@
 package co.com.datacom.controller;
 
+import co.com.datacom.dto.UsuarioDto;
 import co.com.datacom.entity.AuthRequest;
 import co.com.datacom.entity.Usuario;
 import co.com.datacom.repository.UsuarioRepository;
+import co.com.datacom.service.UsuarioService;
 import co.com.datacom.util.JwtUtil;
 import org.springframework.beans.factory.annotation.Autowired;
 //import org.springframework.security.authentication.AuthenticationManager;
 //import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
 //import org.springframework.security.config.annotation.authentication.builders.AuthenticationManagerBuilder;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
+import java.util.List;
 import java.util.Optional;
 
 @RestController
-@RequestMapping(value = "/")
+@RequestMapping(value = "/usuario")
 public class UsuarioController {
 
-   /* @Autowired
-    private JwtUtil jwtUtil;
-
     @Autowired
-    private AuthenticationManager authenticationManager;
-*/
-    @Autowired
-    UsuarioRepository usuarioRepository;
+    private UsuarioService usuarioService;
 
     @GetMapping("/")
-    public  String f(){
-        return "Hola mundo";
+    public ResponseEntity<List<UsuarioDto>> listar(){
+
+        return ResponseEntity.ok().body(this.usuarioService.listaUsuarios());
     }
 
     @PostMapping("/authenticate")
-    public String generateToken(@RequestBody AuthRequest authRequest) throws Exception{
-      System.out.println("Hola Mundo");
-      System.out.println("Usuario que llega: " + authRequest.getUserName());
+    public String generateToken(@RequestBody Usuario usuario) throws Exception{
       try {
-       //   authenticationManager.authenticate(
-         //         new UsernamePasswordAuthenticationToken(authRequest.getUserName(),authRequest.getPassword())
-         // );
       }catch (Exception ex){
           throw new Exception(""+ ex.toString());
       }
-     Usuario usuario =  usuarioRepository.findByUserName(authRequest.getUserName()).orElse(null);
-     // return jwtUtil.generateToken(authRequest.getUserName());
-        return usuario.getUserName();
+
+        return usuario.getUsername();
+    }
+    @PostMapping(value="/")
+    public ResponseEntity<?> registrar(@RequestBody Usuario usuario){
+        Long idUsuario = usuarioService.registrar(usuario);
+      return  ResponseEntity.status(HttpStatus.CREATED).body(idUsuario);
     }
 }

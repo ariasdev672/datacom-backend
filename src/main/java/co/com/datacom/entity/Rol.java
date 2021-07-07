@@ -3,10 +3,7 @@ package co.com.datacom.entity;
 import lombok.*;
 import lombok.experimental.SuperBuilder;
 
-import javax.persistence.Column;
-import javax.persistence.Entity;
-import javax.persistence.OneToMany;
-import javax.persistence.Table;
+import javax.persistence.*;
 import java.io.Serializable;
 import java.util.List;
 
@@ -20,7 +17,9 @@ import java.util.List;
 public class Rol extends Transversal implements Serializable {
     @Column(name = "nombre")
     private String nombre;
-
-    @OneToMany
+    @ManyToMany(cascade = CascadeType.MERGE, fetch = FetchType.EAGER)
+    @JoinTable( name = "rol_modulos",
+            joinColumns = {@JoinColumn(name = "Rol_id")},
+            inverseJoinColumns = {@JoinColumn(name = "modulos_id")})
     private List<Modulos> modulos;
 }

@@ -6,6 +6,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.access.annotation.Secured;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.ArrayList;
@@ -18,6 +19,7 @@ public class ActividadEconomicaController {
     @Autowired
     private ActividadEconomicaService actividadEconomicaService;
 
+    @Secured({"Admin"})
     @GetMapping(value = "/")
     public ResponseEntity<?> listar() throws Exception {
         return ResponseEntity.ok().body(actividadEconomicaService.listar());
