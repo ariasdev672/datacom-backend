@@ -10,6 +10,7 @@ import lombok.*;
 @Setter
 @Builder
 public class UsuarioDto {
+	private Long id;
     private String username;
     private Tercero tercero;
     private Rol rol;

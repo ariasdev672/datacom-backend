@@ -33,11 +33,9 @@ public class CORS implements Filter {
         response.setHeader("Access-Control-Max-Age", "3600");
         response.setHeader("Access-Control-Allow-Headers", "x-requested-with, authorization, Content-Type, Authorization,credential, Accept, Origin, X-Auth-Token");
 
-       if("OPTIONS".equalsIgnoreCase(request.getMethod())) {
-           System.out.println("prueba");
+       if("OPTIONS".equalsIgnoreCase(request.getMethod())) {           
             response.setStatus(HttpServletResponse.SC_OK);
         }else {
-           System.out.println("prueba2");
             chain.doFilter(req, res);
         }
     }

@@ -52,11 +52,7 @@ public class FinanzaController {
 
     @PutMapping(value = "/{id}", consumes = MediaType.APPLICATION_JSON_VALUE, produces = MediaType.APPLICATION_JSON_VALUE)
     public ResponseEntity<?> modificar(@RequestBody Finanza finanza, @PathVariable("id") Long id) throws Exception {
-        List<Integer> f  = new ArrayList<>();
-        JFrame j = new JFrame("");
-        JButton n = new JButton();
-
-
+        
         Optional<Finanza> oFinanza = this.service.listarPorId(id);
 
         if(!oFinanza.isPresent()) {
