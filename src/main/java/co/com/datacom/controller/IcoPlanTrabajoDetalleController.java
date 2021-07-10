@@ -56,6 +56,8 @@ public class IcoPlanTrabajoDetalleController {
         planTrabajoDetalleDB.setResponsable(planTrabajoDetalle.getResponsable());
         planTrabajoDetalleDB.setCargo(planTrabajoDetalle.getCargo());
         planTrabajoDetalleDB.setFecha_vencimiento(planTrabajoDetalle.getFecha_vencimiento());
+        planTrabajoDetalleDB.setFechaActualizacion(planTrabajoDetalle.getFechaActualizacion());
+        planTrabajoDetalleDB.setUsuarioActualizacion(planTrabajoDetalle.getUsuarioActualizacion());
 
         return ResponseEntity.status(HttpStatus.CREATED).body(service.guardar(planTrabajoDetalleDB));
 

@@ -58,7 +58,9 @@ public class InfraestructuraPublicaController {
         infraestructuraDB.setContacto(infraestructura.getContacto());
         infraestructuraDB.setCorreo(infraestructura.getCorreo());  
         infraestructuraDB.setTelefono(infraestructura.getTelefono());
-        infraestructuraDB.setDireccion(infraestructura.getDireccion());  
+        infraestructuraDB.setDireccion(infraestructura.getDireccion());
+        infraestructuraDB.setFechaActualizacion(infraestructura.getFechaActualizacion());
+        infraestructuraDB.setUsuarioActualizacion(infraestructura.getUsuarioActualizacion());  
 
         return ResponseEntity.status(HttpStatus.CREATED).body(service.guardar(infraestructuraDB));
 

@@ -57,6 +57,8 @@ public class AdministracionPublicaController {
         administracionPublicaDB.setCorreo(administracionPublica.getCorreo());
         administracionPublicaDB.setNombreContacto(administracionPublica.getNombreContacto());
         administracionPublicaDB.setTelefono(administracionPublica.getTelefono());
+        administracionPublicaDB.setFechaActualizacion(administracionPublica.getFechaActualizacion());
+        administracionPublicaDB.setUsuarioActualizacion(administracionPublica.getUsuarioActualizacion());
 
         return ResponseEntity.status(HttpStatus.CREATED).body(administracionPublicaService.guardar(administracionPublicaDB));
 

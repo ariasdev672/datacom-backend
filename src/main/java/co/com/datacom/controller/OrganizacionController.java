@@ -61,6 +61,8 @@ public class OrganizacionController {
         organizacionDB.setCorreo(organizacion.getCorreo());  
         organizacionDB.setTelefono(organizacion.getTelefono());
         organizacionDB.setDireccion(organizacion.getDireccion());  
+        organizacionDB.setFechaActualizacion(organizacion.getFechaActualizacion());
+        organizacionDB.setUsuarioActualizacion(organizacion.getUsuarioActualizacion());
 
         return ResponseEntity.status(HttpStatus.CREATED).body(service.guardar(organizacionDB));
 

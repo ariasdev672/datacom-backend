@@ -57,7 +57,9 @@ public class PoliticasPublicasController {
         PoliticasPublicas politicaDB = oPolitica.get();
         politicaDB.setNumero(politica.getNumero());
         politicaDB.setTipoPolitica(politica.getTipoPolitica());
-        politicaDB.setAno(politica.getAno());        
+        politicaDB.setAno(politica.getAno());
+        politicaDB.setFechaActualizacion(politica.getFechaActualizacion());
+        politicaDB.setUsuarioActualizacion(politica.getUsuarioActualizacion());    
 
         return ResponseEntity.status(HttpStatus.CREATED).body(service.guardar(politicaDB));
 

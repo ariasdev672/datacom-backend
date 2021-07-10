@@ -63,6 +63,8 @@ public class TerritorioController {
         territorioDB.setEnZonaDeParquesNaturales(territorio.getEnZonaDeParquesNaturales());
         territorioDB.setNombreParque(territorio.getNombreParque());
         territorioDB.setCatastroActualizado(territorio.getCatastroActualizado());
+        territorioDB.setFechaActualizacion(territorio.getFechaActualizacion());
+        territorioDB.setUsuarioActualizacion(territorio.getUsuarioActualizacion());
 
         return ResponseEntity.status(HttpStatus.CREATED).body(service.guardar(territorioDB));
 

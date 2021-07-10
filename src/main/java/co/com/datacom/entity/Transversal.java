@@ -43,15 +43,15 @@ public class Transversal {
     
     @PrePersist
     public void prePersist() {
-    	this.fechaCreacion = "2021-04-25";
-    	this.usuarioCreacion = "enarvaezo";
+//    	this.fechaCreacion = "2021-04-25";
+//    	this.usuarioCreacion = "enarvaezo";
     	this.estado = true;
     }
     
     @PreUpdate
     public void preUpdate() {
-    	this.fechaActualizacion = "2021-04-26";
-    	this.usuarioActualizacion = "enarvaezo";
+//    	this.fechaActualizacion = "2021-04-26";
+//    	this.usuarioActualizacion = "enarvaezo";
     }
 
 

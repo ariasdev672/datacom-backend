@@ -115,6 +115,9 @@ public class InformacionGeneralController {
         informacionGeneralDTO.setTelefonoInspector(informacionGeneral.getTelefonoInspector());
         informacionGeneralDTO.setPromedio_personas_hogar(informacionGeneral.getPromedio_personas_hogar());
         informacionGeneralDTO.setTieneComiteEmergencia(informacionGeneral.getTieneComiteEmergencia());
+        
+        informacionGeneralDTO.setFechaActualizacion(informacionGeneral.getFechaActualizacion());
+        informacionGeneralDTO.setUsuarioActualizacion(informacionGeneral.getUsuarioActualizacion());
 
         return ResponseEntity.status(HttpStatus.CREATED).body(informacionGeneralService.guardar(informacionGeneralDTO));
     }
