@@ -14,6 +14,9 @@ import lombok.NoArgsConstructor;
 import lombok.Setter;
 import lombok.experimental.SuperBuilder;
 
+import java.time.LocalDate;
+import java.util.Date;
+
 @Getter
 @Setter
 @AllArgsConstructor
@@ -43,15 +46,16 @@ public class Transversal {
     
     @PrePersist
     public void prePersist() {
-    	this.fechaCreacion = "2021-04-25";
-    	this.usuarioCreacion = "enarvaezo";
+    	this.fechaCreacion =LocalDate.now().toString() ;
+    //	this.usuarioCreacion = "enarvaezo";
+        this.fechaActualizacion = LocalDate.now().toString();
     	this.estado = true;
     }
     
     @PreUpdate
     public void preUpdate() {
-    	this.fechaActualizacion = "2021-04-26";
-    	this.usuarioActualizacion = "enarvaezo";
+    	this.fechaActualizacion = LocalDate.now().toString();
+    //	this.usuarioActualizacion = "enarvaezo";
     }
 
 

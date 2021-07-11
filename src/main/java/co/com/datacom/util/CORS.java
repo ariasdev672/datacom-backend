@@ -15,14 +15,11 @@ public class CORS implements Filter {
 
     @Override
     public void init(FilterConfig filterConfig) throws ServletException {
-        // TODO Auto-generated method stub
-
     }
 
     @Override
     public void doFilter(ServletRequest req, ServletResponse res, FilterChain chain)
             throws IOException, ServletException {
-        // TODO Auto-generated method stub
         HttpServletResponse response=(HttpServletResponse) res;
         HttpServletRequest request=(HttpServletRequest) req;
 
@@ -34,17 +31,13 @@ public class CORS implements Filter {
         response.setHeader("Access-Control-Allow-Headers", "x-requested-with, authorization, Content-Type, Authorization,credential, Accept, Origin, X-Auth-Token");
 
        if("OPTIONS".equalsIgnoreCase(request.getMethod())) {
-           System.out.println("prueba");
             response.setStatus(HttpServletResponse.SC_OK);
         }else {
-           System.out.println("prueba2");
             chain.doFilter(req, res);
         }
     }
 
     @Override
     public void destroy() {
-        // TODO Auto-generated method stub
-
     }
 }
