@@ -40,6 +40,7 @@ public class ProyectosProductivosController {
         proyectosProductivosDB.setDescripcion(proyectosProductivos.getDescripcion());
         proyectosProductivosDB.setLinea(proyectosProductivos.getLinea());
         proyectosProductivosDB.setAvaluo(proyectosProductivos.getAvaluo());
+        proyectosProductivosDB.setUsuarioActualizacion(proyectosProductivos.getUsuarioActualizacion());
 
         return ResponseEntity.status(HttpStatus.CREATED).body(proyectosProductivosService.guardar(proyectosProductivosDB));
     }

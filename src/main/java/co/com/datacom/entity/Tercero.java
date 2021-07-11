@@ -30,14 +30,14 @@ public class Tercero extends Transversal {
     private String codigoPais;
     
     @ManyToOne
-    @JoinColumn(name="departamento", nullable=false)
+    @JoinColumn(name="departamento_id", nullable=false)
     private Departamento departamento;
     
 //    @Column(name = "ciudad")
 //    private Municipio ciudad;
     
     @ManyToOne
-    @JoinColumn(name="ciudad", nullable=false)
+    @JoinColumn(name="ciudad_id", nullable=false)
     private Municipio ciudad;
     
     @Column(name = "direccion")

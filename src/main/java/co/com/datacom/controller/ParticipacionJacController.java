@@ -39,6 +39,7 @@ public class ParticipacionJacController {
 
         ParticipacionJac participacionJacDB = optionalParticipacionJac.get();
         participacionJacDB.setEspacioParticipacion(participacionJac.getEspacioParticipacion());
+        participacionJacDB.setUsuarioActualizacion(participacionJac.getUsuarioActualizacion());
         return ResponseEntity.status(HttpStatus.CREATED).body(participacionJacService.guardar(participacionJacDB));
 
     }

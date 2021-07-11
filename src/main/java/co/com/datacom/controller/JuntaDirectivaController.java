@@ -41,6 +41,7 @@ public class JuntaDirectivaController {
         JuntaDirectivaJac juntaDirectivaJacDB = optionalJuntaDirectivaJac.get();
         juntaDirectivaJac.setFechaCreacion(juntaDirectivaJacDB.getFechaCreacion());
         juntaDirectivaJac.setUsuarioCreacion(juntaDirectivaJacDB.getUsuarioCreacion());
+
         return ResponseEntity.status(HttpStatus.CREATED).body(juntaDIrectivaJacService.guardar(juntaDirectivaJac));
     }
 

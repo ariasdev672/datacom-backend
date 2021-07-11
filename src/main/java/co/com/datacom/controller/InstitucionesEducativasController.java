@@ -53,7 +53,6 @@ public class InstitucionesEducativasController {
         InstitucionesEducativas institucionesEducativasDB = oInstucionEducativa.get();
         institucionesEducativas.setFechaActualizacion(institucionesEducativasDB.getFechaActualizacion());
         institucionesEducativas.setFechaCreacion(institucionesEducativasDB.getFechaCreacion());
-        institucionesEducativas.setUsuarioActualizacion(institucionesEducativasDB.getUsuarioActualizacion());
         institucionesEducativas.setUsuarioCreacion(institucionesEducativasDB.getUsuarioCreacion());
         return ResponseEntity.status(HttpStatus.CREATED).body(institucionesEducativasService.guardar(institucionesEducativas));
     }

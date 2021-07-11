@@ -89,7 +89,7 @@ public class Jac extends Transversal implements Serializable {
     private String fechaNacimiento;
 
     @OneToOne
-    @JoinColumn(name = "genero", referencedColumnName = "id")
+    @JoinColumn(name = "genero_id", referencedColumnName = "id")
     private Parametro genero;
 
     @OneToOne

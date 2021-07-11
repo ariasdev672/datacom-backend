@@ -40,6 +40,7 @@ public class ParticipacionCuidadanaController {
         participacionCiudadanaDB.setTipoParticipacion(participacionCiudadana.getTipoParticipacion());
         participacionCiudadanaDB.setObservacion(participacionCiudadana.getObservacion());
         participacionCiudadanaDB.setEstado(participacionCiudadana.getEstado());
+        participacionCiudadanaDB.setUsuarioActualizacion(participacionCiudadana.getUsuarioActualizacion());
         return ResponseEntity.status(HttpStatus.CREATED).body(participacionCuidadanaService.guardar(participacionCiudadanaDB));
     }
 

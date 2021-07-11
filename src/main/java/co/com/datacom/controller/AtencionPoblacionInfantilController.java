@@ -57,6 +57,7 @@ public class AtencionPoblacionInfantilController {
         oAInfantilDB.setNoHogares(oAInfantil.getNoHogares());
         oAInfantilDB.setNoNina(oAInfantil.getNoNina());
         oAInfantilDB.setNoNino(oAInfantil.getNoNino());
+        oAInfantilDB.setUsuarioActualizacion(oAInfantil.getUsuarioActualizacion());
 
         return ResponseEntity.status(HttpStatus.CREATED).body(service.guardar(oAInfantilDB));
 

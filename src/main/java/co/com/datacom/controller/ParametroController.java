@@ -56,6 +56,7 @@ public class ParametroController {
         parametroDB.setCategoria(parametro.getCategoria());
         parametroDB.setEstado(parametro.getEstado());
         parametroDB.setNombre(parametro.getNombre());
+        parametroDB.setUsuarioActualizacion(parametro.getUsuarioActualizacion());
 
         return ResponseEntity.status(HttpStatus.CREATED).body(parametroService.guardar(parametroDB));
 
