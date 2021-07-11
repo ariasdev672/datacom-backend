@@ -46,6 +46,7 @@ public class Transversal {
     
     @PrePersist
     public void prePersist() {
+
     	this.fechaCreacion =LocalDate.now().toString() ;
     //	this.usuarioCreacion = "enarvaezo";
         this.fechaActualizacion = LocalDate.now().toString();

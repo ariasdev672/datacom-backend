@@ -41,6 +41,7 @@ public class ActividadEconomicaController {
         ActividadEconomica actividadEconomicaDB = optionalActividadEconomica.get();
         actividadEconomicaDB.setActividadEconomica(actividadEconomica.getActividadEconomica());
         actividadEconomicaDB.setEncuesta(actividadEconomica.getEncuesta());
+        actividadEconomicaDB.setUsuarioActualizacion(actividadEconomica.getUsuarioActualizacion());
         return ResponseEntity.status(HttpStatus.CREATED).body(actividadEconomicaService.guardar(actividadEconomicaDB));
     }
 

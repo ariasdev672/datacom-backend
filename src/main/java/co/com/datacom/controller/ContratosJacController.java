@@ -37,8 +37,8 @@ public class ContratosJacController {
         }
 
         ContratosJac contratosJacDB = optionalContratosJac.get();
-        contratosJac.setUsuarioActualizacion(contratosJacDB.getUsuarioActualizacion());
-        contratosJac.setFechaActualizacion(contratosJacDB.getFechaActualizacion());
+        contratosJac.setUsuarioCreacion(contratosJacDB.getUsuarioCreacion());
+        contratosJac.setFechaCreacion(contratosJacDB.getFechaCreacion());
         return ResponseEntity.status(HttpStatus.CREATED).body(contratosJacService.guardar(contratosJac));
 
     }

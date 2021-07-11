@@ -60,6 +60,8 @@ public class MedioDeComunicacionController {
         medioDB.setTelefono(medio.getTelefono());
         medioDB.setAlcance(medio.getAlcance());
         medioDB.setPublico(medio.getPublico());
+        medioDB.setFechaActualizacion(medio.getFechaActualizacion());
+        medioDB.setUsuarioActualizacion(medio.getUsuarioActualizacion());
 
         return ResponseEntity.status(HttpStatus.CREATED).body(service.guardar(medioDB));
 

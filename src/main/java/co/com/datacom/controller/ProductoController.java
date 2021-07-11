@@ -55,6 +55,8 @@ public class ProductoController {
         
         Producto productoDB = oProducto.get();
         productoDB.setNombre(producto.getNombre());
+        productoDB.setFechaActualizacion(producto.getFechaActualizacion());
+        productoDB.setUsuarioActualizacion(producto.getUsuarioActualizacion());
 
         return ResponseEntity.status(HttpStatus.CREATED).body(service.guardar(productoDB));
 

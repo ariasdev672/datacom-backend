@@ -67,7 +67,8 @@ public class InfraestructuraSaludController {
         infraSaludDB.setAreaConstruida(infraSalud.getAreaConstruida());
         infraSaludDB.setAreaTotal(infraSalud.getAreaTotal());
         infraSaludDB.setCelular(infraSalud.getCelular());
-        infraSaludDB.setRadioTelefono(infraSalud.getRadioTelefono());        
+        infraSaludDB.setRadioTelefono(infraSalud.getRadioTelefono());
+        infraSaludDB.setUsuarioActualizacion(infraSalud.getUsuarioActualizacion());
 
         return ResponseEntity.status(HttpStatus.CREATED).body(service.guardar(infraSaludDB));
 

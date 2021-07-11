@@ -41,6 +41,7 @@ public class HabilidadesJacController {
         HabilidadesJac habilidadesJacDB = optionalHabilidadesJac.get();
         habilidadesJacDB.setEntidadQueCapacita(habilidadesJac.getEntidadQueCapacita());
         habilidadesJacDB.setTemaCapacitacion(habilidadesJac.getTemaCapacitacion());
+        habilidadesJacDB.setUsuarioActualizacion(habilidadesJac.getUsuarioActualizacion());
         return ResponseEntity.status(HttpStatus.CREATED).body(habilidadesJacService.guardar(habilidadesJacDB));
     }
 

@@ -57,7 +57,7 @@ public class AuthorizationServerConfig extends AuthorizationServerConfigurerAdap
 	@Override
 	public void configure(ClientDetailsServiceConfigurer configurer) throws Exception {
 		configurer.inMemory().withClient(clientId).secret(passwordEncoder.encode(clientSecret)).authorizedGrantTypes(grantType)
-				.scopes(scopeRead, scopeWrite).resourceIds(resourceIds).accessTokenValiditySeconds(28800)//8 horas
+				.scopes(scopeRead, scopeWrite).resourceIds(resourceIds).accessTokenValiditySeconds(28800)//8 horas 28800
 				.refreshTokenValiditySeconds(0);
 	}
 

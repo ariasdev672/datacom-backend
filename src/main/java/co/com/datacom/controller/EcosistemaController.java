@@ -53,7 +53,8 @@ public class EcosistemaController {
         }
         Ecosistema ecosistemaDB = optionalEcosistema.get();
         ecosistemaDB.setNombre(ecosistema.getNombre());
-        ecosistemaDB.setTipoEcosistema(ecosistema.getTipoEcosistema()); 
+        ecosistemaDB.setTipoEcosistema(ecosistema.getTipoEcosistema());
+        ecosistemaDB.setUsuarioActualizacion(ecosistema.getUsuarioActualizacion());
 
         return ResponseEntity.status(HttpStatus.CREATED).body(service.guardar(ecosistemaDB));
 

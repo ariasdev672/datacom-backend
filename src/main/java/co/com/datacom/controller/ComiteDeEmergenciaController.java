@@ -38,6 +38,7 @@ public class ComiteDeEmergenciaController {
         ComiteEmergencia comiteEmergenciaDB = optionalComiteEmergencia.get();
         comiteEmergenciaDB.setNombreComite(comiteEmergencia.getNombreComite());
         comiteEmergenciaDB.setEncuesta(comiteEmergencia.getEncuesta());
+        comiteEmergenciaDB.setUsuarioActualizacion(comiteEmergencia.getUsuarioActualizacion());
         return ResponseEntity.status(HttpStatus.CREATED).body(comiteDeEmergenciaService.guardar(comiteEmergenciaDB));
     }
 

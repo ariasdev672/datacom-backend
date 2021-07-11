@@ -54,6 +54,8 @@ public class IcoDetalleAutoevaluacionController {
         IcoDetalleAutoevaluacion detalleAutoevaluacionDB = oDetalleAutoevaluacion.get();
         
         detalleAutoevaluacionDB.setCalificacion(detalleAutoevaluacion.getCalificacion());
+        detalleAutoevaluacionDB.setFechaActualizacion(detalleAutoevaluacion.getFechaActualizacion());
+        detalleAutoevaluacionDB.setUsuarioActualizacion(detalleAutoevaluacion.getUsuarioActualizacion());
 
         return ResponseEntity.status(HttpStatus.CREATED).body(service.guardar(detalleAutoevaluacionDB));
 
