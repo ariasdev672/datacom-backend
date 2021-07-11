@@ -38,8 +38,8 @@ security:
       security-realm: Wang+
       resource-ids: wangresourceid
 datacom:
-  #path-files: /home/datacom/datacom-backend/upload
-  path-files: /home/enarvaezo/code/datacom-project/upload
+  path-files: /home/datacom/datacom-backend/upload
+  #path-files: /home/enarvaezo/code/datacom-project/upload
 ---
 
   spring:
