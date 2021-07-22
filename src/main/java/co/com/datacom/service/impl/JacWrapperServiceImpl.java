@@ -31,7 +31,7 @@ public class JacWrapperServiceImpl implements JacWrapperService {
 
     @Override
     public Long registrar(JacWrapper jacWrapper) {
-    Jac jac = jacWrapper;
+    Jac jac = jacWrapper.getJac();
     Jac jacSave =jacRepository.save(jac);
 
     registrarContratos(jacWrapper.getContratos(), jacSave);
