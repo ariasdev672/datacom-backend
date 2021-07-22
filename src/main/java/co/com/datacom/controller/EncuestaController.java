@@ -42,6 +42,16 @@ public class EncuestaController {
 		return ResponseEntity.notFound().build();		
 	}
 	
+	@GetMapping(value ="/total-encuestas-modulos", produces = MediaType.APPLICATION_JSON_VALUE)
+	public ResponseEntity<?> totalEncuestasPorModulos() throws Exception {
+		return ResponseEntity.ok().body(this.service.totalEncuestasPorModulo());
+	}
+	
+	@GetMapping(value ="/encuestas-por-departamentos", produces = MediaType.APPLICATION_JSON_VALUE)
+	public ResponseEntity<?> encuestasPorDepartamentos() throws Exception {
+		return ResponseEntity.ok().body(this.service.totalEncuestasPorDepartamento());
+	}
+	
 	@PostMapping(value = "/", consumes = MediaType.APPLICATION_JSON_VALUE, produces = MediaType.APPLICATION_JSON_VALUE)
 	public ResponseEntity<Long> registrar(@RequestBody Encuesta encuesta) throws Exception {		
 		Long encuestaID = this.service.guardar(encuesta);

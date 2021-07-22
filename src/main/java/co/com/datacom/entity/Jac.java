@@ -1,13 +1,15 @@
 package co.com.datacom.entity;
 
 import java.io.Serializable;
-import java.time.LocalDate;
-import java.util.Date;
+import java.util.List;
 
-import javax.persistence.*;
-
-import com.fasterxml.jackson.annotation.JsonFormat;
-import com.fasterxml.jackson.annotation.JsonProperty;
+import javax.persistence.Column;
+import javax.persistence.Entity;
+import javax.persistence.JoinColumn;
+import javax.persistence.ManyToOne;
+import javax.persistence.OneToMany;
+import javax.persistence.OneToOne;
+import javax.persistence.Table;
 
 import lombok.AllArgsConstructor;
 import lombok.Getter;
@@ -25,6 +27,15 @@ import lombok.experimental.SuperBuilder;
 public class Jac extends Transversal implements Serializable {
 
     private static final long serialVersionUID = 1L;
+    
+//    @OneToMany(mappedBy = "jac")
+//    private List<JuntaDirectivaJac> juntaDirectivaJac;
+//    
+//    @OneToMany(mappedBy = "jac")
+//    private List<ContratosJac> contratos;
+//    
+//    @OneToMany(mappedBy = "jac")
+//    private List<ProyectosProductivos> proyectosProductivos;
 
     @OneToOne
     @JoinColumn(name = "tipo_id", referencedColumnName = "id")

@@ -7,6 +7,9 @@ import lombok.Setter;
 import lombok.experimental.SuperBuilder;
 
 import javax.persistence.*;
+
+import com.fasterxml.jackson.annotation.JsonProperty;
+
 import java.io.Serializable;
 
 @Entity
@@ -17,6 +20,10 @@ import java.io.Serializable;
 @Getter
 @Setter
 public class ProyectosProductivos  extends Transversal implements Serializable {
+	
+private static final long serialVersionUID = 1L;
+	
+	//@JsonProperty(access = JsonProperty.Access.WRITE_ONLY)
     @ManyToOne
     @JoinColumn(name = "jac_id", referencedColumnName = "id")
     private Jac jac;

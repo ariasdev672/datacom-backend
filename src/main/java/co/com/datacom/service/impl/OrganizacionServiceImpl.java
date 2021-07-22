@@ -6,6 +6,7 @@ import java.util.Optional;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
+import co.com.datacom.dto.IOrganizacionesRecientesDTO;
 import co.com.datacom.entity.Organizaciones;
 import co.com.datacom.repository.IOrganizacionRepository;
 import co.com.datacom.service.IOrganizacionService;
@@ -29,6 +30,11 @@ public class OrganizacionServiceImpl implements IOrganizacionService {
 	@Override
 	public Optional<Organizaciones> listarPorId(Long id) throws Exception {
 		return repository.findById(id);
+	}
+
+	@Override
+	public List<IOrganizacionesRecientesDTO> organizacionesRecientes() {
+		return repository.organizacionesRecientes();
 	}
 
 }

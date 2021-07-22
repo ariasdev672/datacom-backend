@@ -38,6 +38,11 @@ public class OrganizacionController {
         return ResponseEntity.notFound().build();
     }
     
+    @GetMapping(value ="/recientes", produces = MediaType.APPLICATION_JSON_VALUE)
+    public ResponseEntity<?> recientes() throws Exception {
+        return ResponseEntity.ok().body(this.service.organizacionesRecientes());
+    }
+    
     @PostMapping(value = "/", consumes = MediaType.APPLICATION_JSON_VALUE, produces = MediaType.APPLICATION_JSON_VALUE)
     public ResponseEntity<Long> registrar(@RequestBody Organizaciones organizacion) throws Exception {
         Long organizacionID = this.service.guardar(organizacion);

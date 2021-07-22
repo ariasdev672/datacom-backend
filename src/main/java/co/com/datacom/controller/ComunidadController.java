@@ -3,6 +3,7 @@ package co.com.datacom.controller;
 import java.util.Optional;
 
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.data.domain.Pageable;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
@@ -12,21 +13,39 @@ import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
 import co.com.datacom.entity.Comunidad;
 import co.com.datacom.service.IComunidadService;
+import lombok.extern.slf4j.Slf4j;
 
+@Slf4j
 @RestController
 @RequestMapping(value = "/comunidad")
 public class ComunidadController {
 	
 	@Autowired
     private IComunidadService service;
+	
+	
 
-    @GetMapping(value ="/", produces = MediaType.APPLICATION_JSON_VALUE)
-    public ResponseEntity<?> listar() throws Exception {
-        return ResponseEntity.ok().body(service.listar());
+    @GetMapping(value ="/paginados", produces = MediaType.APPLICATION_JSON_VALUE)
+    public ResponseEntity<?> listar(@RequestParam String filter, Pageable pageable) throws Exception {
+    	    	
+    	log.info("Pageable: " + filter);
+    	
+    	
+//    	Page<Comunidad>  pageRadicados = null;
+//		try {			
+//			pageRadicados = service.listarPaginados(pageable);
+//			log.info("Llama a todos los radicados del usuarios");
+//		} catch (Exception e) {		
+//			log.info("Error al cargar los radicados del usuario: " + e.getMessage());
+//			return new ResponseEntity<>(pageRadicados, HttpStatus.INTERNAL_SERVER_ERROR);
+//		}
+//		return new ResponseEntity<>(pageRadicados, HttpStatus.OK);
+        return ResponseEntity.ok().body(service.listarPaginados(filter, pageable));
     }
 
     @GetMapping(value ="/{id}", produces = MediaType.APPLICATION_JSON_VALUE)

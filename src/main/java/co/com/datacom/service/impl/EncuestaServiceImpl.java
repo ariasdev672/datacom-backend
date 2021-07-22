@@ -7,6 +7,8 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
 import co.com.datacom.dto.IAutoevaluacionDTO;
+import co.com.datacom.dto.ITotalEncuestasPorDepartamento;
+import co.com.datacom.dto.ITotalEncuestasPorModulosDTO;
 import co.com.datacom.entity.Encuesta;
 import co.com.datacom.entity.IcoDetalleAutoevaluacion;
 import co.com.datacom.entity.IcoIndicador;
@@ -80,6 +82,16 @@ public class EncuestaServiceImpl implements IEncuestaService {
 	@Override
 	public List<IAutoevaluacionDTO> findByTipoEncuesta(Long tipoEncuestaID) {
 		return repository.findByTipoEncuesta(tipoEncuestaID);
+	}
+
+	@Override
+	public List<ITotalEncuestasPorModulosDTO> totalEncuestasPorModulo() {
+		return repository.totalEncuestasPorModulo();
+	}
+
+	@Override
+	public List<ITotalEncuestasPorDepartamento> totalEncuestasPorDepartamento() {		
+		return repository.encuestasPorDepartamento();
 	}
 
 }

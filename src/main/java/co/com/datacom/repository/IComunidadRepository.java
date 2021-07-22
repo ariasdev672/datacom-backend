@@ -2,6 +2,8 @@ package co.com.datacom.repository;
 
 import java.util.List;
 
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
@@ -14,5 +16,11 @@ public interface IComunidadRepository extends JpaRepository<Comunidad, Long> {
 	
 	@Query(value="SELECT c FROM Comunidad c WHERE c.municipio.id=:id")
     List<Comunidad> findByMunicipio_Id(@Param("id") Long id);
+	
+	@Query(value = "select c.* from\n" + 
+			"comunidad c where c.nombre_comunidad like %:filter% \n", 
+			countQuery = "SELECT count(*) FROM comunidad where nombre_comunidad like %:filter%", 
+			nativeQuery=true)
+	Page<Comunidad> listarPaginados( @Param("filter") String filter, Pageable pageable);
 
 }

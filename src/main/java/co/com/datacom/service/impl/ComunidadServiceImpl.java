@@ -4,6 +4,8 @@ import java.util.List;
 import java.util.Optional;
 
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 
 import co.com.datacom.entity.Comunidad;
@@ -34,6 +36,11 @@ public class ComunidadServiceImpl implements IComunidadService {
 	@Override
 	public List<Comunidad> listarPorMunicipioId(Long municipioID) {
 		return repository.findByMunicipio_Id(municipioID);
+	}
+
+	@Override
+	public Page<Comunidad> listarPaginados(String filter, Pageable pageable) {		
+		return repository.listarPaginados(filter, pageable);
 	}
 
 }

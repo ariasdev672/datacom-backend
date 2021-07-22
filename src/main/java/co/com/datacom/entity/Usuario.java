@@ -24,8 +24,10 @@ public class Usuario  extends Transversal implements Serializable , UserDetails 
     @Column(name = "password")
     private String password;
     @OneToOne
+    @JoinColumn(name = "tercero_id", nullable = false)
     private Tercero tercero;
     @ManyToOne
+    @JoinColumn(name = "rol_id", nullable = false)
     private Rol rol;
 
     @Override

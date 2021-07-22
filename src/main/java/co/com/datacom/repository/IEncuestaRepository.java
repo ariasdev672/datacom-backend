@@ -8,7 +8,8 @@ import org.springframework.data.repository.query.Param;
 import org.springframework.stereotype.Repository;
 
 import co.com.datacom.dto.IAutoevaluacionDTO;
-import co.com.datacom.entity.Educacion;
+import co.com.datacom.dto.ITotalEncuestasPorDepartamento;
+import co.com.datacom.dto.ITotalEncuestasPorModulosDTO;
 import co.com.datacom.entity.Encuesta;
 
 @Repository
@@ -29,5 +30,22 @@ public interface IEncuestaRepository extends JpaRepository<Encuesta, Long> {
 			+ "GROUP BY ida.encuesta_id ",
 			nativeQuery=true)
     List<IAutoevaluacionDTO> findByTipoEncuesta(@Param("id") Long id);
+	
+	@Query(value = "select title modulo, count(e.id) cant from tipo_encuestas te\n"
+			+ "	left join encuestas e on(te.id = e.tipo_encuesta_id)\n"
+			+ "	group by te.title ",
+			nativeQuery=true)
+	List<ITotalEncuestasPorModulosDTO> totalEncuestasPorModulo();
+	
+	
+	
+	@Query(value = "SELECT e.tipo_encuesta_id id, d.nombreDepartamento departamento, COUNT(*) cant FROM informacion_general ig\n"
+			+ "	INNER JOIN encuestas e ON(e.id = ig.encuesta_id)\n"
+			+ "	INNER JOIN municipio m ON(m.id = ig.id_municipio)\n"
+			+ "	INNER JOIN departamento d ON(d.id = m.departamento_id)\n"
+			+ "	WHERE e.tipo_encuesta_id = 3 AND e.encuesta_cerrada = 1\n"
+			+ "	GROUP BY d.nombreDepartamento  ",
+			nativeQuery=true)
+	List<ITotalEncuestasPorDepartamento> encuestasPorDepartamento();
 
 }
