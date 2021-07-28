@@ -68,6 +68,7 @@ public class PoblacionPorRangoEdadController {
         poblacionPorRangoEdadDB.setDe70A74Anos(poblacionPorRangoDeEdad.getDe70A74Anos());
         poblacionPorRangoEdadDB.setDe75A79Anos(poblacionPorRangoDeEdad.getDe75A79Anos());
         poblacionPorRangoEdadDB.setMayorA80Anos(poblacionPorRangoDeEdad.getMayorA80Anos());
+        poblacionPorRangoEdadDB.setFuente(poblacionPorRangoDeEdad.getFuente());
         return ResponseEntity.status(HttpStatus.CREATED).body(poblacionPorRangoEdadService.guardar(poblacionPorRangoEdadDB));
 
     }

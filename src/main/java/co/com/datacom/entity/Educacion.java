@@ -55,6 +55,10 @@ public class Educacion extends Transversal implements Serializable {
     private Double puntajePromedioSaberMatematica;
     @Column(name = "puntaje_promedio_saber_lectura")
     private Double puntajePromedioSaberLectura;
+    
+    @Column(name = "fuente", nullable = true, length = 255)
+    private String fuente;
+    
     @JsonProperty(access = JsonProperty.Access.WRITE_ONLY)
     @OneToOne
     @JoinColumn(name="encuesta_id", referencedColumnName = "id", nullable=true)

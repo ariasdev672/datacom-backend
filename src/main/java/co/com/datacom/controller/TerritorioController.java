@@ -65,6 +65,7 @@ public class TerritorioController {
         territorioDB.setCatastroActualizado(territorio.getCatastroActualizado());
         territorioDB.setFechaActualizacion(territorio.getFechaActualizacion());
         territorioDB.setUsuarioActualizacion(territorio.getUsuarioActualizacion());
+        territorioDB.setFuente(territorio.getFuente());
 
         return ResponseEntity.status(HttpStatus.CREATED).body(service.guardar(territorioDB));
 

@@ -59,6 +59,7 @@ public class ViviendaController {
         viviendaDB.setNumeroDeViviendasUrbanas(vivienda.getNumeroDeHogaresUrbanos());
         viviendaDB.setNumeroDeHogaresRurales(vivienda.getNumeroDeHogaresRurales());
         viviendaDB.setNumeroDeHogaresUrbanos(vivienda.getNumeroDeHogaresUrbanos());
+        viviendaDB.setFuente(vivienda.getFuente());
 
         return ResponseEntity.status(HttpStatus.CREATED).body(viviendaService.guardar(viviendaDB));
 

@@ -76,6 +76,9 @@ public class Territorio extends Transversal implements Serializable {
     @JoinColumn(name = "catastro_actualizado_file_id", referencedColumnName = "id", nullable = true)
     private DocumentoAdjunto catastroActualizadoFile;
     
+    @Column(name = "fuente", nullable = true, length = 255)
+    private String fuente;
+    
     @JsonProperty(access = JsonProperty.Access.WRITE_ONLY)
     @OneToOne
     @JoinColumn(name="encuesta_id", referencedColumnName = "id", nullable=true)

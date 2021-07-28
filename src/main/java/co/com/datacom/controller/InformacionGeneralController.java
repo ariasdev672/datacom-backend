@@ -3,6 +3,8 @@ package co.com.datacom.controller;
 
 import java.util.Optional;
 
+import javax.persistence.Column;
+
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.MediaType;
@@ -61,7 +63,7 @@ public class InformacionGeneralController {
         InformacionGeneral informacionGeneralDTO = oInformacionGeneral.get();
         informacionGeneralDTO.setEstado(informacionGeneral.getEstado());
         informacionGeneralDTO.setAltitud(informacionGeneral.getAltitud());
-        informacionGeneralDTO.setCategoria(informacionGeneral.getCategoria());
+        //informacionGeneralDTO.setCategoria(informacionGeneral.getCategoria());
         informacionGeneralDTO.setDensidad(informacionGeneral.getDensidad());
         informacionGeneralDTO.setComposicion(informacionGeneral.getComposicion());
         informacionGeneralDTO.setEmblema(informacionGeneral.getEmblema());
@@ -116,6 +118,17 @@ public class InformacionGeneralController {
         informacionGeneralDTO.setPromedio_personas_hogar(informacionGeneral.getPromedio_personas_hogar());
         informacionGeneralDTO.setTieneComiteEmergencia(informacionGeneral.getTieneComiteEmergencia());
         
+        informacionGeneralDTO.setFuenteInfoGeneral(informacionGeneral.getFuenteInfoGeneral());
+        informacionGeneralDTO.setFuenteDemografia(informacionGeneral.getFuenteDemografia());
+        informacionGeneralDTO.setFuenteInfoAlcaldia(informacionGeneral.getFuenteInfoAlcaldia());
+        informacionGeneralDTO.setFuenteInfoOrganizaciones(informacionGeneral.getFuenteInfoOrganizaciones());
+        informacionGeneralDTO.setFuenteInfoInfraestructura(informacionGeneral.getFuenteInfoInfraestructura());
+        informacionGeneralDTO.setFuenteInfoPlanDesarrollo(informacionGeneral.getFuenteInfoPlanDesarrollo());
+        informacionGeneralDTO.setFuenteInfoFinanzas(informacionGeneral.getFuenteInfoFinanzas());
+        informacionGeneralDTO.setFuenteInfoIndicadores(informacionGeneral.getFuenteInfoIndicadores());
+        informacionGeneralDTO.setFuenteInfoParticipacion(informacionGeneral.getFuenteInfoParticipacion());
+        informacionGeneralDTO.setFuenteInfoMedios(informacionGeneral.getFuenteInfoMedios());
+                
         informacionGeneralDTO.setFechaActualizacion(informacionGeneral.getFechaActualizacion());
         informacionGeneralDTO.setUsuarioActualizacion(informacionGeneral.getUsuarioActualizacion());
 

@@ -64,6 +64,8 @@ public class EducacionController {
         educacionDB.setTasaDeAnalfabestismoRural(educacion.getTasaDeAnalfabestismoRural());
         educacionDB.setPuntajePromedioSaberLectura(educacion.getPuntajePromedioSaberLectura());
         educacionDB.setPuntajePromedioSaberMatematica(educacion.getPuntajePromedioSaberMatematica());
+        educacionDB.setFuente(educacion.getFuente());
+        
         return ResponseEntity.status(HttpStatus.CREATED).body(educacionService.guardar(educacionDB));
 
     }

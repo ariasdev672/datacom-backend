@@ -25,6 +25,9 @@ import java.io.Serializable;
 public class IndicadoresDeGestion extends Transversal implements Serializable {
 	
 	private static final long serialVersionUID = 1L;
+	
+	@Column(name = "categoria")
+    private String categoria;
 
     @Column(name = "indice_de_desempeno_fiscal")
     private Double indiceDeDesempenoFiscal;
@@ -52,6 +55,9 @@ public class IndicadoresDeGestion extends Transversal implements Serializable {
     
     @Column(name = "nivel_desempeno_municipal")
     private String nivelDesempenoMunicipal;
+    
+    @Column(name = "fuente", nullable = true, length = 255)
+    private String fuente;
     
     @JsonProperty(access = JsonProperty.Access.WRITE_ONLY)
     @OneToOne

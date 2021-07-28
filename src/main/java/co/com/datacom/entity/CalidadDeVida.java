@@ -54,6 +54,9 @@ public class CalidadDeVida extends Transversal implements Serializable {
     @Column(name = "no_personas_contributivo")
     private Double noPersonasContributivo;
     
+    @Column(name = "fuente", nullable = true, length = 255)
+    private String fuente;
+    
     @JsonProperty(access = JsonProperty.Access.WRITE_ONLY)
     @OneToOne
     @JoinColumn(name="encuesta_id", referencedColumnName = "id", nullable=true)

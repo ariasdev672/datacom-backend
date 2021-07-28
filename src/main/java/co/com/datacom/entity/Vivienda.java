@@ -30,6 +30,10 @@ public class Vivienda  extends Transversal implements Serializable {
     private Double deficitCuantitativo;
     @Column(name = "deficit_cualitativo")
     private Double deficitCualitativo;
+    
+    @Column(name = "fuente", nullable = true, length = 255)
+    private String fuente;
+    
     @JsonProperty(access = JsonProperty.Access.WRITE_ONLY)
     @OneToOne
     @JoinColumn(name="encuesta_id", referencedColumnName = "id", nullable=true)

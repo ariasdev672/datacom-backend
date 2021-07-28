@@ -61,4 +61,8 @@ public class CoberturaEnServicios extends  Transversal implements Serializable {
     private Double internetUrbana;
     @Column(name = "internet_rural")
     private Double internetRural;
+    
+    @Column(name = "fuente", nullable = true, length = 255)
+    private String fuente;
+    
 }

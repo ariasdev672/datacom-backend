@@ -66,6 +66,7 @@ public class ServicioController {
         parametroDB.setCoberturaInternet(coberturaEnServicios.getCoberturaInternet());
         parametroDB.setInternetRural(coberturaEnServicios.getInternetRural());
         parametroDB.setInternetUrbana(coberturaEnServicios.getInternetUrbana());
+        parametroDB.setFuente(coberturaEnServicios.getFuente());
 
         return ResponseEntity.status(HttpStatus.CREATED).body(servicioService.guardar(parametroDB));
 

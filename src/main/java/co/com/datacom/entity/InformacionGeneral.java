@@ -73,9 +73,6 @@ public class InformacionGeneral extends Transversal implements Serializable {
     @Column(name = "fecha_fundacion")
     private String fechaFundacion;
     
-    @Column(name = "categoria")
-    private String categoria;
-    
     @Column(name = "emblema", columnDefinition = "LONGTEXT default ''")
     private String emblema;
     
@@ -172,6 +169,36 @@ public class InformacionGeneral extends Transversal implements Serializable {
     
     @Column(name = "direccion_vivienda")
     private String direccionVivienda;
-
+    
+    @Column(name = "fuente_info_general", nullable = true, length = 255)
+    private String fuenteInfoGeneral;
+    
+    @Column(name = "fuente_demografia", nullable = true, length = 255)
+    private String fuenteDemografia;
+    
+    @Column(name = "fuente_info_alcaldia", nullable = true, length = 255)
+    private String fuenteInfoAlcaldia;
+    
+    @Column(name = "fuente_info_organizaciones", nullable = true, length = 255)
+    private String fuenteInfoOrganizaciones;
+    
+    @Column(name = "fuente_info_infraestructura", nullable = true, length = 255)
+    private String fuenteInfoInfraestructura;
+    
+    @Column(name = "fuente_info_plan_desarrollo", nullable = true, length = 255)
+    private String fuenteInfoPlanDesarrollo;
+    
+    @Column(name = "fuente_info_finanzas", nullable = true, length = 255)
+    private String fuenteInfoFinanzas;
+    
+    @Column(name = "fuente_info_indicadores", nullable = true, length = 255)
+    private String fuenteInfoIndicadores;
+    
+    @Column(name = "fuente_info_participacion", nullable = true, length = 255)
+    private String fuenteInfoParticipacion;
+    
+    @Column(name = "fuente_info_medios", nullable = true, length = 255)
+    private String fuenteInfoMedios;
+    
 
 }

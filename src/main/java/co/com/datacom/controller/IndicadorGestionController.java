@@ -65,6 +65,8 @@ public class IndicadorGestionController {
         indicadorDB.setNivelDesempenoMunicipal(indicador.getNivelDesempenoMunicipal());
         indicadorDB.setFechaActualizacion(indicador.getFechaActualizacion());
         indicadorDB.setUsuarioActualizacion(indicador.getUsuarioActualizacion());
+        indicadorDB.setCategoria(indicador.getCategoria());
+        indicadorDB.setFuente(indicador.getFuente());
 
         return ResponseEntity.status(HttpStatus.CREATED).body(service.guardar(indicadorDB));
 

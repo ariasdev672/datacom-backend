@@ -66,6 +66,7 @@ public class CalidadDeVidaController {
         calidadDeVidaDB.setPcm(calidadVida.getPcm());
         calidadDeVidaDB.setNoPersonasContributivo(calidadVida.getNoPersonasContributivo());
         calidadDeVidaDB.setNoPersonasSubsidiado(calidadVida.getNoPersonasSubsidiado());
+        calidadDeVidaDB.setFuente(calidadVida.getFuente());
 
         return ResponseEntity.status(HttpStatus.CREATED).body(calidadDeVidaService.guardar(calidadDeVidaDB));
 

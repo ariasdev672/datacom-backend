@@ -54,6 +54,10 @@ public class PoblacionPorRangoDeEdad extends Transversal implements Serializable
     private Integer de75A79Anos;
     @Column(name = "mayor_a_80_anos")
     private Integer mayorA80Anos;
+    
+    @Column(name = "fuente", nullable = true, length = 255)
+    private String fuente;
+    
     @JsonProperty(access = JsonProperty.Access.WRITE_ONLY)
     @OneToOne
     @JoinColumn(name="encuesta_id", referencedColumnName = "id", nullable=true)
