@@ -12,7 +12,7 @@ import co.com.datacom.entity.IcoDetalleAutoevaluacion;
 @Repository
 public interface IIcoDetalleAutoevaluacionRepository extends JpaRepository<IcoDetalleAutoevaluacion, Long> {
 
-	@Query(value="SELECT i FROM IcoDetalleAutoevaluacion i WHERE i.encuesta.id=:id")
+	@Query(value="SELECT i FROM IcoDetalleAutoevaluacion i WHERE i.evaluacion.id=:id")
     List<IcoDetalleAutoevaluacion> findByEncuestaId(@Param("id") Long id);
 	
 }

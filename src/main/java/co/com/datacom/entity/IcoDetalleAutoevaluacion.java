@@ -4,10 +4,12 @@ import java.io.Serializable;
 
 import javax.persistence.Column;
 import javax.persistence.Entity;
+import javax.persistence.FetchType;
 import javax.persistence.JoinColumn;
 import javax.persistence.ManyToOne;
 import javax.persistence.Table;
 
+import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import com.fasterxml.jackson.annotation.JsonProperty;
 
 import lombok.AllArgsConstructor;
@@ -26,13 +28,14 @@ import lombok.experimental.SuperBuilder;
 public class IcoDetalleAutoevaluacion extends Transversal implements Serializable {
 	
 	private static final long serialVersionUID = 1L;
-	
+
 	@JsonProperty(access = JsonProperty.Access.WRITE_ONLY)
-    @ManyToOne
-    @JoinColumn(name = "encuesta_id")
-    private Encuesta encuesta;
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "evaluacion_id")
+    private IcoEvaluacion evaluacion;
 	
 	//@JsonProperty(access = JsonProperty.Access.WRITE_ONLY)
+	@JsonIgnoreProperties(value = {"indicadores"})
     @ManyToOne
     @JoinColumn(name = "indicador_id")
     private IcoIndicador indicador;

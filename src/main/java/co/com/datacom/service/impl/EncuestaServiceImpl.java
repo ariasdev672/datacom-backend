@@ -36,20 +36,20 @@ public class EncuestaServiceImpl implements IEncuestaService {
 		
 		Encuesta encuestaDB = repository.save(t);
 		
-		if(encuestaDB.getId() > 0 && encuestaDB.getTipoEncuesta().getId() == ENCUESTA_TIPO_JAC) {
-									
-			List<IcoIndicador> indicadores = icoIndicadorRepository.findAll();
-			
-			indicadores.stream().forEach(indicador -> {	
-				IcoDetalleAutoevaluacion detalle = IcoDetalleAutoevaluacion.builder()
-					.encuesta(encuestaDB)
-					.indicador(indicador)
-					.calificacion(CALIFICACION_DEFAULT)
-					.build();
-				detalleAutoevaluacionRepository.save(detalle);
-			});
-			
-		}
+//		if(encuestaDB.getId() > 0 && encuestaDB.getTipoEncuesta().getId() == ENCUESTA_TIPO_JAC) {
+//									
+//			List<IcoIndicador> indicadores = icoIndicadorRepository.findAll();
+//			
+//			indicadores.stream().forEach(indicador -> {	
+//				IcoDetalleAutoevaluacion detalle = IcoDetalleAutoevaluacion.builder()
+//					.encuesta(encuestaDB)
+//					.indicador(indicador)
+//					.calificacion(CALIFICACION_DEFAULT)
+//					.build();
+//				detalleAutoevaluacionRepository.save(detalle);
+//			});
+//			
+//		}
 		
 		return encuestaDB.getId();
 	}

@@ -158,34 +158,34 @@ public class ReporteServiceImpl implements IReporteService {
         	nombreJac.createCell(0).setCellValue(encuesta.getInformacionGeneral().getJac().getNoRut() + " - " + encuesta.getInformacionGeneral().getJac().getNombre());
         }
         
-        List<IcoDetalleAutoevaluacion> detalleAutoevaluacion = encuesta.getDetalleAutoevaluacion();
+//        List<IcoDetalleAutoevaluacion> detalleAutoevaluacion = encuesta.getDetalleAutoevaluacion();
         
-        HSSFRow encabezadoEvaluacion = hoja.createRow(1);
+//        HSSFRow encabezadoEvaluacion = hoja.createRow(1);
+//        
+//        encabezadoEvaluacion.createCell(0).setCellValue("Área");
+//        encabezadoEvaluacion.createCell(1).setCellValue("Subárea");
+//        encabezadoEvaluacion.createCell(2).setCellValue("Tema");
+//        encabezadoEvaluacion.createCell(3).setCellValue("Indicador");
+//        encabezadoEvaluacion.createCell(4).setCellValue("Calificación");
         
-        encabezadoEvaluacion.createCell(0).setCellValue("Área");
-        encabezadoEvaluacion.createCell(1).setCellValue("Subárea");
-        encabezadoEvaluacion.createCell(2).setCellValue("Tema");
-        encabezadoEvaluacion.createCell(3).setCellValue("Indicador");
-        encabezadoEvaluacion.createCell(4).setCellValue("Calificación");
+//        for (int i = 0; i < detalleAutoevaluacion.size(); ++i) {
+//        	IcoDetalleAutoevaluacion detalle = detalleAutoevaluacion.get(i);
+//        	if(detalle.getId() > 0) {
+//        		HSSFRow datosDetalle = hoja.createRow(i + 2);
+//        		datosDetalle.createCell(0).setCellValue(detalle.getIndicador().getTema().getSubarea().getArea().getDescripcion());
+//        		datosDetalle.createCell(1).setCellValue(detalle.getIndicador().getTema().getSubarea().getDescripcion());
+//        		datosDetalle.createCell(2).setCellValue(detalle.getIndicador().getTema().getDescripcion());
+//        		datosDetalle.createCell(3).setCellValue(detalle.getIndicador().getDescripcion());
+//        		datosDetalle.createCell(4).setCellValue(detalle.getCalificacion());
+//        	}
+//        }
         
-        for (int i = 0; i < detalleAutoevaluacion.size(); ++i) {
-        	IcoDetalleAutoevaluacion detalle = detalleAutoevaluacion.get(i);
-        	if(detalle.getId() > 0) {
-        		HSSFRow datosDetalle = hoja.createRow(i + 2);
-        		datosDetalle.createCell(0).setCellValue(detalle.getIndicador().getTema().getSubarea().getArea().getDescripcion());
-        		datosDetalle.createCell(1).setCellValue(detalle.getIndicador().getTema().getSubarea().getDescripcion());
-        		datosDetalle.createCell(2).setCellValue(detalle.getIndicador().getTema().getDescripcion());
-        		datosDetalle.createCell(3).setCellValue(detalle.getIndicador().getDescripcion());
-        		datosDetalle.createCell(4).setCellValue(detalle.getCalificacion());
-        	}
-        }
-        
-        HSSFRow totalPromedioEvaluacion = hoja.createRow(33);
-        HSSFRow totalEvaluacion = hoja.getRow(33);
-        totalPromedioEvaluacion.createCell(3).setCellValue("CALIFICACIÓN");
-        totalPromedioEvaluacion.createCell(4).setCellValue(0);
-        HSSFCell total = totalEvaluacion.getCell(4);
-		total.setCellFormula(String.format("AVERAGE(E3:E%d)", 2 + detalleAutoevaluacion.size()));
+//        HSSFRow totalPromedioEvaluacion = hoja.createRow(33);
+//        HSSFRow totalEvaluacion = hoja.getRow(33);
+//        totalPromedioEvaluacion.createCell(3).setCellValue("CALIFICACIÓN");
+//        totalPromedioEvaluacion.createCell(4).setCellValue(0);
+//        HSSFCell total = totalEvaluacion.getCell(4);
+//		total.setCellFormula(String.format("AVERAGE(E3:E%d)", 2 + detalleAutoevaluacion.size()));
         
         try {
         	
