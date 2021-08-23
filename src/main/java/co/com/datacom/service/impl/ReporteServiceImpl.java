@@ -290,8 +290,9 @@ public class ReporteServiceImpl implements IReporteService {
         encabezado.createCell(16).setCellValue("Fecha de fundación");
         datos.createCell(16).setCellValue(encuesta.getInformacionGeneral().getFechaFundacion());
         
-//        encabezado.createCell(17).setCellValue("Categoria");
-//        datos.createCell(17).setCellValue(encuesta.getInformacionGeneral().getCategoria());
+        encabezado.createCell(17).setCellValue("Categoria");
+        datos.createCell(17).setCellValue(encuesta.getIndicadores() != null ? encuesta.getIndicadores().getCategoria(): "No registra");
+        //datos.createCell(17).setCellValue("No registra");
         
         encabezado.createCell(18).setCellValue("Emblema");
         datos.createCell(18).setCellValue(encuesta.getInformacionGeneral().getEmblema());

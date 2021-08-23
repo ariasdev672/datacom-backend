@@ -1,8 +1,13 @@
 package co.com.datacom.controller;
 
+import java.util.List;
 import java.util.Optional;
+import java.util.stream.Collector;
+import java.util.stream.Collectors;
 
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
@@ -14,6 +19,8 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
+import co.com.datacom.converters.EncuestaConverter;
+import co.com.datacom.dto.EncuestaDTO;
 import co.com.datacom.entity.Encuesta;
 import co.com.datacom.service.IEncuestaService;
 import co.com.datacom.service.IIcoPlanTrabajoService;
@@ -27,6 +34,8 @@ public class EncuestaController {
 	
 	@Autowired
 	private IIcoPlanTrabajoService planTrabajoService;
+	
+	private EncuestaConverter converter = new EncuestaConverter();
 	
 	@GetMapping(value ="/", produces = MediaType.APPLICATION_JSON_VALUE)
 	public ResponseEntity<?> listar() throws Exception {
@@ -75,13 +84,16 @@ public class EncuestaController {
     }
 	
 	@GetMapping(value ="/en-proceso", produces = MediaType.APPLICATION_JSON_VALUE)
-	public ResponseEntity<?> enProceso() throws Exception {
-		return ResponseEntity.ok().body(this.service.findEncuestasEnProceso());
+	public ResponseEntity<?> enProceso(Pageable pageable) throws Exception {
+		
+		return ResponseEntity.ok().body(this.service.findEncuestasEnProceso(pageable));
+
+		
 	}
 	
 	@GetMapping(value ="/cerradas", produces = MediaType.APPLICATION_JSON_VALUE)
-	public ResponseEntity<?> cerradas() throws Exception {
-		return ResponseEntity.ok().body(this.service.findEncuestasCerradas());
+	public ResponseEntity<?> cerradas(Pageable pageable) throws Exception {
+		return ResponseEntity.ok().body(this.service.findEncuestasCerradas(pageable));
 	}
 	
 	@GetMapping(value ="/{id}/tipo-encuesta", produces = MediaType.APPLICATION_JSON_VALUE)

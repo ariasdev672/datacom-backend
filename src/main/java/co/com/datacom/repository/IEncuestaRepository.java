@@ -2,6 +2,8 @@ package co.com.datacom.repository;
 
 import java.util.List;
 
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
@@ -17,9 +19,9 @@ public interface IEncuestaRepository extends JpaRepository<Encuesta, Long> {
 	
 	List<Encuesta> findAllByOrderByIdDesc();
 	
-	List<Encuesta> findByEncuestaCerradaFalse();
+	Page<Encuesta> findByEncuestaCerradaFalse(Pageable pageable);
 	
-	List<Encuesta> findByEncuestaCerradaTrue();
+	Page<Encuesta> findByEncuestaCerradaTrue(Pageable pageable);
 	
 	@Query(value = "select e.id, c.nombre_comunidad comunidad, j.no_rut rut, j.nombre organizacion, ROUND(AVG(ida.calificacion),2) calificacion, e.fecha_creacion fecha from datacom.ico_detalle_autoevaluacion ida\n"
 			+ "inner join datacom.encuestas e on ida.encuesta_id = e.id\n"

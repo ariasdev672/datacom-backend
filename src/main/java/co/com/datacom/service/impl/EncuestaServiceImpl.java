@@ -4,6 +4,8 @@ import java.util.List;
 import java.util.Optional;
 
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 
 import co.com.datacom.dto.IAutoevaluacionDTO;
@@ -65,13 +67,13 @@ public class EncuestaServiceImpl implements IEncuestaService {
 	}
 
 	@Override
-	public List<Encuesta> findEncuestasEnProceso() {
-		return repository.findByEncuestaCerradaFalse();
+	public Page<Encuesta> findEncuestasEnProceso(Pageable pageable) {
+		return repository.findByEncuestaCerradaFalse(pageable);
 	}
 
 	@Override
-	public List<Encuesta> findEncuestasCerradas() {
-		return repository.findByEncuestaCerradaTrue();
+	public Page<Encuesta> findEncuestasCerradas(Pageable pageable) {
+		return repository.findByEncuestaCerradaTrue(pageable);
 	}
 
 	@Override
