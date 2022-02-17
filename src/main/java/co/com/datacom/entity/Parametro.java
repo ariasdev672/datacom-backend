@@ -1,6 +1,8 @@
 package co.com.datacom.entity;
 
 import com.fasterxml.jackson.annotation.JsonIgnore;
+import com.fasterxml.jackson.annotation.JsonProperty;
+
 import lombok.*;
 import lombok.experimental.SuperBuilder;
 
@@ -17,14 +19,21 @@ import java.util.List;
 @Setter
 @ToString
 public class Parametro extends Transversal implements Serializable {
-    private static final long serialVersionUID = 1L;
-    @Column(name="codigo", nullable= true, length=10)
+    
+	private static final long serialVersionUID = 1L;
+    
+	@JsonProperty(access = JsonProperty.Access.WRITE_ONLY)
+	@Column(name="codigo", nullable= true, length=10)
     private String codigo;
+	
     @Column(name="nombre", nullable= false, length=200)
     private String nombre;
+    
     @ManyToOne
     @JoinColumn(name="idCategoria", nullable=false)
     private Categoria categoria;
+    
+    @JsonProperty(access = JsonProperty.Access.WRITE_ONLY)
     @Column(name = "datosAdicionales" ,columnDefinition = "blob" , nullable = true)
     private String datoAdicional;
 
@@ -35,6 +44,7 @@ public class Parametro extends Transversal implements Serializable {
     @JsonIgnore
     @ManyToMany(mappedBy = "productos")
     private List<FichaVivienda> productoFichaVivienda;
+    
     @JsonIgnore
     @ManyToMany(mappedBy = "riegos")
     private List<FichaVivienda> riegosFichaVivienda;

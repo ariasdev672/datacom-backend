@@ -16,6 +16,7 @@ public class InformacionGeneralServiceImpl implements InformacionGeneralService 
     private InformacionGeneralRepository informacionGeneralRepository;
     @Override
     public Long guardar(InformacionGeneral informacionGeneral) throws Exception {
+    	//informacionGeneral.
         return informacionGeneralRepository.save(informacionGeneral).getId();
     }
 

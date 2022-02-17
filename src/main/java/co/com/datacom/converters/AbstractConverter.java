@@ -9,12 +9,14 @@ public abstract class AbstractConverter<E, D> {
 	public abstract E fromDTO(D dto);
 	
 	public List<D> fromEntity(List<E> entitys){
+		if(entitys == null ) return null;
 		return entitys.stream()
 			.map(e -> fromEntity(e))
 			.collect(Collectors.toList());
 	}
 	
 	public List<E> fromDTO(List<D> dtos){
+		if(dtos == null ) return null;
 		return dtos.stream()
 			.map(e -> fromDTO(e))
 			.collect(Collectors.toList());

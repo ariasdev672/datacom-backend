@@ -3,6 +3,7 @@ package co.com.datacom.entity;
 import java.io.Serializable;
 import java.util.List;
 
+import javax.persistence.CascadeType;
 import javax.persistence.Column;
 import javax.persistence.Entity;
 import javax.persistence.JoinColumn;
@@ -65,7 +66,7 @@ public class Encuesta extends Transversal implements Serializable  {
     @OneToOne(mappedBy = "encuesta")
     private Territorio territorio;
     
-    @OneToOne(mappedBy = "encuesta")
+    @OneToOne(mappedBy = "encuesta", cascade = CascadeType.ALL)
     private InformacionVivienda infoVivienda;
     
     @OneToMany(mappedBy = "encuesta")
@@ -94,6 +95,27 @@ public class Encuesta extends Transversal implements Serializable  {
     
     @OneToMany(mappedBy = "encuesta")
     private List<Integrante> integrantes;
+    
+    @OneToMany(mappedBy = "encuesta")
+    private List<ViasAcceso> viasAcceso;
+    
+    @OneToMany(mappedBy = "encuesta")
+    private List<Ecosistema> ecosistemas;
+    
+    @OneToMany(mappedBy = "encuesta")
+    private List<InfraestructuraSalud> infraestructuraSalud;
+    
+    @OneToMany(mappedBy = "encuesta")
+    private List<InstitucionesEducativas> institucionesEducativas;
+    
+    @OneToMany(mappedBy = "encuesta")
+    private List<ComiteEmergencia> comiteEmergencia;
+    
+    @OneToMany(mappedBy = "encuesta")
+    private List<ActividadEconomica> actividadesEconomicas;
+    
+    @OneToMany(mappedBy = "encuesta")
+    private List<ParticipacionCiudadana> participacionCiudadana;
     
 //    @OneToMany(mappedBy = "encuesta")
 //    private List<IcoDetalleAutoevaluacion> detalleAutoevaluacion;

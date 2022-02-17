@@ -9,11 +9,9 @@ import javax.persistence.Column;
 import javax.persistence.Entity;
 import javax.persistence.FetchType;
 import javax.persistence.JoinColumn;
+import javax.persistence.ManyToOne;
 import javax.persistence.OneToMany;
-import javax.persistence.OneToOne;
 import javax.persistence.Table;
-
-import com.fasterxml.jackson.annotation.JsonProperty;
 
 import lombok.AllArgsConstructor;
 import lombok.Getter;
@@ -34,10 +32,9 @@ public class IcoPlanTrabajo extends Transversal implements Serializable {
 		this.detalle = new ArrayList<>();
 	}
 
-	@JsonProperty(access = JsonProperty.Access.WRITE_ONLY)
-    @OneToOne
-    @JoinColumn(name="encuesta_id", referencedColumnName = "id", nullable=true)
-    private Encuesta encuesta;
+	@ManyToOne
+    @JoinColumn(name="jac_id", nullable=true)
+    private Jac jac;
 	
 	@Column(name = "titulo", length=150)
     private String titulo;
@@ -45,7 +42,16 @@ public class IcoPlanTrabajo extends Transversal implements Serializable {
 	@Column(name = "observacion", length=250)
     private String observacion;
 	
-	@OneToMany(mappedBy="plan", cascade= {CascadeType.PERSIST, CascadeType.MERGE, CascadeType.REMOVE}, fetch=FetchType.LAZY, orphanRemoval= true)
-	private List<IcoPlanTrabajoDetalle> detalle;
-
+	
+	@OneToMany(mappedBy = "plan",fetch = FetchType.LAZY, cascade = CascadeType.ALL, orphanRemoval = true)
+	List<IcoPlanTrabajoDetalle> detalle;
+	
+	public void setDetalle(List<IcoPlanTrabajoDetalle> plan) {
+		plan.forEach(this::addDetalle);
+	}
+	
+	public void addDetalle(IcoPlanTrabajoDetalle planDetalle) {
+		this.detalle.add(planDetalle);
+		planDetalle.setPlan(this);
+	}
 }

@@ -26,25 +26,10 @@ import lombok.extern.slf4j.Slf4j;
 public class ComunidadController {
 	
 	@Autowired
-    private IComunidadService service;
-	
-	
+    private IComunidadService service;	
 
     @GetMapping(value ="/paginados", produces = MediaType.APPLICATION_JSON_VALUE)
     public ResponseEntity<?> listar(@RequestParam String filter, Pageable pageable) throws Exception {
-    	    	
-    	log.info("Pageable: " + filter);
-    	
-    	
-//    	Page<Comunidad>  pageRadicados = null;
-//		try {			
-//			pageRadicados = service.listarPaginados(pageable);
-//			log.info("Llama a todos los radicados del usuarios");
-//		} catch (Exception e) {		
-//			log.info("Error al cargar los radicados del usuario: " + e.getMessage());
-//			return new ResponseEntity<>(pageRadicados, HttpStatus.INTERNAL_SERVER_ERROR);
-//		}
-//		return new ResponseEntity<>(pageRadicados, HttpStatus.OK);
         return ResponseEntity.ok().body(service.listarPaginados(filter, pageable));
     }
 
@@ -56,6 +41,11 @@ public class ComunidadController {
         }
         return ResponseEntity.notFound().build();
     }
+    
+    @GetMapping(value ="/encuestas", produces = MediaType.APPLICATION_JSON_VALUE)
+	public ResponseEntity<?> cerradas(@RequestParam String filter, Pageable pageable) throws Exception {
+		return ResponseEntity.ok().body(this.service.findByEncuestaComunidad(filter, pageable));
+	}
 
     @PostMapping(value = "/", consumes = MediaType.APPLICATION_JSON_VALUE, produces = MediaType.APPLICATION_JSON_VALUE)
     public ResponseEntity<Long> registrar(@RequestBody Comunidad comunidad) throws Exception {

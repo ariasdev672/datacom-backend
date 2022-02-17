@@ -9,12 +9,13 @@ import co.com.datacom.dto.IAutoevaluacionDTO;
 import co.com.datacom.dto.ITotalEncuestasPorDepartamento;
 import co.com.datacom.dto.ITotalEncuestasPorModulosDTO;
 import co.com.datacom.entity.Encuesta;
+import co.com.datacom.projections.EncuestaProjection;
 
 public interface IEncuestaService extends IGenericoService<Encuesta> {
 	
-	Page<Encuesta> findEncuestasEnProceso(Pageable pageable);
+	Page<EncuestaProjection> findEncuestasEnProceso(String filter, Pageable pageable);
 	
-	Page<Encuesta> findEncuestasCerradas(Pageable pageable);
+	Page<EncuestaProjection> findEncuestasCerradas(String filter, Pageable pageable);
 	
 	Long actualizar(Encuesta e);
 	
@@ -22,6 +23,6 @@ public interface IEncuestaService extends IGenericoService<Encuesta> {
 	
 	List<ITotalEncuestasPorModulosDTO> totalEncuestasPorModulo();
 	
-	List<ITotalEncuestasPorDepartamento> totalEncuestasPorDepartamento();
+	List<ITotalEncuestasPorDepartamento> totalEncuestasPorDepartamento();	
 	
 }

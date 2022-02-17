@@ -9,7 +9,9 @@ import org.springframework.stereotype.Service;
 import co.com.datacom.entity.IcoPlanTrabajo;
 import co.com.datacom.repository.IIcoPlanTrabajoRepository;
 import co.com.datacom.service.IIcoPlanTrabajoService;
+import lombok.extern.slf4j.Slf4j;
 
+@Slf4j
 @Service
 public class IcoPlanTrabajoServiceImpl implements IIcoPlanTrabajoService{
 	
@@ -17,10 +19,7 @@ public class IcoPlanTrabajoServiceImpl implements IIcoPlanTrabajoService{
 	private IIcoPlanTrabajoRepository repository;
 
 	@Override
-	public Long guardar(IcoPlanTrabajo t) throws Exception {
-		t.getDetalle().stream().forEach(detalle -> {
-			detalle.setPlan(t);
-		});
+	public Long guardar(IcoPlanTrabajo t) throws Exception {		
 		return repository.save(t).getId();
 	}
 

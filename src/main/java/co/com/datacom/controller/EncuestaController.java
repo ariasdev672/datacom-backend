@@ -17,6 +17,7 @@ import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
 import co.com.datacom.converters.EncuestaConverter;
@@ -24,7 +25,9 @@ import co.com.datacom.dto.EncuestaDTO;
 import co.com.datacom.entity.Encuesta;
 import co.com.datacom.service.IEncuestaService;
 import co.com.datacom.service.IIcoPlanTrabajoService;
+import lombok.extern.slf4j.Slf4j;
 
+@Slf4j
 @RestController
 @RequestMapping(value = "/encuesta")
 public class EncuestaController {
@@ -62,14 +65,15 @@ public class EncuestaController {
 	}
 	
 	@PostMapping(value = "/", consumes = MediaType.APPLICATION_JSON_VALUE, produces = MediaType.APPLICATION_JSON_VALUE)
-	public ResponseEntity<Long> registrar(@RequestBody Encuesta encuesta) throws Exception {		
+	public ResponseEntity<Long> registrar(@RequestBody Encuesta encuesta) throws Exception {
+		log.info("Registrar encuesta: " + encuesta.getTipoEncuesta().getTitle());
 		Long encuestaID = this.service.guardar(encuesta);
 		return ResponseEntity.status(HttpStatus.CREATED).body(encuestaID);
 	}
 	
 	@PutMapping(value = "/{id}", consumes = MediaType.APPLICATION_JSON_VALUE, produces = MediaType.APPLICATION_JSON_VALUE)
     public ResponseEntity<?> modificar(@RequestBody Encuesta encuesta, @PathVariable("id") Long id) throws Exception {
-
+		log.info("Registrar encuesta: " + encuesta.getTipoEncuesta().getTitle());
         Optional<Encuesta> oEncuesta = this.service.listarPorId(id);
 
         if(!oEncuesta.isPresent()) {
@@ -84,16 +88,16 @@ public class EncuestaController {
     }
 	
 	@GetMapping(value ="/en-proceso", produces = MediaType.APPLICATION_JSON_VALUE)
-	public ResponseEntity<?> enProceso(Pageable pageable) throws Exception {
-		
-		return ResponseEntity.ok().body(this.service.findEncuestasEnProceso(pageable));
+	public ResponseEntity<?> enProceso(@RequestParam String filter, Pageable pageable) throws Exception {
+		log.info("Filtro: " + filter);
+		return ResponseEntity.ok().body(this.service.findEncuestasEnProceso(filter, pageable));
 
 		
 	}
 	
 	@GetMapping(value ="/cerradas", produces = MediaType.APPLICATION_JSON_VALUE)
-	public ResponseEntity<?> cerradas(Pageable pageable) throws Exception {
-		return ResponseEntity.ok().body(this.service.findEncuestasCerradas(pageable));
+	public ResponseEntity<?> cerradas(@RequestParam String filter, Pageable pageable) throws Exception {
+		return ResponseEntity.ok().body(this.service.findEncuestasCerradas(filter, pageable));
 	}
 	
 	@GetMapping(value ="/{id}/tipo-encuesta", produces = MediaType.APPLICATION_JSON_VALUE)
@@ -101,9 +105,9 @@ public class EncuestaController {
 		return ResponseEntity.ok().body(this.service.findByTipoEncuesta(id));
 	}
 	
-	@GetMapping(value ="/{id}/plan-trabajo", produces = MediaType.APPLICATION_JSON_VALUE)
-	public ResponseEntity<?> listarPlanTrabajo(@PathVariable("id") Long id) throws Exception {
-		return ResponseEntity.ok().body(this.planTrabajoService.findByEncuestaID(id));
-	}
+//	@GetMapping(value ="/{id}/plan-trabajo", produces = MediaType.APPLICATION_JSON_VALUE)
+//	public ResponseEntity<?> listarPlanTrabajo(@PathVariable("id") Long id) throws Exception {
+//		return ResponseEntity.ok().body(this.planTrabajoService.findByEncuestaID(id));
+//	}
 
 }

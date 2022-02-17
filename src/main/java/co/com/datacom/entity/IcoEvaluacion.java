@@ -1,6 +1,7 @@
 package co.com.datacom.entity;
 
 import java.io.Serializable;
+import java.text.DecimalFormat;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -12,6 +13,7 @@ import javax.persistence.JoinColumn;
 import javax.persistence.ManyToOne;
 import javax.persistence.OneToMany;
 import javax.persistence.Table;
+import javax.persistence.Transient;
 
 import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 
@@ -41,7 +43,7 @@ public class IcoEvaluacion extends Transversal implements Serializable  {
 	@Column(name = "descripcion" , nullable = true)
     private String descripcion;
 	
-	@JsonIgnoreProperties(value = {"indicador"}, allowSetters = true)
+//	@JsonIgnoreProperties(value = {"indicador"}, allowSetters = true)
 	@OneToMany(mappedBy = "evaluacion",fetch = FetchType.LAZY, cascade = CascadeType.ALL, orphanRemoval = true)
 	List<IcoDetalleAutoevaluacion> indicadores;
 	
@@ -52,6 +54,25 @@ public class IcoEvaluacion extends Transversal implements Serializable  {
 	public void addIndicador(IcoDetalleAutoevaluacion indicador) {
 		this.indicadores.add(indicador);
 		indicador.setEvaluacion(this);
+	}
+	
+	@Transient
+    private String calificacion;
+	
+	
+	
+	public String getCalificacion() {	
+		float calificacionIco = 0;
+		float acumulador = 0;
+		float totalIndicadores = this.getIndicadores().size();
+		for (IcoDetalleAutoevaluacion icoDetalleAutoevaluacion : this.getIndicadores()) {
+			acumulador += icoDetalleAutoevaluacion.getCalificacion();
+		}
+		if(totalIndicadores > 0) {
+			calificacionIco = acumulador/totalIndicadores;
+		}
+		DecimalFormat df = new DecimalFormat("###.##");
+		return df.format(calificacionIco);
 	}
 
 }

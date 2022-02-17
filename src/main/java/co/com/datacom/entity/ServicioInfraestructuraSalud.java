@@ -8,8 +8,11 @@ import lombok.experimental.SuperBuilder;
 
 import javax.persistence.Entity;
 import javax.persistence.JoinColumn;
+import javax.persistence.ManyToOne;
 import javax.persistence.OneToOne;
 import javax.persistence.Table;
+
+import com.fasterxml.jackson.annotation.JsonProperty;
 
 @Entity
 @Table(name = "servicios_infrasalud")
@@ -22,10 +25,11 @@ public class ServicioInfraestructuraSalud extends Transversal{
     @OneToOne
     @JoinColumn(name = "id_tipo_servicio")
     private Parametro tipoServicio;
-    @OneToOne
-    @JoinColumn(name = "id_frecuencia_servicio")
-    private Parametro frecuenciaServicio;
-    @OneToOne
+//    @OneToOne
+//    @JoinColumn(name = "id_frecuencia_servicio")
+//    private Parametro frecuenciaServicio;
+    @JsonProperty(access = JsonProperty.Access.WRITE_ONLY)
+    @ManyToOne
     @JoinColumn(name = "id_infraestructura_salud")
     private  InfraestructuraSalud infraestructuraSalud;
 }

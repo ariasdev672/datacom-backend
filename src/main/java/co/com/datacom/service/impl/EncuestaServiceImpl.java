@@ -14,6 +14,7 @@ import co.com.datacom.dto.ITotalEncuestasPorModulosDTO;
 import co.com.datacom.entity.Encuesta;
 import co.com.datacom.entity.IcoDetalleAutoevaluacion;
 import co.com.datacom.entity.IcoIndicador;
+import co.com.datacom.projections.EncuestaProjection;
 import co.com.datacom.repository.IEncuestaRepository;
 import co.com.datacom.repository.IIcoDetalleAutoevaluacionRepository;
 import co.com.datacom.repository.IIcoIndicadorRepository;
@@ -38,21 +39,6 @@ public class EncuestaServiceImpl implements IEncuestaService {
 		
 		Encuesta encuestaDB = repository.save(t);
 		
-//		if(encuestaDB.getId() > 0 && encuestaDB.getTipoEncuesta().getId() == ENCUESTA_TIPO_JAC) {
-//									
-//			List<IcoIndicador> indicadores = icoIndicadorRepository.findAll();
-//			
-//			indicadores.stream().forEach(indicador -> {	
-//				IcoDetalleAutoevaluacion detalle = IcoDetalleAutoevaluacion.builder()
-//					.encuesta(encuestaDB)
-//					.indicador(indicador)
-//					.calificacion(CALIFICACION_DEFAULT)
-//					.build();
-//				detalleAutoevaluacionRepository.save(detalle);
-//			});
-//			
-//		}
-		
 		return encuestaDB.getId();
 	}
 
@@ -67,13 +53,13 @@ public class EncuestaServiceImpl implements IEncuestaService {
 	}
 
 	@Override
-	public Page<Encuesta> findEncuestasEnProceso(Pageable pageable) {
-		return repository.findByEncuestaCerradaFalse(pageable);
+	public Page<EncuestaProjection> findEncuestasEnProceso(String filter, Pageable pageable) {
+		return repository.findByEncuestaCerradaFalse(filter, pageable);
 	}
 
 	@Override
-	public Page<Encuesta> findEncuestasCerradas(Pageable pageable) {
-		return repository.findByEncuestaCerradaTrue(pageable);
+	public Page<EncuestaProjection> findEncuestasCerradas(String filter, Pageable pageable) {
+		return repository.findByEncuestaCerradaTrue(filter, pageable);
 	}
 
 	@Override

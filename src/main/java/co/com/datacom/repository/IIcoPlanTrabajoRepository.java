@@ -10,7 +10,7 @@ import co.com.datacom.entity.IcoPlanTrabajo;
 @Repository
 public interface IIcoPlanTrabajoRepository extends JpaRepository<IcoPlanTrabajo, Long> {
 	
-	@Query(value="SELECT p FROM IcoPlanTrabajo p WHERE p.encuesta.id=:id")
+	@Query(value="SELECT p FROM IcoPlanTrabajo p WHERE p.jac.id=:id")
 	IcoPlanTrabajo findByEncuestaID(@Param("id") Long id);
 
 }

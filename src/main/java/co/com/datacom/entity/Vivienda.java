@@ -36,6 +36,8 @@ public class Vivienda  extends Transversal implements Serializable {
     
     @JsonProperty(access = JsonProperty.Access.WRITE_ONLY)
     @OneToOne
-    @JoinColumn(name="encuesta_id", referencedColumnName = "id", nullable=true)
+    @JoinColumn(name="encuesta_id", referencedColumnName = "id", nullable=false)
     private Encuesta encuesta;
+    
+
 }

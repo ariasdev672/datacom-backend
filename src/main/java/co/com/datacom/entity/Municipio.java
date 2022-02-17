@@ -4,6 +4,9 @@ import lombok.*;
 import lombok.experimental.SuperBuilder;
 
 import javax.persistence.*;
+
+import com.fasterxml.jackson.annotation.JsonProperty;
+
 import java.io.Serializable;
 import java.util.List;
 
@@ -19,12 +22,18 @@ import java.util.List;
 public class Municipio  extends Transversal implements Serializable {
 
     private static final long serialVersionUID = 1L;
+    
+    @JsonProperty(access = JsonProperty.Access.WRITE_ONLY)
     @Column(name="codigoDane", nullable= false, length=20)
     private String codigoDane;
+    
+    @JsonProperty(access = JsonProperty.Access.WRITE_ONLY)
     @Column(name="codigoSucursal", nullable= true, length=20)
     private String codigoSucursal;
+    
     @Column(name="nombreMunicipio", nullable= false, length=20)
     private String nombreMunicipio;
+    
     @ManyToOne
     @JoinColumn(name="departamento_id", nullable=false)
     private Departamento departamento;

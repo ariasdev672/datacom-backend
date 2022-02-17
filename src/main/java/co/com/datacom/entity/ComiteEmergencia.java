@@ -6,7 +6,11 @@ import lombok.NoArgsConstructor;
 import lombok.Setter;
 import lombok.experimental.SuperBuilder;
 
+import java.util.List;
+
 import javax.persistence.*;
+
+import com.fasterxml.jackson.annotation.JsonProperty;
 
 @Entity
 @Table(name = "comite_emergencia")
@@ -16,9 +20,15 @@ import javax.persistence.*;
 @AllArgsConstructor
 @SuperBuilder
 public class ComiteEmergencia extends Transversal {
+	
     @Column(name = "nombre_comite")
     private String nombreComite;
-    @OneToOne
+    
+    @OneToMany(mappedBy = "comiteEmergencia")
+    private List<IntegrantesComiteEmergencia> integrantesComiteEmergencia;
+    
+    @JsonProperty(access = JsonProperty.Access.WRITE_ONLY)
+    @ManyToOne
     @JoinColumn(name = "id_encuesta", referencedColumnName = "id", nullable = false)
     private Encuesta encuesta;
 }

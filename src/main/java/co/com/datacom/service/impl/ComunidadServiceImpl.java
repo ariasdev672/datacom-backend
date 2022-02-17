@@ -9,6 +9,7 @@ import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 
 import co.com.datacom.entity.Comunidad;
+import co.com.datacom.projections.ComunidadProjection;
 import co.com.datacom.repository.IComunidadRepository;
 import co.com.datacom.service.IComunidadService;
 
@@ -41,6 +42,11 @@ public class ComunidadServiceImpl implements IComunidadService {
 	@Override
 	public Page<Comunidad> listarPaginados(String filter, Pageable pageable) {		
 		return repository.listarPaginados(filter, pageable);
+	}
+
+	@Override
+	public Page<ComunidadProjection> findByEncuestaComunidad(String filter, Pageable pageable) {
+		return repository.findByEncuestaComunidad(filter, pageable);
 	}
 
 }

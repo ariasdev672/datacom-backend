@@ -13,6 +13,18 @@ spring:
     username: root
     password: Sonedin
     driver-class-name: org.mariadb.jdbc.Driver
+    #url: jdbc:mysql://localhost:3306/datacom?zeroDateTimeBehavior=convertToNull&serverTimezone=UTC
+    #username: fodc
+    #password: Fodc2021*
+    #driver-class-name: com.mysql.jdbc.Driver
+    hikari:
+      minimumIdle: 2
+      max-lifetime: 350000
+      maximum-pool-size: 10
+      idleTimeout: 120000
+      connection-timeout: 350000
+      leakDetectionThreshold: 350000
+      validation-timeout: 350000
   jpa:
     show-sql: true
     hibernate:

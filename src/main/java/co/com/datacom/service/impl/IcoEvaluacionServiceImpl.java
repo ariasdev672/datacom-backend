@@ -31,4 +31,9 @@ public class IcoEvaluacionServiceImpl implements IIcoEvaluacionService {
 		return repository.findById(id);
 	}
 
+	@Override
+	public List<IcoEvaluacion> listarPorJacId(long jacID) {
+		return repository.listarPorJacId(jacID);
+	}
+
 }

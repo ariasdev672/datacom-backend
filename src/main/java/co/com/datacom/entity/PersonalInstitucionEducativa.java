@@ -13,6 +13,8 @@ import javax.persistence.ManyToOne;
 import javax.persistence.OneToOne;
 import javax.persistence.Table;
 
+import com.fasterxml.jackson.annotation.JsonProperty;
+
 @Entity
 @Table(name = "personal_institucion_educativa")
 @AllArgsConstructor
@@ -22,6 +24,7 @@ import javax.persistence.Table;
 @Setter
 public class PersonalInstitucionEducativa extends DatosPersonales {
 
+	@JsonProperty(access = JsonProperty.Access.WRITE_ONLY)
     @ManyToOne
     @JoinColumn(name = "id_institucion_educativa")
     private InstitucionesEducativas intitucionesEducativas;

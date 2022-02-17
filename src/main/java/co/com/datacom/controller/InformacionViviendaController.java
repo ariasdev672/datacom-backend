@@ -16,7 +16,9 @@ import org.springframework.web.bind.annotation.RestController;
 
 import co.com.datacom.entity.InformacionVivienda;
 import co.com.datacom.service.IInformacionViviendaService;
+import lombok.extern.slf4j.Slf4j;
 
+@Slf4j
 @RestController
 @RequestMapping(value = "/informacion-vivienda")
 public class InformacionViviendaController {
@@ -40,13 +42,14 @@ public class InformacionViviendaController {
 
     @PostMapping(value = "/", consumes = MediaType.APPLICATION_JSON_VALUE, produces = MediaType.APPLICATION_JSON_VALUE)
     public ResponseEntity<Long> registrar(@RequestBody InformacionVivienda informacionVivienda) throws Exception {
+    	log.info("Informacion Vivienda Guardar: " +  informacionVivienda.getEncuesta().getId() + " - " + informacionVivienda.getMaterialParedes().getNombre());
         Long informacionViviendaID = this.service.guardar(informacionVivienda);
         return ResponseEntity.status(HttpStatus.CREATED).body(informacionViviendaID);
     }
 
     @PutMapping(value = "/{id}", consumes = MediaType.APPLICATION_JSON_VALUE, produces = MediaType.APPLICATION_JSON_VALUE)
     public ResponseEntity<?> modificar(@RequestBody InformacionVivienda informacionVivienda, @PathVariable("id") Long id) throws Exception {
-
+    	log.info("Informacion Vivienda Actualizar: " +  informacionVivienda.getEncuesta().getId() + " - " + informacionVivienda.getMaterialParedes().getNombre());
         Optional<InformacionVivienda> oInformacionVivienda = this.service.listarPorId(id);
         if(!oInformacionVivienda.isPresent()) {
             return ResponseEntity.notFound().build();

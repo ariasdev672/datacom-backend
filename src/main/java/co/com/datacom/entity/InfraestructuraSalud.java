@@ -6,11 +6,13 @@ import lombok.NoArgsConstructor;
 import lombok.Setter;
 
 import java.io.Serializable;
+import java.util.List;
 
 import javax.persistence.Column;
 import javax.persistence.Entity;
 import javax.persistence.JoinColumn;
 import javax.persistence.ManyToOne;
+import javax.persistence.OneToMany;
 import javax.persistence.OneToOne;
 import javax.persistence.Table;
 
@@ -49,5 +51,8 @@ public class InfraestructuraSalud extends Transversal implements Serializable {
     @ManyToOne
     @JoinColumn(name = "encuesta_id")
     private Encuesta encuesta;
+    
+    @OneToMany(mappedBy = "infraestructuraSalud")
+    private List<ServicioInfraestructuraSalud> servicioInfraestructuraSalud;
 
 }

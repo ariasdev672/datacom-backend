@@ -4,6 +4,7 @@ import java.io.Serializable;
 
 import javax.persistence.Column;
 import javax.persistence.Entity;
+import javax.persistence.FetchType;
 import javax.persistence.JoinColumn;
 import javax.persistence.ManyToOne;
 import javax.persistence.OneToOne;
@@ -30,14 +31,14 @@ public class IcoPlanTrabajoDetalle extends Transversal implements Serializable {
 	
 	private static final long serialVersionUID = 1L;
 	
-	@JsonIgnoreProperties(value={"detalle", "hibernateLazyInitializer", "handler"}, allowSetters=true)
-	@ManyToOne
-	@JoinColumn(name="plan_trabajo_id", nullable=false)
+	@JsonProperty(access = JsonProperty.Access.WRITE_ONLY)
+	@ManyToOne(fetch = FetchType.LAZY)
+	@JoinColumn(name="plan_trabajo_id")
     private IcoPlanTrabajo plan;
 	
 	//@JsonProperty(access = JsonProperty.Access.WRITE_ONLY)
     @ManyToOne
-    @JoinColumn(name="indicador_id", referencedColumnName = "id", nullable=true)
+    @JoinColumn(name="indicador_id", referencedColumnName = "id", nullable=false)
     private IcoIndicador indicador;
 	
 	@OneToOne

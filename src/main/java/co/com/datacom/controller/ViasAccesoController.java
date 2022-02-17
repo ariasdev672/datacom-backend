@@ -52,6 +52,7 @@ public class ViasAccesoController {
             return ResponseEntity.notFound().build();
         }
         ViasAcceso viasDB = optionalVias.get();
+        viasDB.setTipoVia(viasAcceso.getTipoVia());
         viasDB.setEstadoVia(viasAcceso.getEstadoVia());
         viasDB.setTransitable(viasAcceso.getTransitable()); 
 
