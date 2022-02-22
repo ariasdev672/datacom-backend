@@ -87,4 +87,50 @@ public class ReportesViviendaServiceImpl implements IReportesViviendaService {
         return reporte;
 	}
 
+
+	@Override
+	public byte[] viviendaPorComunidad(Long comunidadID) throws FileNotFoundException, JRException, SQLException {
+byte[] reporte = null;
+		
+		Connection conn = null;
+		
+		//Connection conn = dataSource.getConnection();
+		
+		//String path = "/home/enarvaezo/code/datacom-project/reportes/";
+		String path = "/home/datacom/datacom-backend/reportes/";
+        
+        //File file = new File("/home/enarvaezo/code/datacom-project/reportes/VEncuestador.jrxml");
+		File file = new File("/home/datacom/datacom-backend/reportes/ViviendaConsolidadoPorComunidad.jrxml");
+        
+        JasperReport jasperReport = JasperCompileManager.compileReport(file.getAbsolutePath());
+        
+        Map<String, Object> parameters = new HashMap<>();
+		
+		try {
+			conn = conexion();
+			    	        	
+        	log.info("Estado: " + comunidadID);
+        	
+        	parameters.put("comunidadID", comunidadID.toString());
+        	
+        	//parameters.put("ruta",path);
+        	
+        	//JasperPrint jasperPrint = JasperFillManager.fillReport(jasperReport, parameters, new net.sf.jasperreports.engine.JREmptyDataSource());
+        	JasperPrint jasperPrint = JasperFillManager.fillReport(jasperReport, parameters, conn);
+        	
+        	
+        	JasperExportManager.exportReportToPdfFile(jasperPrint, path + "ViviendaConsolidadoPorComunidad.pdf");
+        	
+        	reporte = JasperExportManager.exportReportToPdf(jasperPrint);
+			
+		}catch (Exception e) {
+			log.info("Error al obtener la conexión a la BD");
+		}finally {
+			conn.close();
+		}
+		
+		
+        return reporte;
+	}
+
 }

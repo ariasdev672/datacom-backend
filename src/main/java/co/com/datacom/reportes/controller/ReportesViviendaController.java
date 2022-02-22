@@ -37,5 +37,13 @@ public class ReportesViviendaController {
         return ResponseEntity.ok().body(service.viviendaPorEncuestador(encuestador));
         
     }
+    
+    @GetMapping(value = "/{id}/por-comunidad")
+    public ResponseEntity<?> porComunidad(@PathVariable("id") Long id) throws Exception {
+    	log.info("Comunidad ID: " + id);
+    	    	   	
+        return ResponseEntity.ok().body(service.viviendaPorComunidad(id));
+        
+    }
 
 }

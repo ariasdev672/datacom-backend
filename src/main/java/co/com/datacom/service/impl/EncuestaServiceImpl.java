@@ -8,6 +8,7 @@ import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 
+import co.com.datacom.dto.ComunidadDTO;
 import co.com.datacom.dto.IAutoevaluacionDTO;
 import co.com.datacom.dto.ITotalEncuestasPorDepartamento;
 import co.com.datacom.dto.ITotalEncuestasPorModulosDTO;
@@ -80,6 +81,11 @@ public class EncuestaServiceImpl implements IEncuestaService {
 	@Override
 	public List<ITotalEncuestasPorDepartamento> totalEncuestasPorDepartamento() {		
 		return repository.encuestasPorDepartamento();
+	}
+
+	@Override
+	public List<ComunidadDTO> listaComunidades() {
+		return repository.listaComunidades();
 	}
 
 }

@@ -1,9 +1,10 @@
 server:
   servlet:
     context-path:
-  port: ${PORT:28181} 
+  port: ${PORT:28181}
+   
 spring:
-
+  profiles: datacom
   servlet:
     multipart:
       max-file-size: -1
@@ -13,10 +14,6 @@ spring:
     username: root
     password: Sonedin
     driver-class-name: org.mariadb.jdbc.Driver
-    #url: jdbc:mysql://localhost:3306/datacom?zeroDateTimeBehavior=convertToNull&serverTimezone=UTC
-    #username: fodc
-    #password: Fodc2021*
-    #driver-class-name: com.mysql.jdbc.Driver
     hikari:
       minimumIdle: 2
       max-lifetime: 350000
@@ -34,7 +31,6 @@ spring:
     properties:
       hibernate:
         dialect: org.hibernate.dialect.MariaDB103Dialect
-
 security:
   oauth2:
     resource:
@@ -49,6 +45,7 @@ security:
       encoding-strength: 256
       security-realm: Wang+
       resource-ids: wangresourceid
+      
 datacom:
   path-files: /home/datacom/datacom-backend/upload
   #path-files: /home/enarvaezo/code/datacom-project/upload

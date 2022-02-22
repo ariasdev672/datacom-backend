@@ -9,6 +9,7 @@ import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
 import org.springframework.stereotype.Repository;
 
+import co.com.datacom.dto.ComunidadDTO;
 import co.com.datacom.dto.IAutoevaluacionDTO;
 import co.com.datacom.dto.ITotalEncuestasPorDepartamento;
 import co.com.datacom.dto.ITotalEncuestasPorModulosDTO;
@@ -91,5 +92,13 @@ public interface IEncuestaRepository extends JpaRepository<Encuesta, Long> {
 			+ "	GROUP BY d.nombreDepartamento  ",
 			nativeQuery=true)
 	List<ITotalEncuestasPorDepartamento> encuestasPorDepartamento();
+	
+	
+	@Query(value = "select c.id, c.nombre_comunidad comunidad from encuestas e \n"
+			+ "inner join informacion_general ig on(ig.encuesta_id = e.id)\n"
+			+ "inner join comunidad c on(ig.comunidad_id = c.id)\n"
+			+ "where e.tipo_encuesta_id = 2",
+			nativeQuery=true)
+	List<ComunidadDTO> listaComunidades();
 
 }

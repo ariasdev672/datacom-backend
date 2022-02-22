@@ -9,5 +9,7 @@ import net.sf.jasperreports.engine.JRException;
 public interface IReportesViviendaService {
 	
 	public byte[] viviendaPorEncuestador(RVEncuestadorDTO filtros) throws FileNotFoundException, JRException, SQLException;
+	
+	public byte[] viviendaPorComunidad(Long comunidadID) throws FileNotFoundException, JRException, SQLException;
 
 }

@@ -5,6 +5,7 @@ import java.util.List;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 
+import co.com.datacom.dto.ComunidadDTO;
 import co.com.datacom.dto.IAutoevaluacionDTO;
 import co.com.datacom.dto.ITotalEncuestasPorDepartamento;
 import co.com.datacom.dto.ITotalEncuestasPorModulosDTO;
@@ -24,5 +25,7 @@ public interface IEncuestaService extends IGenericoService<Encuesta> {
 	List<ITotalEncuestasPorModulosDTO> totalEncuestasPorModulo();
 	
 	List<ITotalEncuestasPorDepartamento> totalEncuestasPorDepartamento();	
+	
+	List<ComunidadDTO> listaComunidades();	
 	
 }

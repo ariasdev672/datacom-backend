@@ -105,6 +105,11 @@ public class EncuestaController {
 		return ResponseEntity.ok().body(this.service.findByTipoEncuesta(id));
 	}
 	
+	@GetMapping(value ="/comunidades", produces = MediaType.APPLICATION_JSON_VALUE)
+	public ResponseEntity<?> comunidades() throws Exception {
+		return ResponseEntity.ok().body(this.service.listaComunidades());
+	}
+	
 //	@GetMapping(value ="/{id}/plan-trabajo", produces = MediaType.APPLICATION_JSON_VALUE)
 //	public ResponseEntity<?> listarPlanTrabajo(@PathVariable("id") Long id) throws Exception {
 //		return ResponseEntity.ok().body(this.planTrabajoService.findByEncuestaID(id));
