@@ -47,6 +47,11 @@ public class ComunidadController {
 		return ResponseEntity.ok().body(this.service.findByEncuestaComunidad(filter, pageable));
 	}
 
+    @GetMapping(value ="/encuestas-vivienda", produces = MediaType.APPLICATION_JSON_VALUE)
+    public ResponseEntity<?> listarEncuestasVivienda(@RequestParam String filter, Pageable pageable) throws Exception {
+        return ResponseEntity.ok().body(this.service.findByEncuestaVivienda(filter, pageable));
+    }
+
     @PostMapping(value = "/", consumes = MediaType.APPLICATION_JSON_VALUE, produces = MediaType.APPLICATION_JSON_VALUE)
     public ResponseEntity<Long> registrar(@RequestBody Comunidad comunidad) throws Exception {
         Long comunidadID = this.service.guardar(comunidad);

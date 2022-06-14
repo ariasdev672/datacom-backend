@@ -3,6 +3,7 @@ package co.com.datacom.service.impl;
 import java.util.List;
 import java.util.Optional;
 
+import co.com.datacom.dto.ViviendaListDTO;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
@@ -47,6 +48,11 @@ public class ComunidadServiceImpl implements IComunidadService {
 	@Override
 	public Page<ComunidadProjection> findByEncuestaComunidad(String filter, Pageable pageable) {
 		return repository.findByEncuestaComunidad(filter, pageable);
+	}
+
+	@Override
+	public Page<ViviendaListDTO> findByEncuestaVivienda(String filter, Pageable pageable) {
+		return this.repository.findByEncuestaVivienda(filter, pageable);
 	}
 
 }

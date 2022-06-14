@@ -1,12 +1,9 @@
 package co.com.datacom.entity;
 
 import java.io.Serializable;
+import java.util.List;
 
-import javax.persistence.Column;
-import javax.persistence.Entity;
-import javax.persistence.JoinColumn;
-import javax.persistence.ManyToOne;
-import javax.persistence.Table;
+import javax.persistence.*;
 
 import com.fasterxml.jackson.annotation.JsonProperty;
 
@@ -37,5 +34,8 @@ public class IcoIndicador extends Transversal implements Serializable {
     @ManyToOne
     @JoinColumn(name = "tema_id")
     private IcoTema tema;
+
+    @OneToMany(mappedBy = "indicador")
+    private List<IcoIndicadorRespuesta> respuestas;
 
 }

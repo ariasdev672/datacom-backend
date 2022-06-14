@@ -43,4 +43,7 @@ public class IcoDetalleAutoevaluacion extends Transversal implements Serializabl
 	@Column(name = "calificacion")
     private int calificacion;
 
+    @Column(name = "descripcion_calificacion", length = 150)
+    private String descripcionCalificacion;
+
 }

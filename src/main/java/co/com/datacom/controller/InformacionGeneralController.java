@@ -5,7 +5,7 @@ import java.util.Optional;
 
 import javax.persistence.Column;
 
-import org.jfree.util.Log;
+// import org.jfree.util.Log;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.MediaType;
@@ -20,6 +20,7 @@ import org.springframework.web.bind.annotation.RestController;
 
 import co.com.datacom.entity.InformacionGeneral;
 import co.com.datacom.service.InformacionGeneralService;
+
 
 @RestController
 @RequestMapping(value = "/informacion_general")
@@ -46,7 +47,7 @@ public class InformacionGeneralController {
     public ResponseEntity<Long> registrar(@RequestBody InformacionGeneral informacionGeneral) throws Exception {
 //        System.out.println("guardar "+informacionGeneral.getMunicipio().getId());
     	// System.err.println(informacionGeneral.getFechaFundacion());
-    	Log.info("Guardar informacion General: " + informacionGeneral.getEncuesta().getId() + " - " + informacionGeneral.getDireccionVivienda());
+    	//Log.info("Guardar informacion General: " + informacionGeneral.getEncuesta().getId() + " - " + informacionGeneral.getDireccionVivienda());
         Long informacionGeneralID = this.informacionGeneralService.guardar(informacionGeneral);
         return ResponseEntity.status(HttpStatus.CREATED).body(informacionGeneralID);
     }
@@ -54,7 +55,7 @@ public class InformacionGeneralController {
     @PutMapping(value = "/{id}", consumes = MediaType.APPLICATION_JSON_VALUE, produces = MediaType.APPLICATION_JSON_VALUE)
     public ResponseEntity<?> modificar(@RequestBody InformacionGeneral informacionGeneral, @PathVariable("id") Long id) throws Exception {
         System.out.println("actualizar "+informacionGeneral.toString());
-        Log.info("Guardar informacion General: " + informacionGeneral.getEncuesta().getId() + " - " + informacionGeneral.getDireccionVivienda());
+        //Log.info("Guardar informacion General: " + informacionGeneral.getEncuesta().getId() + " - " + informacionGeneral.getDireccionVivienda());
         Optional<InformacionGeneral> oInformacionGeneral = this.informacionGeneralService.listarPorId(id);
 
         if(!oInformacionGeneral.isPresent()) {

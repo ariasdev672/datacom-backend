@@ -4,7 +4,6 @@ server:
   port: ${PORT:28181}
    
 spring:
-  profiles: datacom
   servlet:
     multipart:
       max-file-size: -1

@@ -50,6 +50,7 @@ import co.com.datacom.repository.IViasAccesoRepository;
 import co.com.datacom.repository.InstitucionesEducativasRepository;
 import co.com.datacom.service.IFichaMunicipioService;
 
+
 @Service
 public class FichaMunicipioServiceImpl implements IFichaMunicipioService {
 			

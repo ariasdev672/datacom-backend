@@ -2,6 +2,7 @@ package co.com.datacom.repository;
 
 import java.util.List;
 
+import co.com.datacom.dto.ViviendaListDTO;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.jpa.repository.JpaRepository;
@@ -55,6 +56,33 @@ public interface IComunidadRepository extends JpaRepository<Comunidad, Long> {
 					+ "where e.tipo_encuesta_id = 2 and (c.nombre_comunidad LIKE %:filter% or m.nombreMunicipio LIKE %:filter% or d.nombreDepartamento LIKE %:filter%)", 
 			nativeQuery=true)
 	Page<ComunidadProjection> findByEncuestaComunidad(@Param("filter") String filter, Pageable pageable);
+
+	@Query(value = "select \n" +
+			"e.id\n" +
+			", m.nombreMunicipio municipio\n" +
+			", c.nombre_comunidad as comunidad\n" +
+			", UPPER(CONCAT(iv.nombre, \" \", iv.primer_apellido)) jefe\n" +
+			", iv.telefono \n" +
+			"from\n" +
+			"encuestas e \n" +
+			"left join informacion_vivienda iv on (iv.encuesta_id = e.id)\n" +
+			"left join informacion_general ig on(ig.encuesta_id = e.id)\n" +
+			"left join comunidad c on(ig.comunidad_id = c.id)\n" +
+			"left join municipio m on(c.municipio_id = m.id)\n" +
+			"where e.tipo_encuesta_id = 1 and (iv.nombre like %:filter% or c.nombre_comunidad LIKE %:filter%)\n" +
+			"order BY e.id DESC",
+			countQuery = "select \n" +
+					"count(*)\n" +
+					"from\n" +
+					"encuestas e \n" +
+					"left join informacion_vivienda iv on (iv.encuesta_id = e.id)\n" +
+					"left join informacion_general ig on(ig.encuesta_id = e.id)\n" +
+					"left join comunidad c on(ig.comunidad_id = c.id)\n" +
+					"left join municipio m on(c.municipio_id = m.id)\n" +
+					"where e.tipo_encuesta_id = 1 and (iv.nombre like %:filter% or c.nombre_comunidad LIKE %:filter%)\n" +
+					"order BY e.id DESC",
+			nativeQuery=true)
+	Page<ViviendaListDTO> findByEncuestaVivienda(@Param("filter") String filter, Pageable pageable);
 	
 
 }

@@ -35,6 +35,30 @@ public class Jac extends Transversal implements Serializable {
 //    @OneToMany(mappedBy = "jac")
 //    private List<ProyectosProductivos> proyectosProductivos;
 
+    @Column(name = "direccion_organizacion", length = 150)
+    private String direccionOrganizacion;
+
+    @Column(name = "personeria_juridica_escaneada")
+    private Boolean personeriaJuridicaEscaneada;
+
+    @Column(name = "autoreconocimiento_escaneada")
+    private Boolean autoreconocimientoEscaneada;
+
+    @Column(name = "rut_escaneada")
+    private Boolean rutEscaneada;
+
+    @Column(name = "ruc_escaneada")
+    private Boolean rucEscaneada;
+
+    @Column(name = "actividad_economica_1", length = 10)
+    private String actividadEconomica1;
+
+    @Column(name = "actividad_economica_2", length = 10)
+    private String actividadEconomica2;
+
+    @Column(name = "actividad_economica_3", length = 10)
+    private String actividadEconomica3;
+
     @OneToOne
     @JoinColumn(name = "tipo_id", referencedColumnName = "id")
     private Parametro tipo;
@@ -133,7 +157,10 @@ public class Jac extends Transversal implements Serializable {
     private Integer noMujeres;
 
     @Column(name = "no_afros")
-    private Integer noAfros;    
+    private Integer noAfros;
+
+    @Column(name = "no_room")
+    private Integer noRoom;
 
     @Column(name = "no_indigenas")
     private Integer noIndigenas;
@@ -171,6 +198,15 @@ public class Jac extends Transversal implements Serializable {
     
     @Column(name = "frecuencia_reunion_directiva", nullable = true, length = 15)
     private String frecuenciaReunionDirectiva;
+
+    @Column(name = "fecha_reunion_directiva", nullable = true, length = 15)
+    private String fechaReuniondirectiva;
+
+    @Column(name = "no_dignatarios_asistentes",  nullable = true, length = 25)
+    private String noDignatariosAsistentes;
+
+    @Column(name="es_acorde")
+    private Boolean esAcordeLaReunionDirectiva;
     
     @Column(name = "tiempo_junta_directiva", nullable = true, length = 15)
     private String tiempoJuntaDirectiva;
@@ -248,6 +284,12 @@ public class Jac extends Transversal implements Serializable {
     
     @Column(name = "numero_cuenta_bancaria",  nullable = true, length = 20)
     private String numeroCuentaBancaria;
+
+    @Column(name = "saldo_cuenta_bancaria",  nullable = true)
+    private String saldoCuentaBancaria;
+
+    @Column(name = "tienen_estados_financieros")
+    private Boolean tienenEstadosFinancieros;
     
     @OneToOne
     @JoinColumn(name = "id_entidad_cuenta_bancaria", referencedColumnName= "id")
@@ -293,6 +335,9 @@ public class Jac extends Transversal implements Serializable {
     
     @Column(name = "terrenos", nullable = true)
     private Double terrenos;
+
+    @Column(name = "vehiculos", nullable = true)
+    private Double vehiculos;
     
     @Column(name = "otros_activos_fijos", nullable = true)
     private Double otrosActivosFijos;
@@ -310,9 +355,15 @@ public class Jac extends Transversal implements Serializable {
     
     @Column(name = "han_ejecutado_contratos")
     private Boolean hanEjecutadoContratos;
+
+    @Column(name = "numero_contratos")
+    private Integer numeroContratos;
     
     @Column(name = "han_ejecutado_proyectos")
     private Boolean hanEjecutadoProyectos;
+
+    @Column(name = "numero_proyectos")
+    private Integer numeroProyectos;
     
     @Column(name = "tiene_proyectos_productivos")
     private Boolean tieneProyectosproductivos;

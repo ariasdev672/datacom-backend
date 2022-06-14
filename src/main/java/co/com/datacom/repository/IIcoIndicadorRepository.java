@@ -5,7 +5,11 @@ import org.springframework.stereotype.Repository;
 
 import co.com.datacom.entity.IcoIndicador;
 
+import java.util.List;
+
 @Repository
 public interface IIcoIndicadorRepository extends JpaRepository<IcoIndicador, Long> {
+
+    List<IcoIndicador> findAllByOrderByTemaAsc();
 
 }

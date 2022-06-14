@@ -204,8 +204,6 @@ public class ReporteServiceImpl implements IReporteService {
         return null;       
 		
 	}
-	
-	
 
 	@Override
 	public byte[] fichaMunicipal(Long encuestaID) {

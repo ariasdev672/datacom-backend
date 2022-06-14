@@ -23,7 +23,8 @@ public class IcoIndicadorServiceImpl implements IIcoIndicadorservice{
 
 	@Override
 	public List<IcoIndicador> listar() throws Exception {
-		return repository.findAll();
+		//return repository.findAll();
+		return repository.findAllByOrderByTemaAsc();
 	}
 
 	@Override
