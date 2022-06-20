@@ -1,0 +1,27 @@
+version: '3'
+
+services:
+  mariadb:
+    container_name: mariadb
+    image: mariadb:latest
+    environment:
+      MARIADB_ROOT_PASSWORD: Stapp2022*
+    ports:
+      - 3308:3306
+    networks:
+      - datacom-net
+
+  datacom-app:
+    container_name: datacom_app_1
+    image: datacom-api:latest
+    build: .
+    depends_on:
+      - mariadb
+    ports:
+      - 80:28181
+    networks:
+      - datacom-net
+
+networks:
+  datacom-net:
+    driver: bridge
