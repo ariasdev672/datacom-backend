@@ -44,11 +44,11 @@ public class Transversal {
     @Column(name = "usuario_creacion")
     private String usuarioCreacion;
 
-    @JsonProperty(access = JsonProperty.Access.WRITE_ONLY)
+    //@JsonProperty(access = JsonProperty.Access.WRITE_ONLY)
     @Column(name = "fecha_actualizacion")
     private String fechaActualizacion;
     
-    @JsonProperty(access = JsonProperty.Access.WRITE_ONLY)
+    //@JsonProperty(access = JsonProperty.Access.WRITE_ONLY)
     @Column(name = "usuario_actualizacion")
     private String usuarioActualizacion;
     

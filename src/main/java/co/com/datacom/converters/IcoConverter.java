@@ -10,9 +10,17 @@ public class IcoConverter extends AbstractConverter<IcoEvaluacion, IcoDTO> {
 		
 		return IcoDTO.builder()
 				.id(entity.getId())
+				.nit(entity.getJac().getNoRut())
 				.organizacion(entity.getJac().getNombre())
-				.calificacion(entity.getCalificacion())
+				.localizacion("(" + entity.getJac().getComunidad().getMunicipio().getDepartamento().getNombreDepartamento()
+						+", "+entity.getJac().getComunidad().getMunicipio().getNombreMunicipio()
+				+") - "+entity.getJac().getComunidad().getNombreComunidad())
+				.representanteLegal(entity.getJac().getRepresentanteLegal())
+				.telefono(entity.getJac().getCelular())
 				.descripcion(entity.getDescripcion())
+				.calificacion(entity.getCalificacion())
+				.usuario(entity.getUsuarioCreacion())
+				.fecha(entity.getFechaCreacion())
 				.build();
 	}
 
