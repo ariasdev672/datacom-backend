@@ -28,33 +28,30 @@ import lombok.experimental.SuperBuilder;
 @Getter
 @Setter
 public class IcoPlanTrabajoDetalle extends Transversal implements Serializable {
-	
-	private static final long serialVersionUID = 1L;
-	
+
+    private static final long serialVersionUID = 1L;
+
 	@JsonProperty(access = JsonProperty.Access.WRITE_ONLY)
 	@ManyToOne(fetch = FetchType.LAZY)
 	@JoinColumn(name="plan_trabajo_id")
     private IcoPlanTrabajo plan;
-	
-	//@JsonProperty(access = JsonProperty.Access.WRITE_ONLY)
+
     @ManyToOne
     @JoinColumn(name="indicador_id", referencedColumnName = "id", nullable=false)
     private IcoIndicador indicador;
-	
-	@OneToOne
-    @JoinColumn(name = "cargo_id", referencedColumnName = "id", nullable = true)
-    private Parametro cargo;
-	
+
+    @Column(name = "cargo", length=75)
+    private String cargo;
+
 	@Column(name = "calificacion")
     private int calificacion;
-	
+
 	@Column(name = "actividad", length=250)
     private String actividad;
-	
+
 	@Column(name = "responsable", length=150)
     private String responsable;
-	
+
 	@Column(name = "fecha_vencimiento", length=30)
     private String fecha_vencimiento;
-
 }

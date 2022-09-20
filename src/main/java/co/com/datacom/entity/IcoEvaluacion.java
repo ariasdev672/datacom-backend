@@ -37,6 +37,10 @@ public class IcoEvaluacion extends Transversal implements Serializable  {
 	}
 
 	@ManyToOne
+	@JoinColumn(name="tipo_estudio_id", nullable=false)
+	private Parametro tipoEstudio;
+
+	@ManyToOne
     @JoinColumn(name="jac_id", nullable=true)
     private Jac jac;
 	
@@ -59,13 +63,12 @@ public class IcoEvaluacion extends Transversal implements Serializable  {
 	@Transient
     private String calificacion;
 	
-	
-	
 	public String getCalificacion() {	
 		float calificacionIco = 0;
 		float acumulador = 0;
 		float totalIndicadores = this.getIndicadores().size();
 		for (IcoDetalleAutoevaluacion icoDetalleAutoevaluacion : this.getIndicadores()) {
+			icoDetalleAutoevaluacion.getIndicador().getTema();
 			acumulador += icoDetalleAutoevaluacion.getCalificacion();
 		}
 		if(totalIndicadores > 0) {

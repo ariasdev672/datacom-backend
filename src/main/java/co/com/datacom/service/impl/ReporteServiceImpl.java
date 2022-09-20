@@ -107,7 +107,7 @@ public class ReporteServiceImpl implements IReporteService {
         		datosDetalle.createCell(2).setCellValue(detalle.getCalificacion());
         		datosDetalle.createCell(3).setCellValue(detalle.getActividad());
         		datosDetalle.createCell(4).setCellValue(detalle.getResponsable());
-        		datosDetalle.createCell(5).setCellValue(detalle.getCargo() != null ? detalle.getCargo().getNombre() : "");
+        		datosDetalle.createCell(5).setCellValue(detalle.getCargo());
         		datosDetalle.createCell(6).setCellValue(detalle.getFecha_vencimiento());
         	}
         }

@@ -23,33 +23,22 @@ import lombok.Setter;
 @Getter
 @Setter
 public class IcoPlanTrabajo extends Transversal implements Serializable {
-	
 	private static final long serialVersionUID = 1L;
-	
-	
-	
 	public IcoPlanTrabajo() {		
 		this.detalle = new ArrayList<>();
 	}
-
 	@ManyToOne
     @JoinColumn(name="jac_id", nullable=true)
     private Jac jac;
-	
 	@Column(name = "titulo", length=150)
     private String titulo;
-	
 	@Column(name = "observacion", length=250)
     private String observacion;
-	
-	
 	@OneToMany(mappedBy = "plan",fetch = FetchType.LAZY, cascade = CascadeType.ALL, orphanRemoval = true)
 	List<IcoPlanTrabajoDetalle> detalle;
-	
 	public void setDetalle(List<IcoPlanTrabajoDetalle> plan) {
 		plan.forEach(this::addDetalle);
 	}
-	
 	public void addDetalle(IcoPlanTrabajoDetalle planDetalle) {
 		this.detalle.add(planDetalle);
 		planDetalle.setPlan(this);

@@ -48,6 +48,7 @@ security:
 datacom:
   path-files: /home/datacom/datacom-backend/upload
   #path-files: /home/enarvaezo/code/datacom-project/upload
+  path-files-local: C:\\Users\\enarv\\Documentos\\code\\upload
 ---
 
   spring:
