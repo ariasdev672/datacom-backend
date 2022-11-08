@@ -1,8 +1,10 @@
 package co.com.datacom.reportes.service;
 
 import co.com.datacom.entity.*;
+import co.com.datacom.reportes.clases.RadarResponse;
 import co.com.datacom.reportes.dto.IcoExtendidoDTO;
 import co.com.datacom.reportes.dto.IcoRadarDTO;
+import co.com.datacom.reportes.repository.CountJacDepartamentoRepository;
 import co.com.datacom.reportes.repository.IIcoRadarRepository;
 import co.com.datacom.repository.DepartamentoRepository;
 import lombok.extern.slf4j.Slf4j;
@@ -19,6 +21,7 @@ import java.io.FileOutputStream;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.Paths;
+import java.util.Date;
 import java.util.List;
 
 @Slf4j
@@ -26,19 +29,28 @@ import java.util.List;
 public class IcoPorDepartamentoServiceImpl {
     @Autowired private IIcoRadarRepository repository;
     @Autowired private DepartamentoRepository departamentoRepository;
+    @Autowired private CountJacDepartamentoRepository countJacDepartamentoRepository;
     @Value("${datacom.path-files}")
     private String pathFile;
     private final static String DIRECTORIO_UPLOAD = "/reportes";
     private HSSFWorkbook libro;
 
 
-   public List<IcoRadarDTO> icosPorDepartamentosRadar(Long departamentoID){
-       return repository.icosPorDepartamentosRadar(departamentoID);
+   public RadarResponse icosPorDepartamentosRadar(Long departamentoID, Long tipoEstudioID){
+       Departamento departamento = this.departamentoRepository.findById(departamentoID).get();
+       List<IcoRadarDTO> icos = this.repository.icosPorDepartamentosRadar(departamentoID, tipoEstudioID);
+       Integer totalJac = this.countJacDepartamentoRepository.countJacDepartamento(departamentoID, tipoEstudioID);
+       return RadarResponse.builder()
+               .titulo(departamento.getNombreDepartamento())
+               .totalJac(totalJac)
+               .fecha(new Date().toString())
+               .data(icos)
+               .build();
     }
 
-    public byte[] icosPorDepartamentoExcelResumido(Long departamentoID){
+    public byte[] icosPorDepartamentoExcelResumido(Long departamentoID, Long tipoEstudioID){
         log.info("Service IcoPorDepartamentoServiceImpl, Ingresa al método icosPorDepartamentoExcelResumido: " + departamentoID);
-        List<IcoRadarDTO> componentes = repository.icosPorDepartamentosRadar(departamentoID);
+        List<IcoRadarDTO> componentes = repository.icosPorDepartamentosRadar(departamentoID, tipoEstudioID);
         Departamento departamento = departamentoRepository.findById(departamentoID).get();
         String nombreArchivo = "Icos.xls";
         Path rutaArchivo = getPath(nombreArchivo);
@@ -73,9 +85,9 @@ public class IcoPorDepartamentoServiceImpl {
         return null;
     }
 
-    public byte[] icosPorDepartamentosExtendidoExcel(Long departamentoID){
+    public byte[] icosPorDepartamentosExtendidoExcel(Long departamentoID, Long tipoEstudioID){
         log.info("Service IcoPorDepartamentoServiceImpl, Ingresa al método icosPorDepartamentosExtendidoExcel: " + departamentoID);
-        List<IcoExtendidoDTO> icos = repository.icosPorDepartamentosExtendidoExcel(departamentoID);
+        List<IcoExtendidoDTO> icos = repository.icosPorDepartamentosExtendidoExcel(departamentoID, tipoEstudioID);
         Departamento departamento = departamentoRepository.findById(departamentoID).get();
         String nombreArchivo = "plano_icos.xls";
         Path rutaArchivo = getPath(nombreArchivo);

@@ -1,7 +1,10 @@
 package co.com.datacom.controller;
 
+import java.util.ArrayList;
+import java.util.List;
 import java.util.Optional;
 
+import co.com.datacom.dto.RangoEtareoDTO;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.domain.Pageable;
 import org.springframework.http.HttpStatus;
@@ -77,4 +80,15 @@ public class ComunidadController {
 
     }
 
+    @GetMapping(value ="/{id}/poblacion-etarea", produces = MediaType.APPLICATION_JSON_VALUE)
+    public ResponseEntity<List<RangoEtareoDTO>> poblacionEtarea(@PathVariable("id") Long id) throws Exception {
+        List<RangoEtareoDTO> poblacionEtarea = new ArrayList<>();
+        try {
+            poblacionEtarea = this.service.poblacionEtarea(id);
+        }catch (Exception e){
+            log.error("Error: " + e.getMessage());
+            return new ResponseEntity<>(poblacionEtarea, HttpStatus.INTERNAL_SERVER_ERROR);
+        }
+        return new ResponseEntity<>(poblacionEtarea, HttpStatus.OK);
+    }
 }

@@ -2,6 +2,7 @@ package co.com.datacom.service;
 
 import java.util.List;
 
+import co.com.datacom.dto.RangoEtareoDTO;
 import co.com.datacom.dto.ViviendaListDTO;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
@@ -19,5 +20,7 @@ public interface IComunidadService extends IGenericoService<Comunidad> {
 	Page<ComunidadProjection> findByEncuestaComunidad(String filter, Pageable pageable);
 
 	Page<ViviendaListDTO> findByEncuestaVivienda(String filter, Pageable pageable);
+
+	List<RangoEtareoDTO> poblacionEtarea(Long comunidadID);
 
 }

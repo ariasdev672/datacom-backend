@@ -2,6 +2,7 @@ package co.com.datacom.repository;
 
 import java.util.List;
 
+import co.com.datacom.dto.RangoEtareoDTO;
 import co.com.datacom.dto.ViviendaListDTO;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
@@ -83,6 +84,31 @@ public interface IComunidadRepository extends JpaRepository<Comunidad, Long> {
 					"order BY e.id DESC",
 			nativeQuery=true)
 	Page<ViviendaListDTO> findByEncuestaVivienda(@Param("filter") String filter, Pageable pageable);
+
+
+	@Query(value = "SELECT\n" +
+			"      CASE WHEN (ih.edad_al_encuestar BETWEEN 0 AND 6) THEN '1. De 0 a 6' ELSE\n" +
+			"       \tCASE WHEN (ih.edad_al_encuestar BETWEEN 7 AND 11) THEN '2. De 7 a 11' ELSE\n" +
+			"       \t\tCASE WHEN (ih.edad_al_encuestar BETWEEN 12 AND 17) THEN '3. De 12 a 17' ELSE\n" +
+			"       \t\t\tCASE WHEN (ih.edad_al_encuestar BETWEEN 18 AND 44) THEN '4. De 18 a 44' ELSE\n" +
+			"       \t\t\t\tCASE WHEN (ih.edad_al_encuestar BETWEEN 45 AND 69) THEN '5. De 45 a 69' ELSE\n" +
+			"       \t\t\t\t\tCASE WHEN (ih.edad_al_encuestar >= 70) THEN '6. De 70 o más'\n" +
+			"       \t\t\t\t\tEND \n" +
+			"  \t\t\t\t\tEND \n" +
+			"\t\t\t\tEND \n" +
+			"         \tEND\n" +
+			"        END\n" +
+			"      END rango,\n" +
+			"     COUNT(*) total\n" +
+			"   FROM integrantes_hogar ih \n" +
+			"   inner join informacion_general ig on (ig.encuesta_id = ih.encuesta_id)\n" +
+			"inner join comunidad c on (ig.comunidad_id = c.id)\n" +
+			"inner join municipio m on (c.municipio_id = m.id)\n" +
+			"inner join departamento d on (m.departamento_id = d.id)\n" +
+			"where c.id = :filter\n" +
+			"GROUP BY rango;",
+			nativeQuery=true)
+	List<RangoEtareoDTO> poblacionEtarea(@Param("filter") Long comunidadID);
 	
 
 }
