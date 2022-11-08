@@ -1,48 +1,79 @@
 package co.com.datacom.controller;
 
-import co.com.datacom.entity.AuthRequest;
-import co.com.datacom.entity.Usuario;
-import co.com.datacom.repository.UsuarioRepository;
-import co.com.datacom.util.JwtUtil;
+import java.util.List;
+import java.util.Optional;
+
 import org.springframework.beans.factory.annotation.Autowired;
 //import org.springframework.security.authentication.AuthenticationManager;
 //import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
 //import org.springframework.security.config.annotation.authentication.builders.AuthenticationManagerBuilder;
-import org.springframework.web.bind.annotation.*;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.MediaType;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.PutMapping;
+import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RestController;
 
-import java.util.Optional;
+import co.com.datacom.dto.UsuarioDto;
+import co.com.datacom.entity.Usuario;
+import co.com.datacom.service.UsuarioService;
 
 @RestController
-@RequestMapping(value = "/")
+@RequestMapping(value = "/usuario")
 public class UsuarioController {
 
-   /* @Autowired
-    private JwtUtil jwtUtil;
-
     @Autowired
-    private AuthenticationManager authenticationManager;
-*/
-    @Autowired
-    UsuarioRepository usuarioRepository;
+    private UsuarioService usuarioService;
 
     @GetMapping("/")
-    public  String f(){
-        return "Hola mundo";
+    public ResponseEntity<List<UsuarioDto>> listar(){
+
+        return ResponseEntity.ok().body(this.usuarioService.listaUsuarios());
+    }
+    
+    @GetMapping(value = "/{id}", produces = MediaType.APPLICATION_JSON_VALUE)
+    public ResponseEntity<UsuarioDto> listarPorId(@PathVariable("id") Long id){
+
+    	UsuarioDto oUsuario = this.usuarioService.listarPorId(id);
+        if(oUsuario.getId() > 0) {
+            return ResponseEntity.ok().body(oUsuario);
+        }
+        return ResponseEntity.notFound().build();
+        
     }
 
     @PostMapping("/authenticate")
-    public String generateToken(@RequestBody AuthRequest authRequest) throws Exception{
-      System.out.println("Hola Mundo");
-      System.out.println("Usuario que llega: " + authRequest.getUserName());
+    public String generateToken(@RequestBody Usuario usuario) throws Exception{
       try {
-       //   authenticationManager.authenticate(
-         //         new UsernamePasswordAuthenticationToken(authRequest.getUserName(),authRequest.getPassword())
-         // );
       }catch (Exception ex){
           throw new Exception(""+ ex.toString());
       }
-     Usuario usuario =  usuarioRepository.findByUserName(authRequest.getUserName()).orElse(null);
-     // return jwtUtil.generateToken(authRequest.getUserName());
-        return usuario.getUserName();
+
+        return usuario.getUsername();
+    }
+    
+    @PostMapping(value="/")
+    public ResponseEntity<?> registrar(@RequestBody Usuario usuario){
+        Long idUsuario = usuarioService.registrar(usuario);
+      return  ResponseEntity.status(HttpStatus.CREATED).body(idUsuario);
+    }
+    
+    @PutMapping(value = "/{id}", consumes = MediaType.APPLICATION_JSON_VALUE, produces = MediaType.APPLICATION_JSON_VALUE)
+    public ResponseEntity<?> modificar(@RequestBody Usuario usuario, @PathVariable("id") Long id) throws Exception {
+
+        Optional<Usuario> oUsuario = this.usuarioService.listarUsuarioPorId(id);
+        if(!oUsuario.isPresent()) {
+            return ResponseEntity.notFound().build();
+        }
+        Usuario usuarioDB = oUsuario.get();
+        usuario.setFechaCreacion(usuarioDB.getFechaCreacion());
+        usuario.setUsuarioCreacion(usuarioDB.getUsuarioCreacion());
+
+        return ResponseEntity.status(HttpStatus.CREATED).body(usuarioService.registrar(usuario));
+
     }
 }

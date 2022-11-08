@@ -57,6 +57,7 @@ public class CategoriaController {
 		categoriaDB.setCodigo(categoria.getCodigo());
 		categoriaDB.setDescripcion(categoria.getDescripcion());
 		categoriaDB.setEstado(categoria.getEstado());
+		categoriaDB.setUsuarioActualizacion(categoria.getUsuarioActualizacion());
 		
 		return ResponseEntity.status(HttpStatus.CREATED).body(iCategoriaService.guardar(categoriaDB));		
 		
