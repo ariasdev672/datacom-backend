@@ -6,7 +6,7 @@ import java.util.Optional;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
-import co.com.datacom.entity.Rol;
+import co.com.datacom.entity.Role;
 import co.com.datacom.repository.IRolRepository;
 import co.com.datacom.service.IRolService;
 
@@ -17,17 +17,17 @@ public class RolServiceImpl implements IRolService {
 	private IRolRepository repository;
 
 	@Override
-	public Long guardar(Rol t) throws Exception {
+	public Long guardar(Role t) throws Exception {
 		return repository.save(t).getId();
 	}
 
 	@Override
-	public List<Rol> listar() throws Exception {
+	public List<Role> listar() throws Exception {
 		return repository.findAll();
 	}
 
 	@Override
-	public Optional<Rol> listarPorId(Long id) throws Exception {
+	public Optional<Role> listarPorId(Long id) throws Exception {
 		return repository.findById(id);
 	}
 

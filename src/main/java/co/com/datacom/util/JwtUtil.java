@@ -1,10 +1,8 @@
 package co.com.datacom.util;
 
 import co.com.datacom.entity.Modulos;
-import io.jsonwebtoken.SignatureAlgorithm;
 //import org.springframework.security.core.userdetails.UserDetails;
-import io.jsonwebtoken.Claims;
-import io.jsonwebtoken.Jwts;
+
 import org.springframework.stereotype.Service;
 
 import java.util.Date;

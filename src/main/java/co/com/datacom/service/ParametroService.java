@@ -3,8 +3,10 @@ package co.com.datacom.service;
 import co.com.datacom.entity.Parametro;
 
 import java.util.List;
+import java.util.Optional;
 
 public interface ParametroService extends IGenericoService<Parametro>{
 
-    public List<Parametro> findByCategoria(List<String> categoria);
+    List<Parametro> findByCategoria(List<String> categoria);
+    Parametro findFirstByCategoriaAndEstadoActivo(String categoriaCode);
 }

@@ -34,4 +34,9 @@ public class ParametroServiceImpl implements ParametroService {
     public List<Parametro> findByCategoria(List<String> codigos) {
         return parametroRepository.finByCategoria_Id(codigos);
     }
+
+    @Override
+    public Parametro findFirstByCategoriaAndEstadoActivo(String categoriaCode) {
+        return parametroRepository.findFirstByCategoriaAndEstadoOrderByIdAsc(categoriaCode);
+    }
 }

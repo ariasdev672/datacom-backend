@@ -20,11 +20,8 @@ public interface IComunidadRepository extends JpaRepository<Comunidad, Long> {
 	
 	@Query(value="SELECT c FROM Comunidad c WHERE c.municipio.id=:id")
     List<Comunidad> findByMunicipio_Id(@Param("id") Long id);
-	
-	@Query(value = "select c.* from\n" + 
-			"comunidad c where c.nombre_comunidad like %:filter% \n", 
-			countQuery = "SELECT count(*) FROM comunidad where nombre_comunidad like %:filter%", 
-			nativeQuery=true)
+
+	@Query("SELECT c FROM Comunidad c WHERE c.nombreComunidad LIKE %:filter%")
 	Page<Comunidad> listarPaginados( @Param("filter") String filter, Pageable pageable);
 	
 

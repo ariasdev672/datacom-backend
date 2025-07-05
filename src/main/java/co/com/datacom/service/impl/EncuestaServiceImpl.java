@@ -3,6 +3,7 @@ package co.com.datacom.service.impl;
 import java.util.List;
 import java.util.Optional;
 
+import co.com.datacom.exceptions.NotFoundException;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
@@ -20,6 +21,9 @@ import co.com.datacom.repository.IEncuestaRepository;
 import co.com.datacom.repository.IIcoDetalleAutoevaluacionRepository;
 import co.com.datacom.repository.IIcoIndicadorRepository;
 import co.com.datacom.service.IEncuestaService;
+
+import javax.swing.text.html.Option;
+
 @Service
 public class EncuestaServiceImpl implements IEncuestaService {
 	
@@ -50,7 +54,8 @@ public class EncuestaServiceImpl implements IEncuestaService {
 
 	@Override
 	public Optional<Encuesta> listarPorId(Long id) throws Exception {
-		return repository.findById(id);
+		Encuesta encuesta = repository.findById(id).orElseThrow(()-> new NotFoundException("No existe la encuesta"));
+		return Optional.of(encuesta);
 	}
 
 	@Override

@@ -2,18 +2,21 @@ package co.com.datacom.entity;
 
 import java.io.Serializable;
 import java.text.DecimalFormat;
+import java.time.LocalDate;
 import java.util.ArrayList;
+import java.util.Date;
 import java.util.List;
 
-import javax.persistence.CascadeType;
-import javax.persistence.Column;
-import javax.persistence.Entity;
-import javax.persistence.FetchType;
-import javax.persistence.JoinColumn;
-import javax.persistence.ManyToOne;
-import javax.persistence.OneToMany;
-import javax.persistence.Table;
-import javax.persistence.Transient;
+import com.fasterxml.jackson.annotation.JsonFormat;
+import jakarta.persistence.CascadeType;
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.FetchType;
+import jakarta.persistence.JoinColumn;
+import jakarta.persistence.ManyToOne;
+import jakarta.persistence.OneToMany;
+import jakarta.persistence.Table;
+import jakarta.persistence.Transient;
 
 import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 
@@ -46,6 +49,15 @@ public class IcoEvaluacion extends Transversal implements Serializable  {
 	
 	@Column(name = "descripcion" , nullable = true)
     private String descripcion;
+
+	@Column(name = "fecha_aplicacion" , nullable = true)
+	private LocalDate fechaAplicacion;
+
+	@Column(name = "encuestador" , nullable = true)
+	private String encuestador;
+
+	@Column(name = "observaciones")
+	private String observaciones;
 	
 //	@JsonIgnoreProperties(value = {"indicador"}, allowSetters = true)
 	@OneToMany(mappedBy = "evaluacion",fetch = FetchType.LAZY, cascade = CascadeType.ALL, orphanRemoval = true)

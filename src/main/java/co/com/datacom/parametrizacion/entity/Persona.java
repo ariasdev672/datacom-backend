@@ -2,8 +2,8 @@ package co.com.datacom.parametrizacion.entity;
 
 import java.io.Serializable;
 
-import javax.persistence.Entity;
-import javax.persistence.Table;
+import jakarta.persistence.Entity;
+import jakarta.persistence.Table;
 
 import co.com.datacom.entity.Parametro;
 import co.com.datacom.entity.Transversal;

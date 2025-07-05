@@ -2,12 +2,12 @@ package co.com.datacom.entity;
 
 import java.io.Serializable;
 
-import javax.persistence.Column;
-import javax.persistence.Entity;
-import javax.persistence.JoinColumn;
-import javax.persistence.ManyToOne;
-import javax.persistence.OneToOne;
-import javax.persistence.Table;
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.JoinColumn;
+import jakarta.persistence.ManyToOne;
+import jakarta.persistence.OneToOne;
+import jakarta.persistence.Table;
 
 import lombok.AllArgsConstructor;
 import lombok.Getter;
@@ -257,6 +257,12 @@ public class Jac extends Transversal implements Serializable {
     
     @Column(name = "fecha_actualizacion_afiliados",  nullable = true, length = 15)
     private String fechaActualizacionAfiliados;
+
+    @Column(name = "libros_tesoreria")
+    private Boolean librosTesoreria;
+
+    @Column(name = "libro_tesoreria_actualizado")
+    private Boolean libroTesoreriaActualizado;
     
     @Column(name = "libro_registros_financieros")
     private Boolean libroRegistrosFinancieros;
@@ -269,6 +275,24 @@ public class Jac extends Transversal implements Serializable {
     
     @Column(name = "inventario_actualizados")
     private Boolean inventarioActualizados;
+
+    @Column(name = "libros_actas_directivas")
+    private Boolean librosActasDirectivas;
+
+    @Column(name = "fecha_actualizacion_libro_actas_directivas",  nullable = true, length = 15)
+    private String fechaActualizacionLibroActasDirectivas;
+
+    @Column(name = "libros_actas_asamblea")
+    private Boolean librosActasAsamblea;
+
+    @Column(name = "fecha_actualizacion_libro_actas_asamblea",  nullable = true, length = 15)
+    private String fechaActualizacionLibroActasAsamblea;
+
+    @Column(name = "libros_actas_comite_conciliador")
+    private Boolean librosActasComiteConciliador;
+
+    @Column(name = "fecha_actualizacion_libro_actas_comite_conciliador",  nullable = true, length = 15)
+    private String fechaActualizacionLibroActasComiteConciliador;
     
     @Column(name = "caja_menor")
     private Boolean cajaMenor;
@@ -303,6 +327,9 @@ public class Jac extends Transversal implements Serializable {
     
     @Column(name = "factura_electronica")
     private Boolean facturaElectronica;
+
+    @Column(name = "nombre_facturador", nullable = true, length = 150)
+    private String nombreFacturador;
     
     @Column(name = "balance_contable")
     private Boolean balanceContable;

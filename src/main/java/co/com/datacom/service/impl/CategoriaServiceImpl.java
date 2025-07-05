@@ -3,6 +3,7 @@ package co.com.datacom.service.impl;
 import java.util.List;
 import java.util.Optional;
 
+import co.com.datacom.validators.CategoriaValidator;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
@@ -18,6 +19,7 @@ public class CategoriaServiceImpl implements ICategoriaService {
 
 	@Override
 	public Long guardar(Categoria t) throws Exception {
+		CategoriaValidator.validate(t);
 		return repository.save(t).getId();
 	}	
 

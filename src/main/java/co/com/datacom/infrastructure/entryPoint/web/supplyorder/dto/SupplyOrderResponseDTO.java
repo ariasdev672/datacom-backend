@@ -1,0 +1,28 @@
+package co.com.datacom.infrastructure.entryPoint.web.supplyorder.dto;
+
+import lombok.AllArgsConstructor;
+import lombok.Builder;
+import lombok.Data;
+import lombok.NoArgsConstructor;
+
+import java.util.List;
+
+@Data
+@Builder(toBuilder = true)
+@AllArgsConstructor
+@NoArgsConstructor
+public class SupplyOrderResponseDTO {
+    private String id;
+    private String subdireccion;
+    private String description;
+    private String nivelAprobacion;
+    private String notes;
+    private String warranty;
+    private String ownerUserId;
+    private String status;
+    private String statusDescription;
+    private ShippingAddressDTO shippingAddress;
+    private List<SupplyOrderDetailDTO> details;
+    private List<SupplyOrderApproverDTO> approvers;
+    private List<SupplyOrderProjectDTO> projects;
+} 

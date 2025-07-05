@@ -1,7 +1,7 @@
 package co.com.datacom.service;
 
-import co.com.datacom.entity.Rol;
+import co.com.datacom.entity.Role;
 
-public interface IRolService extends IGenericoService<Rol> {
+public interface IRolService extends IGenericoService<Role> {
 
 }

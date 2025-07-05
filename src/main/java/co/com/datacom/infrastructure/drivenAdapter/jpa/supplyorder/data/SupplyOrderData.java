@@ -1,0 +1,109 @@
+package co.com.datacom.infrastructure.drivenAdapter.jpa.supplyorder.data;
+
+import co.com.datacom.infrastructure.drivenAdapter.jpa.common.AuditField;
+import jakarta.persistence.*;
+import lombok.*;
+import lombok.experimental.SuperBuilder;
+
+import java.io.Serializable;
+import java.util.ArrayList;
+import java.util.Calendar;
+import java.util.List;
+
+@Entity
+@Table(name = "sp_supply_order")
+@Getter
+@Setter
+@AllArgsConstructor
+@NoArgsConstructor
+@SuperBuilder
+@ToString
+public class SupplyOrderData extends AuditField implements Serializable {
+    private static final long serialVersionUID = 1L;
+
+    @Column(name="description", nullable = false, length=150)
+    private String description;
+
+    @Column(name="subdireccion", nullable = false, length=100)
+    private String subdireccion;
+
+    @Column(name="nivel_aprobacion", nullable = false, length=50)
+    private String nivelAprobacion;
+
+    @Column(name="warranty", columnDefinition="TEXT")
+    private String warranty;
+
+    @Column(name="owner_user_id")
+    private String ownerUserId;
+
+    @Column(name="address", length=100)
+    private String address;
+
+    @Column(name="contact", length=100)
+    private String contact;
+
+    @Column(name="cellphone", length=15)
+    private String cellphone;
+
+    @Temporal(TemporalType.TIMESTAMP)
+    @Column(name = "delivery_date", nullable = false)
+    private Calendar deliveryDate;
+
+    @Column(name="notes", columnDefinition="TEXT")
+    private String notes;
+
+    @OneToMany(mappedBy = "supplyOrderData",fetch = FetchType.LAZY, cascade = CascadeType.ALL, orphanRemoval = true)
+    @Builder.Default
+    private List<SupplyOrderDetailData> details = new ArrayList<>();
+
+    public void setDetails(List<SupplyOrderDetailData> details){
+        if(details == null){
+            this.details = new ArrayList<>();
+        }else {
+            this.details.clear();
+            details.forEach(this::addDetails);
+        }
+    }
+
+    private void addDetails(SupplyOrderDetailData detail){
+        this.details.add(detail);
+        detail.setSupplyOrderData(this);
+    }
+
+    @OneToMany(mappedBy = "supplyOrderData",fetch = FetchType.LAZY, cascade = CascadeType.ALL, orphanRemoval = true)
+    @Builder.Default
+    private List<SupplyOrderApproverData> approvers = new ArrayList<>();
+
+    public void setApprovers(List<SupplyOrderApproverData> approvers){
+        if(approvers == null){
+            this.approvers = new ArrayList<>();
+        }else {
+            this.approvers.clear();
+            approvers.forEach(this::addApprovers);
+        }
+    }
+
+    private void addApprovers(SupplyOrderApproverData approverData){
+        this.approvers.add(approverData);
+        approverData.setSupplyOrderData(this);
+    }
+
+    @OneToMany(mappedBy = "supplyOrderData",fetch = FetchType.LAZY, cascade = CascadeType.ALL, orphanRemoval = true)
+    @Builder.Default
+    private List<SupplyOrderProjectData> projects = new ArrayList<>();
+
+    public void setProjects(List<SupplyOrderProjectData> projects){
+        if(projects == null){
+            this.projects = new ArrayList<>();
+        }else {
+            this.projects.clear();
+            projects.forEach(this::addProject);
+        }
+    }
+
+    private void addProject(SupplyOrderProjectData projectData){
+        this.projects.add(projectData);
+        projectData.setSupplyOrderData(this);
+    }
+
+}

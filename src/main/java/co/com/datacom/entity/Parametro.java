@@ -3,10 +3,13 @@ package co.com.datacom.entity;
 import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.fasterxml.jackson.annotation.JsonProperty;
 
+import jakarta.validation.Valid;
 import lombok.*;
 import lombok.experimental.SuperBuilder;
 
-import javax.persistence.*;
+import jakarta.persistence.*;
+import org.springframework.validation.annotation.Validated;
+
 import java.io.Serializable;
 import java.util.List;
 
@@ -18,6 +21,7 @@ import java.util.List;
 @Getter
 @Setter
 @ToString
+@Validated
 public class Parametro extends Transversal implements Serializable {
     
 	private static final long serialVersionUID = 1L;
@@ -31,26 +35,11 @@ public class Parametro extends Transversal implements Serializable {
     
     @ManyToOne
     @JoinColumn(name="idCategoria", nullable=false)
+    @Valid
     private Categoria categoria;
     
     @JsonProperty(access = JsonProperty.Access.WRITE_ONLY)
     @Column(name = "datosAdicionales" ,columnDefinition = "blob" , nullable = true)
     private String datoAdicional;
-
-    @JsonIgnore
-    @ManyToMany(mappedBy ="otrasFuentesDeCaptacionDeAgua" )
-    private List<FichaVivienda> otrasfuentesDeCapatacionDeAguaFichavivienda;
-
-    @JsonIgnore
-    @ManyToMany(mappedBy = "productos")
-    private List<FichaVivienda> productoFichaVivienda;
-    
-    @JsonIgnore
-    @ManyToMany(mappedBy = "riegos")
-    private List<FichaVivienda> riegosFichaVivienda;
-
-    @JsonIgnore
-    @ManyToMany(mappedBy = "serviciosPublicos")
-    private List<FichaVivienda> serviciosFichaVivienda;
     
 }

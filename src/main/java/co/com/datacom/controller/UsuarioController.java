@@ -3,6 +3,9 @@ package co.com.datacom.controller;
 import java.util.List;
 import java.util.Optional;
 
+import lombok.extern.slf4j.Slf4j;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 //import org.springframework.security.authentication.AuthenticationManager;
 //import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
@@ -19,19 +22,21 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
 import co.com.datacom.dto.UsuarioDto;
-import co.com.datacom.entity.Usuario;
+import co.com.datacom.entity.User;
 import co.com.datacom.service.UsuarioService;
 
+@Slf4j
 @RestController
 @RequestMapping(value = "/usuario")
 public class UsuarioController {
+    Logger logger = LoggerFactory.getLogger(UsuarioController.class);
 
     @Autowired
     private UsuarioService usuarioService;
 
     @GetMapping("/")
     public ResponseEntity<List<UsuarioDto>> listar(){
-
+        logger.info("Ingresa al controller");
         return ResponseEntity.ok().body(this.usuarioService.listaUsuarios());
     }
     
@@ -47,7 +52,7 @@ public class UsuarioController {
     }
 
     @PostMapping("/authenticate")
-    public String generateToken(@RequestBody Usuario usuario) throws Exception{
+    public String generateToken(@RequestBody User usuario) throws Exception{
       try {
       }catch (Exception ex){
           throw new Exception(""+ ex.toString());
@@ -57,19 +62,19 @@ public class UsuarioController {
     }
     
     @PostMapping(value="/")
-    public ResponseEntity<?> registrar(@RequestBody Usuario usuario){
+    public ResponseEntity<?> registrar(@RequestBody User usuario){
         Long idUsuario = usuarioService.registrar(usuario);
       return  ResponseEntity.status(HttpStatus.CREATED).body(idUsuario);
     }
     
     @PutMapping(value = "/{id}", consumes = MediaType.APPLICATION_JSON_VALUE, produces = MediaType.APPLICATION_JSON_VALUE)
-    public ResponseEntity<?> modificar(@RequestBody Usuario usuario, @PathVariable("id") Long id) throws Exception {
+    public ResponseEntity<?> modificar(@RequestBody User usuario, @PathVariable("id") Long id) throws Exception {
 
-        Optional<Usuario> oUsuario = this.usuarioService.listarUsuarioPorId(id);
+        Optional<User> oUsuario = this.usuarioService.listarUsuarioPorId(id);
         if(!oUsuario.isPresent()) {
             return ResponseEntity.notFound().build();
         }
-        Usuario usuarioDB = oUsuario.get();
+        User usuarioDB = oUsuario.get();
         usuario.setFechaCreacion(usuarioDB.getFechaCreacion());
         usuario.setUsuarioCreacion(usuarioDB.getUsuarioCreacion());
 

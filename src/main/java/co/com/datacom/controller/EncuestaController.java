@@ -48,10 +48,8 @@ public class EncuestaController {
 	@GetMapping(value ="/{id}", produces = MediaType.APPLICATION_JSON_VALUE)
 	public ResponseEntity<?> listarPorId(@PathVariable("id") Long id) throws Exception {		
 		Optional<Encuesta> oEncuesta = this.service.listarPorId(id);
-		if(oEncuesta.isPresent()) {
-			return ResponseEntity.ok().body(oEncuesta.get());
-		}
-		return ResponseEntity.notFound().build();		
+		return ResponseEntity.ok().body(oEncuesta.get());
+
 	}
 	
 	@GetMapping(value ="/total-encuestas-modulos", produces = MediaType.APPLICATION_JSON_VALUE)

@@ -3,7 +3,10 @@ package co.com.datacom.service.impl;
 import java.util.List;
 import java.util.Optional;
 
+import co.com.datacom.entity.Categoria;
+import co.com.datacom.entity.Parametro;
 import co.com.datacom.projections.IcoEvaluacionProjection;
+import co.com.datacom.repository.ParametroRepository;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
@@ -15,12 +18,20 @@ import co.com.datacom.service.IIcoEvaluacionService;
 
 @Service
 public class IcoEvaluacionServiceImpl implements IIcoEvaluacionService {
+	private final static String CATEGORIA_TIPO_ESTUDIO = "4";
 	
 	@Autowired
 	private IIcoEvaluacionRepository repository;
+	@Autowired
+	private ParametroRepository parametroRepository;
 
 	@Override
 	public Long guardar(IcoEvaluacion t) throws Exception {
+		Parametro parametro = parametroRepository.findFirstByCategoriaAndEstadoOrderByIdAsc(CATEGORIA_TIPO_ESTUDIO);
+		if(parametro == null){
+			throw new RuntimeException("No se encontró un tipo de estudio activo");
+		}
+		t.setTipoEstudio(parametro);
 		return repository.save(t).getId();
 	}
 

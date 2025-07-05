@@ -21,7 +21,6 @@ import org.springframework.web.bind.annotation.RestController;
 import co.com.datacom.entity.Finanza;
 import co.com.datacom.service.IFinanzaService;
 
-import javax.swing.*;
 
 @RestController
 @RequestMapping(value = "/finanza")

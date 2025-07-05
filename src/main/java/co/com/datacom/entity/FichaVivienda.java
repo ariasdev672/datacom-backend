@@ -3,7 +3,7 @@ package co.com.datacom.entity;
 import lombok.*;
 import lombok.experimental.SuperBuilder;
 
-import javax.persistence.*;
+import jakarta.persistence.*;
 
 import java.time.LocalDate;
 import java.util.List;
@@ -102,5 +102,5 @@ public class FichaVivienda  extends Transversal{
     private String firma;
     @OneToOne
     @JoinColumn(name = "id_usuario", referencedColumnName = "id", nullable = false)
-    private Usuario usuario;
+    private User usuario;
 }

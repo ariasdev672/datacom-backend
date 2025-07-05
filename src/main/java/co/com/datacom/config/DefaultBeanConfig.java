@@ -1,0 +1,86 @@
+package co.com.datacom.config;
+
+import co.com.datacom.domain.models.gateway.EmailGateway;
+import co.com.datacom.domain.models.project.Project;
+import co.com.datacom.domain.models.project.gateway.ProjectRepository;
+import co.com.datacom.domain.models.supplyorder.SupplyOrder;
+import co.com.datacom.domain.models.supplyorder.gateway.SupplyOrderRepository;
+import lombok.extern.java.Log;
+import org.springframework.boot.autoconfigure.condition.ConditionalOnMissingBean;
+import org.springframework.context.annotation.Bean;
+import org.springframework.context.annotation.Configuration;
+
+import java.util.List;
+import java.util.Optional;
+import java.util.logging.Level;
+
+/*
+ * Contiene definiciones de beans usados por defecto cuando no se han encontrado alternativas de implementación.
+ * Se usa para facilitar la demostración de capacidades agregadas gradualmente mediante los diferentes driven-adapters
+ */
+@Log
+@Configuration
+public class DefaultBeanConfig {
+    @Bean
+    @ConditionalOnMissingBean
+    public EmailGateway emailGateway() {
+        alertFakeBean("EmailGateway");
+        return emailGateway;
+    }
+
+    @Bean
+    @ConditionalOnMissingBean
+    public SupplyOrderRepository supplyOrderRepository(){
+        alertFakeBean("SupplyOrderRepository");
+        return supplyOrderRepository;
+    }
+
+    @Bean
+    @ConditionalOnMissingBean
+    public ProjectRepository projectRepository(){
+        alertFakeBean("ProjectRepository");
+        return projectRepository;
+    }
+
+    private void alertFakeBean(String beanName) {
+        log.log(Level.WARNING, "CONFIGURACION FAKE: " + beanName, beanName);
+    }
+
+    private final ProjectRepository projectRepository = new ProjectRepository() {
+        @Override
+        public Optional<Project> findById(String id) {
+            log.info("Usando ProjectRepository.findById sin implementación");
+            return Optional.empty();
+        }
+
+        @Override
+        public List<Project> findAll() {
+            log.info("Usando ProjectRepository.findAll sin implementación");
+            return List.of();
+        }
+    };
+
+    private final EmailGateway emailGateway = new EmailGateway() {
+        @Override
+        public void sendEmail(List<String> to, String subject, String messageBody) {
+            log.info("Usando EmailGateway.sendEmail sin implementación");
+        }
+    };
+
+    private final SupplyOrderRepository supplyOrderRepository = new SupplyOrderRepository() {
+        @Override
+        public void createSupplyOrder(SupplyOrder supplyOrder) {
+            log.info("Usando SupplyOrderRepository.createSupplyOrder sin implementación");
+        }
+
+        @Override
+        public List<SupplyOrder> findByOwnerUserId(String ownerUserId) {
+            return List.of();
+        }
+
+        @Override
+        public List<SupplyOrder> findByApproverUserId(String approverUserId) {
+            return List.of();
+        }
+    };
+}

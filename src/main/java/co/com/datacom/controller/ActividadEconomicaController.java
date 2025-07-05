@@ -6,7 +6,6 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
-import org.springframework.security.access.annotation.Secured;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.ArrayList;
@@ -19,7 +18,6 @@ public class ActividadEconomicaController {
     @Autowired
     private ActividadEconomicaService actividadEconomicaService;
 
-    @Secured({"Admin"})
     @GetMapping(value = "/")
     public ResponseEntity<?> listar() throws Exception {
         return ResponseEntity.ok().body(actividadEconomicaService.listar());
@@ -47,12 +45,9 @@ public class ActividadEconomicaController {
 
     @GetMapping(value = "/{id}")
     public ResponseEntity<?> listarPorId(@PathVariable("id") Long id) throws Exception {
-        Optional<ActividadEconomica> optionalActividadEconomica = actividadEconomicaService.listarPorId(id);
-        List<ActividadEconomica> lista = new ArrayList<>();
-        if (optionalActividadEconomica.isPresent()){
-            return ResponseEntity.ok(optionalActividadEconomica.get());
-        }
-        return ResponseEntity.ok(optionalActividadEconomica.get());
+        return actividadEconomicaService.listarPorId(id)
+                .map(ResponseEntity::ok)
+                .orElse(ResponseEntity.notFound().build());
     }
     @GetMapping(value = "/encuesta/{id}")
     public ResponseEntity<?> listarPorIdEncuesta(@PathVariable("id") Long id) throws Exception {

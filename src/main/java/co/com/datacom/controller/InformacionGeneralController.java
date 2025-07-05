@@ -3,7 +3,7 @@ package co.com.datacom.controller;
 
 import java.util.Optional;
 
-import javax.persistence.Column;
+import jakarta.persistence.Column;
 
 // import org.jfree.util.Log;
 import org.springframework.beans.factory.annotation.Autowired;
