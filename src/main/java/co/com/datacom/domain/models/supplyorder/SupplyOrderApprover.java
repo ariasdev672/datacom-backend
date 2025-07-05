@@ -14,4 +14,5 @@ public class SupplyOrderApprover {
     private final String userPosition;
     private final boolean approved;
     private final Date approvalDate;
+    private final String rejectionReason;
 }

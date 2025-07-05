@@ -5,9 +5,11 @@ import co.com.datacom.domain.models.project.gateway.ProjectRepository;
 import co.com.datacom.domain.models.supplyorder.gateway.SupplyOrderRepository;
 import co.com.datacom.domain.models.user.gateway.UserRepository;
 import co.com.datacom.domain.usecase.project.SearchProjectUseCase;
+import co.com.datacom.domain.usecase.supplyorder.ApproveSupplyOrderUseCase;
 import co.com.datacom.domain.usecase.supplyorder.CreateSupplyOrderUseCase;
 import co.com.datacom.domain.usecase.supplyorder.GetSupplyOrdersByOwnerUseCase;
 import co.com.datacom.domain.usecase.supplyorder.GetSupplyOrdersForApprovalUseCase;
+import co.com.datacom.domain.usecase.supplyorder.RejectSupplyOrderUseCase;
 import co.com.datacom.domain.usecase.user.GetAllUsersUseCase;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
@@ -50,6 +52,20 @@ public class UseCaseConfig {
             UserRepository userRepository
     ){
         return new GetAllUsersUseCase(userRepository);
+    }
+
+    @Bean
+    public ApproveSupplyOrderUseCase approveSupplyOrderUseCase(
+            SupplyOrderRepository supplyOrderRepository
+    ){
+        return new ApproveSupplyOrderUseCase(supplyOrderRepository);
+    }
+
+    @Bean
+    public RejectSupplyOrderUseCase rejectSupplyOrderUseCase(
+            SupplyOrderRepository supplyOrderRepository
+    ){
+        return new RejectSupplyOrderUseCase(supplyOrderRepository);
     }
 
 }

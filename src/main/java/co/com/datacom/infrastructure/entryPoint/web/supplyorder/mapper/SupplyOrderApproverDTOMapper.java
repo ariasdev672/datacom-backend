@@ -21,6 +21,7 @@ public class SupplyOrderApproverDTOMapper {
                 .userPosition(dto.getUserPosition())
                 .approved(dto.isApproved())
                 .approvalDate(dto.getApprovalDate())
+                .rejectionReason(dto.getRejectionReason())
                 .build();
     }
 
@@ -35,6 +36,7 @@ public class SupplyOrderApproverDTOMapper {
                 .userPosition(approver.getUserPosition())
                 .approved(approver.isApproved())
                 .approvalDate(approver.getApprovalDate())
+                .rejectionReason(approver.getRejectionReason())
                 .build();
     }
 

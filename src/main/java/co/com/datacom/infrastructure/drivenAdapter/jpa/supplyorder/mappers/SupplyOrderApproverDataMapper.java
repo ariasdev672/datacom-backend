@@ -18,6 +18,7 @@ public class SupplyOrderApproverDataMapper {
                 .userPosition(supplyOrderApprover.getUserPosition())
                 .approved(supplyOrderApprover.isApproved())
                 .approvalDate(supplyOrderApprover.getApprovalDate())
+                .rejectionReason(supplyOrderApprover.getRejectionReason())
                 .build();
     }
 
@@ -32,6 +33,7 @@ public class SupplyOrderApproverDataMapper {
                 .userPosition(supplyOrderApproverData.getUserPosition())
                 .approved(supplyOrderApproverData.isApproved())
                 .approvalDate(supplyOrderApproverData.getApprovalDate())
+                .rejectionReason(supplyOrderApproverData.getRejectionReason())
                 .build();
     }
 }

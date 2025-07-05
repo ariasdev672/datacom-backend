@@ -35,6 +35,9 @@ public class SupplyOrderApproverData extends AuditField implements Serializable 
     @Column(name = "approval_date")
     private Date approvalDate;
 
+    @Column(name = "rejection_reason", length = 500)
+    private String rejectionReason;
+
     @JsonProperty(access = JsonProperty.Access.WRITE_ONLY)
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "sp_supply_order_id")

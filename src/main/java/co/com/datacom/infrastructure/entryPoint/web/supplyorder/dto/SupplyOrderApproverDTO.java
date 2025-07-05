@@ -18,4 +18,5 @@ public class SupplyOrderApproverDTO {
     private String userPosition;
     private boolean approved;
     private Date approvalDate;
+    private String rejectionReason;
 }

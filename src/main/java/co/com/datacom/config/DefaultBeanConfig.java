@@ -10,6 +10,7 @@ import org.springframework.boot.autoconfigure.condition.ConditionalOnMissingBean
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 
+import java.util.Date;
 import java.util.List;
 import java.util.Optional;
 import java.util.logging.Level;
@@ -81,6 +82,11 @@ public class DefaultBeanConfig {
         @Override
         public List<SupplyOrder> findByApproverUserId(String approverUserId) {
             return List.of();
+        }
+
+        @Override
+        public void updateSupplyOrderApprover(String orderId, String approverId, boolean approved, Date approvalDate, String rejectionReason) {
+            log.info("Usando SupplyOrderRepository.updateSupplyOrderApprover sin implementación");
         }
     };
 }
