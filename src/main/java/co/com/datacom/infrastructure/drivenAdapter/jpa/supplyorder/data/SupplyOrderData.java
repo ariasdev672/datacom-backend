@@ -21,6 +21,9 @@ import java.util.List;
 public class SupplyOrderData extends AuditField implements Serializable {
     private static final long serialVersionUID = 1L;
 
+    @Column(name="code", unique=true, nullable = false, length=15)
+    private String code;
+
     @Column(name="description", nullable = false, length=150)
     private String description;
 

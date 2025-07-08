@@ -13,6 +13,7 @@ import java.util.List;
 @NoArgsConstructor
 public class SupplyOrderResponseDTO {
     private String id;
+    private String code;
     private String subdireccion;
     private String description;
     private String nivelAprobacion;
