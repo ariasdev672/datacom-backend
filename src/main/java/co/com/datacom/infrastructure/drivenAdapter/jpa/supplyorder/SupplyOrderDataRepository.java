@@ -8,8 +8,11 @@ import org.springframework.data.repository.query.Param;
 import java.util.List;
 
 public interface SupplyOrderDataRepository extends JpaRepository<SupplyOrderData, String> {
-    List<SupplyOrderData> findByOwnerUserId(String ownerUserId);
+    List<SupplyOrderData> findAll();
     
-    @Query("SELECT DISTINCT so FROM SupplyOrderData so JOIN so.approvers app WHERE app.userId = :approverUserId")
+    @Query("SELECT DISTINCT so FROM SupplyOrderData so JOIN so.approvers app WHERE app.userId = :approverUserId AND app.approvalDate IS NULL ")
     List<SupplyOrderData> findByApproverUserId(@Param("approverUserId") String approverUserId);
+
+    @Query("SELECT CAST(SUBSTRING(so.code, 5, 3) AS LONG) FROM SupplyOrderData so WHERE so.code LIKE CONCAT('OCS-%-', :year) ORDER BY so.code DESC")
+    Long findLastSequenceByYear(@Param("year") int year);
 }

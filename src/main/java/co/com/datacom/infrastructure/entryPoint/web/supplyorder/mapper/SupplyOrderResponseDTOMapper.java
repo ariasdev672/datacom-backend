@@ -24,6 +24,7 @@ public class SupplyOrderResponseDTOMapper {
 
         return SupplyOrderResponseDTO.builder()
                 .id(supplyOrder.getId())
+                .code(supplyOrder.getCode())
                 .subdireccion(supplyOrder.getSubdireccion())
                 .description(supplyOrder.getDescription())
                 .nivelAprobacion(supplyOrder.getNivelAprobacion())

@@ -2,6 +2,7 @@ package co.com.datacom.infrastructure.drivenAdapter.jpa.supplyorder.adapters;
 
 import co.com.datacom.domain.models.supplyorder.SupplyOrder;
 import co.com.datacom.domain.models.supplyorder.gateway.SupplyOrderRepository;
+import co.com.datacom.infrastructure.drivenAdapter.jpa.supplyorder.SupplyOrderCodeGenerator;
 import co.com.datacom.infrastructure.drivenAdapter.jpa.supplyorder.SupplyOrderDataRepository;
 import co.com.datacom.infrastructure.drivenAdapter.jpa.supplyorder.data.SupplyOrderApproverData;
 import co.com.datacom.infrastructure.drivenAdapter.jpa.supplyorder.data.SupplyOrderData;
@@ -18,20 +19,30 @@ import java.util.stream.Collectors;
 @Service
 public class SupplyOrderDataRepositoryAdapter implements SupplyOrderRepository {
     private final SupplyOrderDataRepository repository;
+    private final SupplyOrderCodeGenerator codeGenerator;
 
-    public SupplyOrderDataRepositoryAdapter(SupplyOrderDataRepository repository) {
+    public SupplyOrderDataRepositoryAdapter(SupplyOrderDataRepository repository,
+    SupplyOrderCodeGenerator codeGenerator) {
         this.repository = repository;
+        this.codeGenerator = codeGenerator;
     }
 
     @Override
     public void createSupplyOrder(SupplyOrder supplyOrder) {
+        // Generar código automáticamente si no existe
+        if (supplyOrder.getCode() == null || supplyOrder.getCode().isEmpty()) {
+            String generatedCode = codeGenerator.generateCode();
+            supplyOrder = supplyOrder.toBuilder()
+                    .code(generatedCode)
+                    .build();
+        }
         createSupplyOrderData(supplyOrder);
     }
 
     @Override
     public List<SupplyOrder> findByOwnerUserId(String ownerUserId) {
         log.info("Buscando supply orders para el owner: {}", ownerUserId);
-        List<SupplyOrderData> supplyOrderDataList = repository.findByOwnerUserId(ownerUserId);
+        List<SupplyOrderData> supplyOrderDataList = repository.findAll();
         return supplyOrderDataList.stream()
                 .map(SupplyOrderDataMapper::toEntity)
                 .collect(Collectors.toList());

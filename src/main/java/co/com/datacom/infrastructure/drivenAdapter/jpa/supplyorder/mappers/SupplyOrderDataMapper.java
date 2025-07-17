@@ -14,6 +14,7 @@ public class SupplyOrderDataMapper {
     public static SupplyOrderData toData(SupplyOrder supplyOrder){
         SupplyOrderData supplyOrderData = SupplyOrderData.builder()
                 .id(supplyOrder.getId())
+                .code(supplyOrder.getCode())
                 .subdireccion(supplyOrder.getSubdireccion())
                 .nivelAprobacion(supplyOrder.getNivelAprobacion())
                 .description(supplyOrder.getDescription())
@@ -58,6 +59,7 @@ public class SupplyOrderDataMapper {
 
         return SupplyOrder.builder()
                 .id(supplyOrderData.getId())
+                .code(supplyOrderData.getCode())
                 .subdireccion(supplyOrderData.getSubdireccion())
                 .nivelAprobacion(supplyOrderData.getNivelAprobacion())
                 .description(supplyOrderData.getDescription())

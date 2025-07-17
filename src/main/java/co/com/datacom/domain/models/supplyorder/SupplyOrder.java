@@ -10,6 +10,7 @@ import java.util.List;
 public class SupplyOrder {
     private final String id;
     private final String subdireccion;
+    private final String code;
     private final String description;
     private final String nivelAprobacion;
     private final String warranty;
