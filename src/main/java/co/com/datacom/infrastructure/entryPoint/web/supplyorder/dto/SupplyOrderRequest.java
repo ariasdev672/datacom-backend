@@ -15,7 +15,7 @@ public class SupplyOrderRequest {
     private String id;
     private String subdireccion;
     private String description;
-    private String nivelAprobacion;
+    private String approvalLevel;  // ⭐ CAMBIO: String que será convertido a enum
     private String notes;
     private String warranty;
     private String ownerUserId;
@@ -23,6 +23,6 @@ public class SupplyOrderRequest {
     private ShippingAddressDTO shippingAddress;
     private List<SupplyOrderDetailDTO> details;
     private List<SupplyOrderApproverDTO> approvers;
-    private List<SupplyOrderProjectDTO> projects;
+    private List<SupplyOrderPlanItemDTO> planItems;
 
 }

@@ -1,5 +1,6 @@
 package co.com.datacom.infrastructure.drivenAdapter.jpa.supplyorder.data;
 
+import co.com.datacom.domain.models.supplyorder.ApprovalLevel;
 import co.com.datacom.infrastructure.drivenAdapter.jpa.common.AuditField;
 import jakarta.persistence.*;
 import lombok.*;
@@ -30,8 +31,9 @@ public class SupplyOrderData extends AuditField implements Serializable {
     @Column(name="subdireccion", nullable = false, length=100)
     private String subdireccion;
 
-    @Column(name="nivel_aprobacion", nullable = false, length=50)
-    private String nivelAprobacion;
+    @Enumerated(EnumType.STRING)
+    @Column(name="approval_level", nullable = false, length=30)
+    private ApprovalLevel approvalLevel;  // ⭐ CAMBIO PRINCIPAL
 
     @Column(name="warranty", columnDefinition="TEXT")
     private String warranty;
@@ -93,20 +95,20 @@ public class SupplyOrderData extends AuditField implements Serializable {
 
     @OneToMany(mappedBy = "supplyOrderData",fetch = FetchType.LAZY, cascade = CascadeType.ALL, orphanRemoval = true)
     @Builder.Default
-    private List<SupplyOrderProjectData> projects = new ArrayList<>();
+    private List<SupplyOrderPlanItemData> planItems = new ArrayList<>();
 
-    public void setProjects(List<SupplyOrderProjectData> projects){
-        if(projects == null){
-            this.projects = new ArrayList<>();
+    public void setPlanItems(List<SupplyOrderPlanItemData> planItems){
+        if(planItems == null){
+            this.planItems = new ArrayList<>();
         }else {
-            this.projects.clear();
-            projects.forEach(this::addProject);
+            this.planItems.clear();
+            planItems.forEach(this::addPlanItem);
         }
     }
 
-    private void addProject(SupplyOrderProjectData projectData){
-        this.projects.add(projectData);
-        projectData.setSupplyOrderData(this);
+    private void addPlanItem(SupplyOrderPlanItemData planItemData){
+        this.planItems.add(planItemData);
+        planItemData.setSupplyOrderData(this);
     }
 
 }

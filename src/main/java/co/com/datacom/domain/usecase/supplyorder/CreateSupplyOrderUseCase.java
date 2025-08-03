@@ -1,13 +1,13 @@
 package co.com.datacom.domain.usecase.supplyorder;
 
 import co.com.datacom.domain.models.gateway.EmailGateway;
-import co.com.datacom.domain.models.project.Project;
-import co.com.datacom.domain.models.project.gateway.ProjectRepository;
+import co.com.datacom.domain.models.supplyplan.SupplyPlanItem;
+import co.com.datacom.domain.models.supplyplan.gateway.SupplyPlanRepository;
 import co.com.datacom.domain.models.shared.exceptions.BusinessException;
 import co.com.datacom.domain.models.supplyorder.SupplyOrder;
 import co.com.datacom.domain.models.supplyorder.SupplyOrderFactory;
 import co.com.datacom.domain.models.supplyorder.SupplyOrderOperation;
-import co.com.datacom.domain.models.supplyorder.SupplyOrderProject;
+import co.com.datacom.domain.models.supplyorder.SupplyOrderPlanItem;
 import co.com.datacom.domain.models.supplyorder.gateway.SupplyOrderRepository;
 import lombok.RequiredArgsConstructor;
 import org.slf4j.Logger;
@@ -26,12 +26,13 @@ import java.util.Optional;
 public class CreateSupplyOrderUseCase {
     private static final Logger log = LoggerFactory.getLogger(CreateSupplyOrderUseCase.class);
     private final SupplyOrderRepository repository;
-    private final ProjectRepository projectRepository;
+    private final SupplyPlanRepository supplyPlanRepository;
     private final EmailGateway emailGateway;
 
     public void create(SupplyOrder supplyOrder){
         log.info("Validando solicitud de abastecimiento");
         SupplyOrder order = SupplyOrderFactory.create(supplyOrder);
+        order = setAllocatedAmountToPlanItems(order);
         validateOrder(order);
         repository.createSupplyOrder(order);
         log.info("Orden de suministro creada con éxito: {}", supplyOrder.getId());
@@ -39,57 +40,80 @@ public class CreateSupplyOrderUseCase {
         log.info("Email enviado a los aprobadores");
     }
 
-    private void validateOrder(SupplyOrder order){
-        List<SupplyOrderProject> projects = order.getProjects();
+    // Cambio de private a protected para permitir pruebas unitarias
+    protected SupplyOrder setAllocatedAmountToPlanItems(SupplyOrder order) {
         BigDecimal orderTotal = SupplyOrderOperation.calculateOrderTotal().apply(order);
-        if(!isProjectPercentValid(projects)){
-            log.info("La suma de los porcentajes de los proyectos debe ser exactamente 100%. Orden: {}", order.getId());
+        List<SupplyOrderPlanItem> updatedPlanItems = new ArrayList<>();
+        for (SupplyOrderPlanItem planItem : order.getPlanItems()) {
+            BigDecimal allocated = SupplyOrderPlanItem.calculateAllocatedAmount(orderTotal, planItem.getPercentage());
+            updatedPlanItems.add(planItem.toBuilder().allocatedAmount(allocated).build());
+        }
+        return order.toBuilder().planItems(updatedPlanItems).build();
+    }
+
+    private void validateOrder(SupplyOrder order){
+        List<SupplyOrderPlanItem> planItems = order.getPlanItems();
+        BigDecimal orderTotal = SupplyOrderOperation.calculateOrderTotal().apply(order);
+        if(!isPlanItemsPercentValid(planItems)){
+            log.info("La suma de los porcentajes de los items del plan debe ser exactamente 100%. Orden: {}", order.getId());
             throw BusinessException.Type.INVALID_AMOUNT_OR_DELIVERY_DATE.build();
         }
-        boolean isProjectValid = projects.stream().anyMatch(project -> {
+        boolean isPlanItemValid = planItems.stream().anyMatch(planItem -> {
             try {
-                return isValidProject(project, orderTotal, order.getShippingAddress().getDeliveryDate());
+                return isValidPlanItem(planItem, orderTotal, order.getShippingAddress().getDeliveryDate());
             } catch (ParseException e) {
                 e.printStackTrace();
                 return false;
             }
         });
-        if(!isProjectValid){
+        if(!isPlanItemValid){
             throw BusinessException.Type.INVALID_AMOUNT_OR_DELIVERY_DATE.build();
         }
+        updatePlanItemBudgets(order);
         log.info("Orden validada correctamente!.");
     }
 
-    private boolean isValidProject(SupplyOrderProject supplyOrderProject, BigDecimal orderTotal, Calendar deliveryDate) throws ParseException {
+    private boolean isValidPlanItem(SupplyOrderPlanItem supplyOrderPlanItem, BigDecimal orderTotal, Calendar deliveryDate) throws ParseException {
 
-        Optional<Project> projectOpt = projectRepository.findById(supplyOrderProject.getProjectId());
+        Optional<SupplyPlanItem> planItemOpt = supplyPlanRepository.findItemById(supplyOrderPlanItem.getPlanItemId());
         
-        if(projectOpt.isEmpty()){
-            log.warn("El proyecto {} no existe.", supplyOrderProject.getProjectId());
+        if(planItemOpt.isEmpty()){
+            log.warn("El item del plan {} no existe.", supplyOrderPlanItem.getPlanItemId());
             return false;
         }
-        Project project = projectOpt.get();
-        BigDecimal projectAmount = project.getAmount();
-        BigDecimal amount = orderTotal.multiply(BigDecimal.valueOf(supplyOrderProject.getPercentage()))
+        SupplyPlanItem planItem = planItemOpt.get();
+        BigDecimal planItemAmount = planItem.getTotalBudget();
+        BigDecimal amount = orderTotal.multiply(BigDecimal.valueOf(supplyOrderPlanItem.getPercentage()))
                 .divide(BigDecimal.valueOf(100), 2, RoundingMode.HALF_UP);
 
-        if (amount.compareTo(projectAmount) > 0) {
-            log.warn("Fondos insuficientes en el proyecto {} para cubrir el costo de la orden.", project.getTitle());
+        if (amount.compareTo(planItemAmount) > 0) {
+            log.warn("Fondos insuficientes en el item del plan {} para cubrir el costo de la orden.", planItem.getName());
             return false;
         }
 
-        if(deliveryDate.before(project.getStartAt()) || deliveryDate.after(project.getEndAt())){
-            log.warn("El proyecto {} no está disponible en la fecha de entrega de la orden.", project.getTitle());
+        if(!planItem.isDateInValidPeriod(deliveryDate)){
+            log.warn("El item del plan {} no está disponible en la fecha de entrega de la orden.", planItem.getName());
             return false;
         }
 
         return true;
     }
 
-    private boolean isProjectPercentValid(List<SupplyOrderProject> projects){
-        double totalPercent = projects.stream().map(project -> project.getPercentage())
+    private boolean isPlanItemsPercentValid(List<SupplyOrderPlanItem> planItems){
+        double totalPercent = planItems.stream().map(planItem -> planItem.getPercentage())
                 .reduce(0.0, (acumulador, porcentaje) -> acumulador + porcentaje);
         return totalPercent == 100;
+    }
+
+    private void updatePlanItemBudgets(SupplyOrder order){
+        List<SupplyOrderPlanItem> planItems = order.getPlanItems();
+        BigDecimal orderTotal = SupplyOrderOperation.calculateOrderTotal().apply(order);
+        
+        for(SupplyOrderPlanItem planItem : planItems){
+            BigDecimal amount = orderTotal.multiply(BigDecimal.valueOf(planItem.getPercentage()))
+                    .divide(BigDecimal.valueOf(100), 2, RoundingMode.HALF_UP);
+            supplyPlanRepository.updateItemUsedBudget(planItem.getPlanItemId(), amount);
+        }
     }
 
     private void sendMessage(SupplyOrder supplyOrder){

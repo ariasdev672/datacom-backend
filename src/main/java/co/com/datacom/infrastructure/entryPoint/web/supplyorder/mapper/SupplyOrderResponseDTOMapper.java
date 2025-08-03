@@ -27,7 +27,8 @@ public class SupplyOrderResponseDTOMapper {
                 .code(supplyOrder.getCode())
                 .subdireccion(supplyOrder.getSubdireccion())
                 .description(supplyOrder.getDescription())
-                .nivelAprobacion(supplyOrder.getNivelAprobacion())
+                .approvalLevel(supplyOrder.getApprovalLevel() != null ? supplyOrder.getApprovalLevel().name() : null) // ⭐ Enum a String
+                .approvalLevelDescription(supplyOrder.getApprovalLevelDescription()) // ⭐ Descripción del nivel
                 .notes(supplyOrder.getNotes())
                 .warranty(supplyOrder.getWarranty())
                 .ownerUserId(supplyOrder.getOwnerUserId())
@@ -36,7 +37,7 @@ public class SupplyOrderResponseDTOMapper {
                 .shippingAddress(ShippingAddressDTOMapper.toDTO(supplyOrder.getShippingAddress()))
                 .details(SupplyOrderDetailDTOMapper.toDTOList(supplyOrder.getDetails()))
                 .approvers(SupplyOrderApproverDTOMapper.toDTOList(supplyOrder.getApprovers()))
-                .projects(SupplyOrderProjectDTOMapper.toDTOList(supplyOrder.getProjects()))
+                .planItems(SupplyOrderPlanItemDTOMapper.toDTOList(supplyOrder.getPlanItems()))
                 .build();
     }
 

@@ -16,7 +16,7 @@ public class SupplyOrderDataMapper {
                 .id(supplyOrder.getId())
                 .code(supplyOrder.getCode())
                 .subdireccion(supplyOrder.getSubdireccion())
-                .nivelAprobacion(supplyOrder.getNivelAprobacion())
+                .approvalLevel(supplyOrder.getApprovalLevel()) // ⭐ Usar enum directamente
                 .description(supplyOrder.getDescription())
                 .warranty(supplyOrder.getWarranty())
                 .ownerUserId(supplyOrder.getOwnerUserId())
@@ -37,9 +37,9 @@ public class SupplyOrderDataMapper {
                     .map(SupplyOrderApproverDataMapper::toData)
                     .toList());
         }
-        if(supplyOrder.getProjects() != null){
-            supplyOrderData.setProjects(supplyOrder.getProjects().stream()
-                    .map(SupplyOrderProjectDataMapper::toData)
+        if(supplyOrder.getPlanItems() != null){
+            supplyOrderData.setPlanItems(supplyOrder.getPlanItems().stream()
+                    .map(SupplyOrderPlanItemDataMapper::toData)
                     .toList());
         }
         return supplyOrderData;
@@ -61,7 +61,7 @@ public class SupplyOrderDataMapper {
                 .id(supplyOrderData.getId())
                 .code(supplyOrderData.getCode())
                 .subdireccion(supplyOrderData.getSubdireccion())
-                .nivelAprobacion(supplyOrderData.getNivelAprobacion())
+                .approvalLevel(supplyOrderData.getApprovalLevel()) // ⭐ Usar enum directamente
                 .description(supplyOrderData.getDescription())
                 .warranty(supplyOrderData.getWarranty())
                 .ownerUserId(supplyOrderData.getOwnerUserId())
@@ -75,9 +75,9 @@ public class SupplyOrderDataMapper {
                         supplyOrderData.getApprovers().stream()
                                 .map(SupplyOrderApproverDataMapper::toEntity)
                                 .collect(Collectors.toList()) : null)
-                .projects(supplyOrderData.getProjects() != null ?
-                        supplyOrderData.getProjects().stream()
-                                .map(SupplyOrderProjectDataMapper::toEntity)
+                .planItems(supplyOrderData.getPlanItems() != null ?
+                        supplyOrderData.getPlanItems().stream()
+                                .map(SupplyOrderPlanItemDataMapper::toEntity)
                                 .collect(Collectors.toList()) : null)
                 .build();
     }

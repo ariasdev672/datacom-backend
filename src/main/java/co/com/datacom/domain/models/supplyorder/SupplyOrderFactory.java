@@ -21,7 +21,7 @@ public class SupplyOrderFactory {
                 supplyOrder.getOwnerUserId())
                 || supplyOrder.getApprovers() == null
                 || supplyOrder.getDetails() == null
-                || supplyOrder.getProjects() == null
+                || supplyOrder.getPlanItems() == null
                 || supplyOrder.getShippingAddress() == null;
     }
 

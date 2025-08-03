@@ -10,10 +10,11 @@ public class StringUtil {
     }
 
     public static boolean isEmpty(String... strings){
-        boolean empty = false;
         for(String str : strings){
-            empty = empty || isEmpty(str);
+            if(isEmpty(str)){
+                return true;
+            }
         }
-        return empty;
+        return false;
     }
 }

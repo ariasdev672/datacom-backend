@@ -20,13 +20,16 @@ public class SupplyOrderCodeGenerator {
         int currentYear = LocalDate.now().getYear();
         
         // Obtener el último número secuencial del año actual
-        Long lastSequence = repository.findLastSequenceByYear(currentYear);
+        Long lastSequence = repository.findLastSequenceByYear(currentYear)
+        .stream()
+        .findFirst()
+        .orElse(0L);
         
         // Incrementar el secuencial
         long nextSequence = (lastSequence != null) ? lastSequence + 1 : 1;
         
         // Formatear el código: OCS-001-2025
-        return String.format("OCS-%03d-%d", nextSequence, currentYear);
+        return String.format("RQ-%03d-%d", nextSequence, currentYear);
     }
     
 }
