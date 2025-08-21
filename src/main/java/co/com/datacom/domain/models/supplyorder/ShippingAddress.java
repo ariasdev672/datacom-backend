@@ -12,4 +12,6 @@ public class ShippingAddress {
     private final String contact;
     private final String cellphone;
     private final Calendar deliveryDate;
+    private final String ciudad;
+    private final String departamento;
 }

@@ -31,14 +31,14 @@ public class DefaultBeanConfig {
 
     @Bean
     @ConditionalOnMissingBean
-    public SupplyOrderRepository supplyOrderRepository(){
+    public SupplyOrderRepository supplyOrderRepository() {
         alertFakeBean("SupplyOrderRepository");
         return supplyOrderRepository;
     }
 
     @Bean
     @ConditionalOnMissingBean
-    public ProjectRepository projectRepository(){
+    public ProjectRepository projectRepository() {
         alertFakeBean("ProjectRepository");
         return projectRepository;
     }
@@ -85,8 +85,51 @@ public class DefaultBeanConfig {
         }
 
         @Override
-        public void updateSupplyOrderApprover(String orderId, String approverId, boolean approved, Date approvalDate, String rejectionReason) {
+        public void updateSupplyOrderApprover(String orderId, String approverId, boolean approved, Date approvalDate,
+                String rejectionReason) {
             log.info("Usando SupplyOrderRepository.updateSupplyOrderApprover sin implementación");
+        }
+
+        @Override
+        public void updateSupplyOrder(SupplyOrder supplyOrder) {
+            log.info("Usando SupplyOrderRepository.updateSupplyOrder sin implementación");
+        }
+
+        @Override
+        public SupplyOrder findById(String orderId) {
+            log.info("Usando SupplyOrderRepository.findById sin implementación");
+            return null;
+        }
+
+        @Override
+        public void assignProcurement(String orderId, String assigneeUserId, Date assignedAt) {
+        }
+
+        @Override
+        public void rejectAssignment(String orderId, String assigneeUserId, String reason, Date rejectedAt) {
+        }
+
+        @Override
+        public void updateSupplier(String orderId, co.com.datacom.domain.models.supplyorder.SupplierInfo supplierInfo) {
+        }
+
+        @Override
+        public void markReceived(String orderId, Date receivedAt) {
+        }
+
+        @Override
+        public void saveSatisfactionReceipt(String orderId,
+                co.com.datacom.domain.models.supplyorder.SatisfactionReceipt receipt) {
+        }
+
+        @Override
+        public List<SupplyOrder> findByAssigneeUserId(String assigneeUserId) {
+            return List.of();
+        }
+
+        @Override
+        public List<SupplyOrder> findFullyApproved() {
+            return List.of();
         }
     };
 }

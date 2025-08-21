@@ -6,6 +6,7 @@ import co.com.datacom.domain.models.supplyplan.SupplyPlanItem;
 import co.com.datacom.domain.models.supplyplan.gateway.SupplyPlanRepository;
 import co.com.datacom.domain.models.supplyorder.gateway.SupplyOrderRepository;
 import co.com.datacom.domain.models.shared.exceptions.BusinessException;
+import co.com.datacom.domain.usecase.supplyorder.ManageSupplyOrderUseCase;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Nested;
@@ -28,7 +29,7 @@ import static org.mockito.ArgumentMatchers.anyString;
 import static org.mockito.Mockito.*;
 
 @ExtendWith(MockitoExtension.class)
-@DisplayName("CreateSupplyOrderUseCase Tests")
+@DisplayName("ManageSupplyOrderUseCase Tests")
 class CreateSupplyOrderUseCaseTest {
 
     @Mock
@@ -40,11 +41,12 @@ class CreateSupplyOrderUseCaseTest {
     @Mock
     private EmailGateway emailGateway;
 
-    private CreateSupplyOrderUseCase createSupplyOrderUseCase;
+    private ManageSupplyOrderUseCase createSupplyOrderUseCase;
 
     @BeforeEach
     void setUp() {
-        createSupplyOrderUseCase = new CreateSupplyOrderUseCase(supplyOrderRepository, supplyPlanRepository, emailGateway);
+        createSupplyOrderUseCase = new ManageSupplyOrderUseCase(supplyOrderRepository, supplyPlanRepository,
+                emailGateway);
     }
 
     @Nested
@@ -73,12 +75,13 @@ class CreateSupplyOrderUseCaseTest {
         void shouldCreateSupplyOrderWithMultiplePlanItems() {
             // Given
             SupplyOrder supplyOrder = SupplyOrderTestDataBuilder.createValidSupplyOrder()
-                .toBuilder()
-                .planItems(Arrays.asList(
-                    SupplyOrderTestDataBuilder.createPlanItem("1", "PLAN-ITEM-001", 60.0, new BigDecimal("1500000")),
-                    SupplyOrderTestDataBuilder.createPlanItem("2", "PLAN-ITEM-002", 40.0, new BigDecimal("1000000"))
-                ))
-                .build();
+                    .toBuilder()
+                    .planItems(Arrays.asList(
+                            SupplyOrderTestDataBuilder.createPlanItem("1", "PLAN-ITEM-001", 60.0,
+                                    new BigDecimal("1500000")),
+                            SupplyOrderTestDataBuilder.createPlanItem("2", "PLAN-ITEM-002", 40.0,
+                                    new BigDecimal("1000000"))))
+                    .build();
 
             SupplyPlanItem planItem1 = createValidPlanItem();
             SupplyPlanItem planItem2 = createValidPlanItem();
@@ -103,12 +106,14 @@ class CreateSupplyOrderUseCaseTest {
         void shouldThrowExceptionWhenPlanItemsPercentagesDontSumTo100() {
             // Given
             SupplyOrder supplyOrder = SupplyOrderTestDataBuilder.createValidSupplyOrder()
-                .toBuilder()
-                .planItems(Arrays.asList(
-                    SupplyOrderTestDataBuilder.createPlanItem("1", "PLAN-ITEM-001", 60.0, new BigDecimal("1500000")),
-                    SupplyOrderTestDataBuilder.createPlanItem("2", "PLAN-ITEM-002", 30.0, new BigDecimal("750000")) // Only 90% total
-                ))
-                .build();
+                    .toBuilder()
+                    .planItems(Arrays.asList(
+                            SupplyOrderTestDataBuilder.createPlanItem("1", "PLAN-ITEM-001", 60.0,
+                                    new BigDecimal("1500000")),
+                            SupplyOrderTestDataBuilder.createPlanItem("2", "PLAN-ITEM-002", 30.0,
+                                    new BigDecimal("750000")) // Only 90% total
+                    ))
+                    .build();
 
             // When & Then
             assertThrows(BusinessException.class, () -> createSupplyOrderUseCase.create(supplyOrder));
@@ -131,11 +136,10 @@ class CreateSupplyOrderUseCaseTest {
         void shouldHandleZeroAmountSupplyOrder() {
             // Given
             SupplyOrder zeroAmountOrder = SupplyOrderTestDataBuilder.createValidSupplyOrder()
-                .toBuilder()
-                .details(Collections.singletonList(
-                    SupplyOrderTestDataBuilder.createDetail("1", "Free Item", 1, "unidad", BigDecimal.ZERO)
-                ))
-                .build();
+                    .toBuilder()
+                    .details(Collections.singletonList(
+                            SupplyOrderTestDataBuilder.createDetail("1", "Free Item", 1, "unidad", BigDecimal.ZERO)))
+                    .build();
 
             SupplyPlanItem planItem = createValidPlanItem();
             when(supplyPlanRepository.findItemById("PLAN-ITEM-001")).thenReturn(Optional.of(planItem));
@@ -212,8 +216,10 @@ class CreateSupplyOrderUseCaseTest {
             SupplyOrder result = createSupplyOrderUseCase.setAllocatedAmountToPlanItems(order);
             // Then
             assertThat(result.getPlanItems()).hasSize(2);
-            assertThat(result.getPlanItems().get(0).getAllocatedAmount()).isEqualByComparingTo(new BigDecimal("600.00"));
-            assertThat(result.getPlanItems().get(1).getAllocatedAmount()).isEqualByComparingTo(new BigDecimal("400.00"));
+            assertThat(result.getPlanItems().get(0).getAllocatedAmount())
+                    .isEqualByComparingTo(new BigDecimal("600.00"));
+            assertThat(result.getPlanItems().get(1).getAllocatedAmount())
+                    .isEqualByComparingTo(new BigDecimal("400.00"));
         }
     }
 
@@ -221,21 +227,20 @@ class CreateSupplyOrderUseCaseTest {
     private SupplyPlanItem createValidPlanItem() {
         Calendar startDate = Calendar.getInstance();
         startDate.add(Calendar.DAY_OF_MONTH, -30);
-        
+
         Calendar endDate = Calendar.getInstance();
         endDate.add(Calendar.DAY_OF_MONTH, 30);
 
         return SupplyPlanItem.builder()
-            .id("PLAN-ITEM-001")
-            .planId("PLAN-001")
-            .name("Test Plan Item")
-            .description("Test Description")
-            .totalBudget(new BigDecimal("5000000"))
-            .usedBudget(BigDecimal.ZERO)
-            .startDate(startDate)
-            .endDate(endDate)
-            .active(true)
-            .build();
+                .id("PLAN-ITEM-001")
+                .planId("PLAN-001")
+                .name("Test Plan Item")
+                .description("Test Description")
+                .totalBudget(new BigDecimal("5000000"))
+                .usedBudget(BigDecimal.ZERO)
+                .startDate(startDate)
+                .endDate(endDate)
+                .active(true)
+                .build();
     }
 }
-

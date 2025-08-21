@@ -29,7 +29,7 @@ public class SupplyOrderCodeGenerator {
         long nextSequence = (lastSequence != null) ? lastSequence + 1 : 1;
         
         // Formatear el código: OCS-001-2025
-        return String.format("RQ-%03d-%d", nextSequence, currentYear);
+        return String.format("OCS-%03d-%d", nextSequence, currentYear);
     }
     
 }

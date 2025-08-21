@@ -16,7 +16,7 @@ public class SupplyOrderResponseDTO {
     private String code;
     private String subdireccion;
     private String description;
-    private String approvalLevel;          // ⭐ Código del enum 
+    private String approvalLevel; // ⭐ Código del enum
     private String approvalLevelDescription; // ⭐ Descripción del nivel
     private String notes;
     private String warranty;
@@ -27,4 +27,9 @@ public class SupplyOrderResponseDTO {
     private List<SupplyOrderDetailDTO> details;
     private List<SupplyOrderApproverDTO> approvers;
     private List<SupplyOrderPlanItemDTO> planItems;
-} 
+    // Campos de abastecimiento
+    private String procurementStatus;
+    private String procurementAssigneeUserId;
+    private SupplierInfoDTO supplier;
+    private SatisfactionReceiptDTO satisfactionReceipt;
+}

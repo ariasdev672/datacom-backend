@@ -9,10 +9,14 @@ import java.util.List;
 
 public interface SupplyOrderDataRepository extends JpaRepository<SupplyOrderData, String> {
     List<SupplyOrderData> findAll();
-    
+
     @Query("SELECT DISTINCT so FROM SupplyOrderData so JOIN so.approvers app WHERE app.userId = :approverUserId AND app.approvalDate IS NULL ")
     List<SupplyOrderData> findByApproverUserId(@Param("approverUserId") String approverUserId);
 
     @Query("SELECT CAST(SUBSTRING(so.code, 5, 3) AS LONG) FROM SupplyOrderData so WHERE so.code LIKE CONCAT('RQ-%-', :year) ORDER BY so.code DESC")
     List<Long> findLastSequenceByYear(@Param("year") int year);
+
+    // Órdenes completamente aprobadas: no existe aprobador sin decidir ni rechazado
+    @Query("SELECT so FROM SupplyOrderData so WHERE NOT EXISTS (SELECT 1 FROM SupplyOrderApproverData app WHERE app.supplyOrderData = so AND (app.approvalDate IS NULL OR app.approved = FALSE))")
+    List<SupplyOrderData> findFullyApproved();
 }

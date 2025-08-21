@@ -17,4 +17,5 @@ public class SupplyOrderPlanItemDTO {
     private String planItemId;
     private double percentage;
     private BigDecimal allocatedAmount;
-} 
+    private String planItemDescription;
+}

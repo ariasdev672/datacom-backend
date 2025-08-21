@@ -7,8 +7,8 @@ import lombok.NoArgsConstructor;
 
 @NoArgsConstructor(access = AccessLevel.PRIVATE)
 public class ShippingAddressDTOMapper {
-    public static ShippingAddress toEntity(ShippingAddressDTO dto){
-        if(dto == null){
+    public static ShippingAddress toEntity(ShippingAddressDTO dto) {
+        if (dto == null) {
             return null;
         }
         return ShippingAddress.builder()
@@ -16,11 +16,13 @@ public class ShippingAddressDTOMapper {
                 .address(dto.getAddress())
                 .deliveryDate(dto.getDeliveryDate())
                 .cellphone(dto.getCellphone())
+                .ciudad(dto.getCiudad())
+                .departamento(dto.getDepartamento())
                 .build();
     }
 
-    public static ShippingAddressDTO toDTO(ShippingAddress shippingAddress){
-        if(shippingAddress == null){
+    public static ShippingAddressDTO toDTO(ShippingAddress shippingAddress) {
+        if (shippingAddress == null) {
             return null;
         }
         return ShippingAddressDTO.builder()
@@ -28,6 +30,8 @@ public class ShippingAddressDTOMapper {
                 .address(shippingAddress.getAddress())
                 .deliveryDate(shippingAddress.getDeliveryDate())
                 .cellphone(shippingAddress.getCellphone())
+                .ciudad(shippingAddress.getCiudad())
+                .departamento(shippingAddress.getDepartamento())
                 .build();
     }
 }

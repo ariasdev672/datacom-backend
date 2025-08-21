@@ -5,6 +5,7 @@ import lombok.Data;
 
 import java.math.BigDecimal;
 import java.util.List;
+import java.util.Date;
 
 @Data
 @Builder(toBuilder = true)
@@ -13,7 +14,7 @@ public class SupplyOrder {
     private final String subdireccion;
     private final String code;
     private final String description;
-    private final ApprovalLevel approvalLevel;  // ⭐ CAMBIO PRINCIPAL
+    private final ApprovalLevel approvalLevel; // ⭐ CAMBIO PRINCIPAL
     private final String warranty;
     private final String ownerUserId;
     private final String notes;
@@ -21,38 +22,45 @@ public class SupplyOrder {
     private final List<SupplyOrderDetail> details;
     private final List<SupplyOrderApprover> approvers;
     private final List<SupplyOrderPlanItem> planItems;
-    
+    // Campos del flujo de abastecimiento (no afectan la aprobación)
+    private final ProcurementStatus procurementStatus;
+    private final String procurementAssigneeUserId;
+    private final Date procurementAssignmentDate;
+    private final SupplierInfo supplier;
+    private final SatisfactionReceipt satisfactionReceipt;
+
     /**
      * Obtiene la descripción del nivel de aprobación
      */
     public String getApprovalLevelDescription() {
         return approvalLevel != null ? approvalLevel.getDescription() : null;
     }
-    
+
     /**
-     * Verifica si los aprobadores asignados son correctos según el nivel de aprobación
+     * Verifica si los aprobadores asignados son correctos según el nivel de
+     * aprobación
      */
     public boolean hasCorrectApprovers() {
         if (approvalLevel == null || approvers == null) {
             return false;
         }
-        
+
         // Verificar que existe el aprobador para VoBo
         boolean hasVoBoApprover = approvers.stream()
                 .anyMatch(approver -> approver.getUserPosition().equals(approvalLevel.getVoBoRole()));
-                
+
         // Verificar que existe el aprobador para decisión
         boolean hasDecisionApprover = approvers.stream()
                 .anyMatch(approver -> approver.getUserPosition().equals(approvalLevel.getDecisionRole()));
-        
+
         // Verificar que todos los aprobadores tienen roles válidos para este nivel
         boolean allApproversHaveValidRoles = approvers.stream()
                 .allMatch(approver -> approver.getUserPosition().equals(approvalLevel.getVoBoRole()) ||
-                                     approver.getUserPosition().equals(approvalLevel.getDecisionRole()));
-                
+                        approver.getUserPosition().equals(approvalLevel.getDecisionRole()));
+
         return hasVoBoApprover && hasDecisionApprover && allApproversHaveValidRoles;
     }
-    
+
     /**
      * Calcula el total de la orden
      */
@@ -64,7 +72,7 @@ public class SupplyOrder {
                 .map(SupplyOrderDetail::total)
                 .reduce(BigDecimal.ZERO, BigDecimal::add);
     }
-    
+
     /**
      * Valida si el monto total está dentro del rango del nivel de aprobación
      */
@@ -94,7 +102,7 @@ public class SupplyOrder {
                 .map(SupplyOrderPlanItem::getAllocatedAmount)
                 .reduce(BigDecimal.ZERO, BigDecimal::add);
     }
-    
+
     public enum SupplyOrderState {
         ACTIVE,
         INACTIVE,

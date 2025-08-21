@@ -27,7 +27,10 @@ public class SupplyOrderResponseDTOMapper {
                 .code(supplyOrder.getCode())
                 .subdireccion(supplyOrder.getSubdireccion())
                 .description(supplyOrder.getDescription())
-                .approvalLevel(supplyOrder.getApprovalLevel() != null ? supplyOrder.getApprovalLevel().name() : null) // ⭐ Enum a String
+                .approvalLevel(supplyOrder.getApprovalLevel() != null ? supplyOrder.getApprovalLevel().name() : null) // ⭐
+                                                                                                                      // Enum
+                                                                                                                      // a
+                                                                                                                      // String
                 .approvalLevelDescription(supplyOrder.getApprovalLevelDescription()) // ⭐ Descripción del nivel
                 .notes(supplyOrder.getNotes())
                 .warranty(supplyOrder.getWarranty())
@@ -38,6 +41,11 @@ public class SupplyOrderResponseDTOMapper {
                 .details(SupplyOrderDetailDTOMapper.toDTOList(supplyOrder.getDetails()))
                 .approvers(SupplyOrderApproverDTOMapper.toDTOList(supplyOrder.getApprovers()))
                 .planItems(SupplyOrderPlanItemDTOMapper.toDTOList(supplyOrder.getPlanItems()))
+                .procurementStatus(
+                        supplyOrder.getProcurementStatus() != null ? supplyOrder.getProcurementStatus().name() : null)
+                .procurementAssigneeUserId(supplyOrder.getProcurementAssigneeUserId())
+                .supplier(SupplierInfoDTOMapper.toDTO(supplyOrder.getSupplier()))
+                .satisfactionReceipt(SatisfactionReceiptDTOMapper.toDTO(supplyOrder.getSatisfactionReceipt()))
                 .build();
     }
 
@@ -49,4 +57,4 @@ public class SupplyOrderResponseDTOMapper {
                 .map(SupplyOrderResponseDTOMapper::toDTO)
                 .collect(Collectors.toList());
     }
-} 
+}

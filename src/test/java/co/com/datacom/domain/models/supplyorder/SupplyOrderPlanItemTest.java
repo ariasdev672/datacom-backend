@@ -6,7 +6,6 @@ import org.junit.jupiter.api.Nested;
 
 import java.math.BigDecimal;
 
-import static org.junit.jupiter.api.Assertions.*;
 import static org.assertj.core.api.Assertions.assertThat;
 
 @DisplayName("SupplyOrderPlanItem Domain Model Tests")
@@ -111,4 +110,177 @@ class SupplyOrderPlanItemTest {
             assertThat(allocatedAmount).isEqualByComparingTo(BigDecimal.ZERO);
         }
     }
-} 
+
+    @Nested
+    @DisplayName("Plan Item Description Tests")
+    class PlanItemDescriptionTests {
+
+        @Test
+        @DisplayName("Should generate description correctly with valid plan and item names")
+        void shouldGenerateDescriptionCorrectlyWithValidNames() {
+            // Given
+            String planName = "Plan General";
+            String itemName = "Item Principal";
+
+            // When
+            String result = SupplyOrderPlanItem.generateDescription(planName, itemName);
+
+            // Then
+            assertThat(result).isEqualTo("Plan General_Item Principal");
+        }
+
+        @Test
+        @DisplayName("Should handle names with spaces correctly")
+        void shouldHandleNamesWithSpacesCorrectly() {
+            // Given
+            String planName = "  Plan de Compras  ";
+            String itemName = "  Item de Equipos  ";
+
+            // When
+            String result = SupplyOrderPlanItem.generateDescription(planName, itemName);
+
+            // Then
+            assertThat(result).isEqualTo("Plan de Compras_Item de Equipos");
+        }
+
+        @Test
+        @DisplayName("Should return null when plan name is null")
+        void shouldReturnNullWhenPlanNameIsNull() {
+            // Given
+            String planName = null;
+            String itemName = "Item Test";
+
+            // When
+            String result = SupplyOrderPlanItem.generateDescription(planName, itemName);
+
+            // Then
+            assertThat(result).isNull();
+        }
+
+        @Test
+        @DisplayName("Should return null when item name is null")
+        void shouldReturnNullWhenItemNameIsNull() {
+            // Given
+            String planName = "Plan Test";
+            String itemName = null;
+
+            // When
+            String result = SupplyOrderPlanItem.generateDescription(planName, itemName);
+
+            // Then
+            assertThat(result).isNull();
+        }
+
+        @Test
+        @DisplayName("Should return null when both names are null")
+        void shouldReturnNullWhenBothNamesAreNull() {
+            // When
+            String result = SupplyOrderPlanItem.generateDescription(null, null);
+
+            // Then
+            assertThat(result).isNull();
+        }
+
+        @Test
+        @DisplayName("Should validate description correctly when valid")
+        void shouldValidateDescriptionCorrectlyWhenValid() {
+            // Given
+            SupplyOrderPlanItem planItem = SupplyOrderPlanItem.builder()
+                    .id("1")
+                    .planItemId("PLAN-ITEM-001")
+                    .percentage(50.0)
+                    .allocatedAmount(new BigDecimal("1000000"))
+                    .planItemDescription("Plan Test_Item Test")
+                    .build();
+
+            // When
+            boolean result = planItem.hasValidDescription();
+
+            // Then
+            assertThat(result).isTrue();
+        }
+
+        @Test
+        @DisplayName("Should validate description as invalid when null")
+        void shouldValidateDescriptionAsInvalidWhenNull() {
+            // Given
+            SupplyOrderPlanItem planItem = SupplyOrderPlanItem.builder()
+                    .id("1")
+                    .planItemId("PLAN-ITEM-001")
+                    .percentage(50.0)
+                    .allocatedAmount(new BigDecimal("1000000"))
+                    .planItemDescription(null)
+                    .build();
+
+            // When
+            boolean result = planItem.hasValidDescription();
+
+            // Then
+            assertThat(result).isFalse();
+        }
+
+        @Test
+        @DisplayName("Should validate description as invalid when empty")
+        void shouldValidateDescriptionAsInvalidWhenEmpty() {
+            // Given
+            SupplyOrderPlanItem planItem = SupplyOrderPlanItem.builder()
+                    .id("1")
+                    .planItemId("PLAN-ITEM-001")
+                    .percentage(50.0)
+                    .allocatedAmount(new BigDecimal("1000000"))
+                    .planItemDescription("")
+                    .build();
+
+            // When
+            boolean result = planItem.hasValidDescription();
+
+            // Then
+            assertThat(result).isFalse();
+        }
+
+        @Test
+        @DisplayName("Should validate description as invalid when blank")
+        void shouldValidateDescriptionAsInvalidWhenBlank() {
+            // Given
+            SupplyOrderPlanItem planItem = SupplyOrderPlanItem.builder()
+                    .id("1")
+                    .planItemId("PLAN-ITEM-001")
+                    .percentage(50.0)
+                    .allocatedAmount(new BigDecimal("1000000"))
+                    .planItemDescription("   ")
+                    .build();
+
+            // When
+            boolean result = planItem.hasValidDescription();
+
+            // Then
+            assertThat(result).isFalse();
+        }
+
+        @Test
+        @DisplayName("Should create plan item with description successfully")
+        void shouldCreatePlanItemWithDescriptionSuccessfully() {
+            // Given
+            String description = "Plan de Equipos_Item de Computadoras";
+
+            // When
+            SupplyOrderPlanItem planItem = SupplyOrderPlanItem.builder()
+                    .id("1")
+                    .supplyOrderId("SO-001")
+                    .planItemId("PLAN-ITEM-001")
+                    .percentage(75.0)
+                    .allocatedAmount(new BigDecimal("3000000"))
+                    .planItemDescription(description)
+                    .build();
+
+            // Then
+            assertThat(planItem.getId()).isEqualTo("1");
+            assertThat(planItem.getSupplyOrderId()).isEqualTo("SO-001");
+            assertThat(planItem.getPlanItemId()).isEqualTo("PLAN-ITEM-001");
+            assertThat(planItem.getPercentage()).isEqualTo(75.0);
+            assertThat(planItem.getAllocatedAmount()).isEqualByComparingTo(new BigDecimal("3000000"));
+            assertThat(planItem.getPlanItemDescription()).isEqualTo(description);
+            assertThat(planItem.hasValidDescription()).isTrue();
+        }
+    }
+}

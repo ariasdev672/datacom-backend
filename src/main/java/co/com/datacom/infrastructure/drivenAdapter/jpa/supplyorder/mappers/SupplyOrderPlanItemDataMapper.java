@@ -18,6 +18,7 @@ public class SupplyOrderPlanItemDataMapper {
                 .planItemId(supplyOrderPlanItem.getPlanItemId())
                 .percentage(supplyOrderPlanItem.getPercentage())
                 .allocatedAmount(supplyOrderPlanItem.getAllocatedAmount())
+                .planItemDescription(supplyOrderPlanItem.getPlanItemDescription())
                 .build();
     }
 
@@ -32,6 +33,7 @@ public class SupplyOrderPlanItemDataMapper {
                 .planItemId(data.getPlanItemId())
                 .percentage(data.getPercentage())
                 .allocatedAmount(data.getAllocatedAmount())
+                .planItemDescription(data.getPlanItemDescription())
                 .build();
     }
-} 
+}

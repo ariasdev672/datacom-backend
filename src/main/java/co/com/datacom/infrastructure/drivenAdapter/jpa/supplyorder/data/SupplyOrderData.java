@@ -2,6 +2,7 @@ package co.com.datacom.infrastructure.drivenAdapter.jpa.supplyorder.data;
 
 import co.com.datacom.domain.models.supplyorder.ApprovalLevel;
 import co.com.datacom.infrastructure.drivenAdapter.jpa.common.AuditField;
+import co.com.datacom.domain.models.supplyorder.ProcurementStatus;
 import jakarta.persistence.*;
 import lombok.*;
 import lombok.experimental.SuperBuilder;
@@ -22,93 +23,117 @@ import java.util.List;
 public class SupplyOrderData extends AuditField implements Serializable {
     private static final long serialVersionUID = 1L;
 
-    @Column(name="code", unique=true, nullable = false, length=15)
+    @Column(name = "code", unique = true, nullable = false, length = 15)
     private String code;
 
-    @Column(name="description", nullable = false, length=150)
+    @Column(name = "description", nullable = false, length = 150)
     private String description;
 
-    @Column(name="subdireccion", nullable = false, length=100)
+    @Column(name = "subdireccion", nullable = false, length = 100)
     private String subdireccion;
 
     @Enumerated(EnumType.STRING)
-    @Column(name="approval_level", nullable = false, length=30)
-    private ApprovalLevel approvalLevel;  // ⭐ CAMBIO PRINCIPAL
+    @Column(name = "approval_level", nullable = false, length = 30)
+    private ApprovalLevel approvalLevel; // ⭐ CAMBIO PRINCIPAL
 
-    @Column(name="warranty", columnDefinition="TEXT")
+    @Column(name = "warranty", columnDefinition = "TEXT")
     private String warranty;
 
-    @Column(name="owner_user_id")
+    @Column(name = "owner_user_id")
     private String ownerUserId;
 
-    @Column(name="address", length=100)
+    @Column(name = "address", length = 100)
     private String address;
 
-    @Column(name="contact", length=100)
+    @Column(name = "contact", length = 100)
     private String contact;
 
-    @Column(name="cellphone", length=15)
+    @Column(name = "cellphone", length = 15)
     private String cellphone;
+
+    @Column(name = "ciudad", nullable = false, length = 50)
+    private String ciudad;
+
+    @Column(name = "departamento", nullable = false, length = 50)
+    private String departamento;
 
     @Temporal(TemporalType.TIMESTAMP)
     @Column(name = "delivery_date", nullable = false)
     private Calendar deliveryDate;
 
-    @Column(name="notes", columnDefinition="TEXT")
+    @Column(name = "notes", columnDefinition = "TEXT")
     private String notes;
 
-    @OneToMany(mappedBy = "supplyOrderData",fetch = FetchType.LAZY, cascade = CascadeType.ALL, orphanRemoval = true)
+    @OneToMany(mappedBy = "supplyOrderData", fetch = FetchType.LAZY, cascade = CascadeType.ALL, orphanRemoval = true)
     @Builder.Default
     private List<SupplyOrderDetailData> details = new ArrayList<>();
 
-    public void setDetails(List<SupplyOrderDetailData> details){
-        if(details == null){
+    public void setDetails(List<SupplyOrderDetailData> details) {
+        if (details == null) {
             this.details = new ArrayList<>();
-        }else {
+        } else {
             this.details.clear();
             details.forEach(this::addDetails);
         }
     }
 
-    private void addDetails(SupplyOrderDetailData detail){
+    private void addDetails(SupplyOrderDetailData detail) {
         this.details.add(detail);
         detail.setSupplyOrderData(this);
     }
 
-    @OneToMany(mappedBy = "supplyOrderData",fetch = FetchType.LAZY, cascade = CascadeType.ALL, orphanRemoval = true)
+    @OneToMany(mappedBy = "supplyOrderData", fetch = FetchType.LAZY, cascade = CascadeType.ALL, orphanRemoval = true)
     @Builder.Default
     private List<SupplyOrderApproverData> approvers = new ArrayList<>();
 
-    public void setApprovers(List<SupplyOrderApproverData> approvers){
-        if(approvers == null){
+    public void setApprovers(List<SupplyOrderApproverData> approvers) {
+        if (approvers == null) {
             this.approvers = new ArrayList<>();
-        }else {
+        } else {
             this.approvers.clear();
             approvers.forEach(this::addApprovers);
         }
     }
 
-    private void addApprovers(SupplyOrderApproverData approverData){
+    private void addApprovers(SupplyOrderApproverData approverData) {
         this.approvers.add(approverData);
         approverData.setSupplyOrderData(this);
     }
 
-    @OneToMany(mappedBy = "supplyOrderData",fetch = FetchType.LAZY, cascade = CascadeType.ALL, orphanRemoval = true)
+    @OneToMany(mappedBy = "supplyOrderData", fetch = FetchType.LAZY, cascade = CascadeType.ALL, orphanRemoval = true)
     @Builder.Default
     private List<SupplyOrderPlanItemData> planItems = new ArrayList<>();
 
-    public void setPlanItems(List<SupplyOrderPlanItemData> planItems){
-        if(planItems == null){
+    public void setPlanItems(List<SupplyOrderPlanItemData> planItems) {
+        if (planItems == null) {
             this.planItems = new ArrayList<>();
-        }else {
+        } else {
             this.planItems.clear();
             planItems.forEach(this::addPlanItem);
         }
     }
 
-    private void addPlanItem(SupplyOrderPlanItemData planItemData){
+    private void addPlanItem(SupplyOrderPlanItemData planItemData) {
         this.planItems.add(planItemData);
         planItemData.setSupplyOrderData(this);
     }
+
+    // ====== Campos para proceso de abastecimiento
+    @Enumerated(EnumType.STRING)
+    @Column(name = "proc_status", length = 20)
+    private ProcurementStatus procurementStatus;
+
+    @Column(name = "proc_assignee_user_id")
+    private String procurementAssigneeUserId;
+
+    @Temporal(TemporalType.TIMESTAMP)
+    @Column(name = "proc_assignment_date")
+    private Calendar procurementAssignmentDate;
+
+    @Embedded
+    private SupplierData supplier;
+
+    @Embedded
+    private SatisfactionReceiptData satisfactionReceipt;
 
 }
