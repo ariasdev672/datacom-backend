@@ -43,7 +43,7 @@ public class O365Email implements EmailGateway {
                         .buildClient();
 
         Message message = new Message();
-        message.subject = "Solicitud de Abastecimiento para su aprobación";
+        message.subject = subject;
         ItemBody body = new ItemBody();
         body.contentType = BodyType.HTML;
 

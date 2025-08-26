@@ -55,6 +55,20 @@ public class SupplyOrderController {
     private final GetFullyApprovedSupplyOrdersUseCase getFullyApprovedSupplyOrdersUseCase;
     private final SupplyOrderExcelExportService supplyOrderExcelExportService;
 
+    @PostMapping(value = "/", produces = MediaType.APPLICATION_JSON_VALUE, consumes = MediaType.APPLICATION_JSON_VALUE)
+    public ResponseEntity<Response<String>> createSupplyOrder(
+            @Valid @RequestBody SupplyOrderRequest request) {
+        log.info("Solicitud recibida: {}", request.getId());
+        manageSupplyOrderUseCase.manage(SupplyOrderRequestMapper.toEntity(request));
+        return ResponseEntity.ok(
+                Response.<String>builder()
+                        .timeStamp(LocalDateTime.now())
+                        .message("Solicitud procesada con éxito!")
+                        .status(HttpStatus.OK)
+                        .statusCode(HttpStatus.OK.value())
+                        .build());
+    }
+
     @PutMapping(value = "/{id}", produces = MediaType.APPLICATION_JSON_VALUE, consumes = MediaType.APPLICATION_JSON_VALUE)
     public ResponseEntity<Response<String>> manageSupplyOrder(
             @Valid @RequestBody SupplyOrderRequest request,

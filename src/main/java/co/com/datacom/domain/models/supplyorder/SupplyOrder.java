@@ -15,9 +15,13 @@ public class SupplyOrder {
     private final String code;
     private final String description;
     private final ApprovalLevel approvalLevel; // ⭐ CAMBIO PRINCIPAL
+    private final BigDecimal availableBudget;
     private final String warranty;
     private final String ownerUserId;
     private final String notes;
+    private final SupplyOrderState state;
+    private final String stateReason;
+    private final Date stateDate;
     private final ShippingAddress shippingAddress;
     private final List<SupplyOrderDetail> details;
     private final List<SupplyOrderApprover> approvers;
@@ -28,6 +32,23 @@ public class SupplyOrder {
     private final Date procurementAssignmentDate;
     private final SupplierInfo supplier;
     private final SatisfactionReceipt satisfactionReceipt;
+
+    /**
+     * Verifica si el usuario puede cancelar la orden
+     */
+
+    public boolean canBeCancelledByUser(String userId) {
+        return ownerUserId.equals(userId);
+    }
+
+    /**
+     * Verifica si la orden puede ser cancelada según su estado
+     */
+
+    public boolean canBeCancelledByState(SupplyOrderState state) {
+        return (state == SupplyOrderState.PENDING_AUTHORIZATION ||
+                state == SupplyOrderState.REJECTED || state == SupplyOrderState.PENDING_SUPPLY);
+    }
 
     /**
      * Obtiene la descripción del nivel de aprobación
@@ -104,15 +125,19 @@ public class SupplyOrder {
     }
 
     public enum SupplyOrderState {
-        ACTIVE,
-        INACTIVE,
-        REJECTED;
+        PENDING_AUTHORIZATION,
+        CANCELED,
+        REJECTED,
+        PENDING_SUPPLY,
+        STOCKED;
 
         public String getSupplyOrderStatus() {
             return switch (this) {
-                case ACTIVE -> "Activo";
-                case INACTIVE -> "Inactivo";
-                case REJECTED -> "Rechazado";
+                case PENDING_AUTHORIZATION -> "Pendiente de autorización";
+                case CANCELED -> "Cancelada";
+                case REJECTED -> "Rechazada";
+                case PENDING_SUPPLY -> "Pendiente de abastecimiento";
+                case STOCKED -> "Abastecida";
             };
         }
     }

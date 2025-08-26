@@ -21,6 +21,8 @@ public class SupplyOrderDataMapper {
                 SupplyOrderData supplyOrderData = SupplyOrderData.builder()
                                 .id(supplyOrder.getId())
                                 .code(supplyOrder.getCode())
+                                .state(supplyOrder.getState())
+                                .availableBudget(supplyOrder.getAvailableBudget())
                                 .subdireccion(supplyOrder.getSubdireccion())
                                 .approvalLevel(supplyOrder.getApprovalLevel()) // ⭐ Usar enum directamente
                                 .description(supplyOrder.getDescription())
@@ -77,6 +79,8 @@ public class SupplyOrderDataMapper {
                                 .code(supplyOrderData.getCode())
                                 .subdireccion(supplyOrderData.getSubdireccion())
                                 .approvalLevel(supplyOrderData.getApprovalLevel()) // ⭐ Usar enum directamente
+                                .state(supplyOrderData.getState())
+                                .availableBudget(supplyOrderData.getAvailableBudget())
                                 .description(supplyOrderData.getDescription())
                                 .warranty(supplyOrderData.getWarranty())
                                 .ownerUserId(supplyOrderData.getOwnerUserId())

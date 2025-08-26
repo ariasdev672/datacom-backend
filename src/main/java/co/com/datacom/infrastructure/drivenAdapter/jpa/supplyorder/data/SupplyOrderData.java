@@ -1,6 +1,7 @@
 package co.com.datacom.infrastructure.drivenAdapter.jpa.supplyorder.data;
 
 import co.com.datacom.domain.models.supplyorder.ApprovalLevel;
+import co.com.datacom.domain.models.supplyorder.SupplyOrder;
 import co.com.datacom.infrastructure.drivenAdapter.jpa.common.AuditField;
 import co.com.datacom.domain.models.supplyorder.ProcurementStatus;
 import jakarta.persistence.*;
@@ -8,6 +9,7 @@ import lombok.*;
 import lombok.experimental.SuperBuilder;
 
 import java.io.Serializable;
+import java.math.BigDecimal;
 import java.util.ArrayList;
 import java.util.Calendar;
 import java.util.List;
@@ -32,9 +34,16 @@ public class SupplyOrderData extends AuditField implements Serializable {
     @Column(name = "subdireccion", nullable = false, length = 100)
     private String subdireccion;
 
+    @Column(name="available_budget", columnDefinition="Decimal(10,2) default '0.00'")
+    private BigDecimal availableBudget;
+
     @Enumerated(EnumType.STRING)
     @Column(name = "approval_level", nullable = false, length = 30)
     private ApprovalLevel approvalLevel; // ⭐ CAMBIO PRINCIPAL
+
+    @Enumerated(EnumType.STRING)
+    @Column(name = "state", nullable = false, length = 30)
+    private SupplyOrder.SupplyOrderState state;
 
     @Column(name = "warranty", columnDefinition = "TEXT")
     private String warranty;

@@ -24,21 +24,10 @@ public class SupplyPlanItem {
     private final boolean active;
 
     /**
-     * Calcula el presupuesto disponible
+     * Calcula el presupuesto disponible al restar del total el usado y el reservado
      */
     public BigDecimal getAvailableBudget() {
         return totalBudget.subtract(usedBudget);
-    }
-
-    /**
-     * Calcula el porcentaje de utilización del presupuesto
-     */
-    public BigDecimal getUtilizationPercentage() {
-        if (totalBudget.compareTo(BigDecimal.ZERO) == 0) {
-            return BigDecimal.ZERO;
-        }
-        return usedBudget.multiply(BigDecimal.valueOf(100))
-                .divide(totalBudget, 2, BigDecimal.ROUND_HALF_UP);
     }
 
     /**
@@ -50,28 +39,6 @@ public class SupplyPlanItem {
         }
         return getAvailableBudget().compareTo(amount) >= 0;
     }
-
-    /**
-     * Verifica si la fecha está dentro del período válido
-     */
-    public boolean isDateInValidPeriod(LocalDate date) {
-        if (!active) {
-            return false;
-        }
-        
-        Calendar start = startDate;
-        Calendar end = endDate;
-        
-        if (start == null || end == null) {
-            return false;
-        }
-        
-        Calendar targetDate = Calendar.getInstance();
-        targetDate.set(date.getYear(), date.getMonthValue() - 1, date.getDayOfMonth());
-        
-        return !targetDate.before(start) && !targetDate.after(end);
-    }
-
     /**
      * Verifica si la fecha está dentro del período válido (usando Calendar)
      */

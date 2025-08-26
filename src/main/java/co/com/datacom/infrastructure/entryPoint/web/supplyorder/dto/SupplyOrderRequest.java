@@ -5,6 +5,7 @@ import lombok.Builder;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 
+import java.math.BigDecimal;
 import java.util.List;
 
 @Data
@@ -15,6 +16,7 @@ public class SupplyOrderRequest {
     private String id;
     private String subdireccion;
     private String description;
+    private BigDecimal availableBudget;
     private String approvalLevel;  // ⭐ CAMBIO: String que será convertido a enum
     private String notes;
     private String warranty;

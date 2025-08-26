@@ -31,14 +31,18 @@ public class ManageSupplyOrderUseCase {
     private final EmailGateway emailGateway;
     private final String approvalUrlTemplate;
 
+    private final ValidateBudgetUseCase validateBudgetUseCase;
+
     public ManageSupplyOrderUseCase(
             SupplyOrderRepository repository,
             SupplyPlanRepository supplyPlanRepository,
-            EmailGateway emailGateway) {
+            EmailGateway emailGateway,
+            ValidateBudgetUseCase validateBudgetUseCase) {
         this.repository = repository;
         this.supplyPlanRepository = supplyPlanRepository;
         this.emailGateway = emailGateway;
         this.approvalUrlTemplate = "";
+        this.validateBudgetUseCase = validateBudgetUseCase;
     }
 
     /**
@@ -100,46 +104,40 @@ public class ManageSupplyOrderUseCase {
     /**
      * Lógica privada para actualizar una SupplyOrder existente
      */
+
     private void updateSupplyOrder(SupplyOrder supplyOrder) {
         log.info("Iniciando actualización de SupplyOrder: {}", supplyOrder.getId());
 
         // 1. Obtener orden existente (sabemos que existe por isNewSupplyOrder)
         SupplyOrder existingOrder = repository.findById(supplyOrder.getId());
 
-        // 2. Validar que puede actualizarse
-        validateOrderCanBeUpdated(existingOrder);
+        // 2. Crear orden con allocatedAmount calculados ANTES de comparar diferencias
+        SupplyOrder updated = SupplyOrderFactory.create(supplyOrder);
+        updated = setAllocatedAmountToPlanItems(supplyOrder);
+        validateOrder(updated);
 
-        // 3. Crear orden con allocatedAmount calculados ANTES de comparar diferencias
-        SupplyOrder updatedOrderWithAmounts = SupplyOrderFactory.create(supplyOrder);
-        updatedOrderWithAmounts = setAllocatedAmountToPlanItems(updatedOrderWithAmounts);
-
-        // 4. Manejar diferencias en planItems (ahora con allocatedAmount calculados)
-        PlanItemDifferences differences = calculatePlanItemDifferences(
-                existingOrder.getPlanItems(),
-                updatedOrderWithAmounts.getPlanItems());
-
-        // 5. Procesar cambios de presupuesto para cada tipo de diferencia
-        processPlanItemChanges(differences);
-
-        // 6. Validar orden (sin actualizar presupuestos ya que ya se procesaron)
-        validateOrderWithoutBudgetUpdate(updatedOrderWithAmounts);
-
-        // 7. Manejar aprobadores conservando aprobaciones existentes
+        // 3. Manejar aprobadores conservando aprobaciones existentes
         List<SupplyOrderApprover> mergedApprovers = mergeApprovers(
                 existingOrder.getApprovers(),
-                updatedOrderWithAmounts.getApprovers());
-        updatedOrderWithAmounts = updatedOrderWithAmounts.toBuilder().approvers(mergedApprovers).build();
+                updated.getApprovers());
+        updated = updated.toBuilder().approvers(mergedApprovers).build();
 
-        // 8. Guardar orden actualizada
-        repository.updateSupplyOrder(updatedOrderWithAmounts);
+        updated = updated.toBuilder()
+                .state(existingOrder.getState())
+                .build();
+
+        // 4. Guardar orden actualizada
+        repository.updateSupplyOrder(updated);
         log.info("SupplyOrder actualizada exitosamente: {}", supplyOrder.getId());
 
         // 9. Enviar correo solo a aprobadores nuevos
-        sendMessageToNewApprovers(updatedOrderWithAmounts, existingOrder);
+        sendMessageToNewApprovers(updated, existingOrder);
         log.info("Email enviado a nuevos aprobadores");
     }
 
-    // Cambio de private a protected para permitir pruebas unitarias
+    /*
+    * Actualiza la lista de planItems asignando el allocatedAmount (Monto asignado) basado en el porcentaje y el total de la orden
+    * */
     protected SupplyOrder setAllocatedAmountToPlanItems(SupplyOrder order) {
         BigDecimal orderTotal = SupplyOrderOperation.calculateOrderTotal().apply(order);
         List<SupplyOrderPlanItem> updatedPlanItems = new ArrayList<>();
@@ -153,29 +151,16 @@ public class ManageSupplyOrderUseCase {
     private void validateOrder(SupplyOrder order) {
         List<SupplyOrderPlanItem> planItems = order.getPlanItems();
         BigDecimal orderTotal = SupplyOrderOperation.calculateOrderTotal().apply(order);
-        if (!isPlanItemsPercentValid(planItems)) {
-            log.info("La suma de los porcentajes de los items del plan debe ser exactamente 100%. Orden: {}",
-                    order.getId());
-            throw BusinessException.Type.INVALID_AMOUNT_OR_DELIVERY_DATE.build();
-        }
-        boolean isPlanItemValid = planItems.stream().anyMatch(planItem -> {
-            try {
-                return isValidPlanItem(planItem, orderTotal, order.getShippingAddress().getDeliveryDate());
-            } catch (ParseException e) {
-                e.printStackTrace();
-                return false;
-            }
-        });
-        if (!isPlanItemValid) {
-            throw BusinessException.Type.INVALID_AMOUNT_OR_DELIVERY_DATE.build();
-        }
-        updatePlanItemBudgets(order);
+        Calendar deliveryDate = order.getShippingAddress().getDeliveryDate();
+        validateBudgetUseCase.validate(orderTotal, planItems, deliveryDate);
+        //updatePlanItemBudgets(order);
         log.info("Orden validada correctamente!.");
     }
 
     /**
      * Valida una orden sin actualizar los presupuestos (para actualizaciones)
      */
+    /*
     private void validateOrderWithoutBudgetUpdate(SupplyOrder order) {
         List<SupplyOrderPlanItem> planItems = order.getPlanItems();
         BigDecimal orderTotal = SupplyOrderOperation.calculateOrderTotal().apply(order);
@@ -199,41 +184,7 @@ public class ManageSupplyOrderUseCase {
         // processPlanItemChanges
         log.info("Orden validada correctamente (sin actualización de presupuestos)!.");
     }
-
-    private boolean isValidPlanItem(SupplyOrderPlanItem supplyOrderPlanItem, BigDecimal orderTotal,
-            Calendar deliveryDate) throws ParseException {
-
-        Optional<SupplyPlanItem> planItemOpt = supplyPlanRepository.findItemById(supplyOrderPlanItem.getPlanItemId());
-
-        if (planItemOpt.isEmpty()) {
-            log.warn("El item del plan {} no existe.", supplyOrderPlanItem.getPlanItemId());
-            return false;
-        }
-        SupplyPlanItem planItem = planItemOpt.get();
-        BigDecimal planItemAmount = planItem.getTotalBudget();
-        BigDecimal amount = orderTotal.multiply(BigDecimal.valueOf(supplyOrderPlanItem.getPercentage()))
-                .divide(BigDecimal.valueOf(100), 2, RoundingMode.HALF_UP);
-
-        if (amount.compareTo(planItemAmount) > 0) {
-            log.warn("Fondos insuficientes en el item del plan {} para cubrir el costo de la orden.",
-                    planItem.getName());
-            return false;
-        }
-
-        if (!planItem.isDateInValidPeriod(deliveryDate)) {
-            log.warn("El item del plan {} no está disponible en la fecha de entrega de la orden.", planItem.getName());
-            return false;
-        }
-
-        return true;
-    }
-
-    private boolean isPlanItemsPercentValid(List<SupplyOrderPlanItem> planItems) {
-        double totalPercent = planItems.stream().map(planItem -> planItem.getPercentage())
-                .reduce(0.0, (acumulador, porcentaje) -> acumulador + porcentaje);
-        return totalPercent == 100;
-    }
-
+    */
     private void updatePlanItemBudgets(SupplyOrder order) {
         List<SupplyOrderPlanItem> planItems = order.getPlanItems();
         BigDecimal orderTotal = SupplyOrderOperation.calculateOrderTotal().apply(order);
@@ -302,7 +253,6 @@ public class ManageSupplyOrderUseCase {
                 if (oldItem.getPercentage() != newItem.getPercentage()) {
                     hasChanges = true;
                 }
-
                 // Verificar cambios en monto asignado (con validación null)
                 BigDecimal oldAmount = oldItem.getAllocatedAmount();
                 BigDecimal newAmount = newItem.getAllocatedAmount();
@@ -311,7 +261,6 @@ public class ManageSupplyOrderUseCase {
                         (oldAmount != null && newAmount != null && oldAmount.compareTo(newAmount) != 0)) {
                     hasChanges = true;
                 }
-
                 if (hasChanges) {
                     // Calcular diferencia manejando valores null
                     BigDecimal amountDifference;
@@ -324,12 +273,10 @@ public class ManageSupplyOrderUseCase {
                     } else {
                         amountDifference = newAmount.subtract(oldAmount);
                     }
-
                     modifiedItems.add(new PlanItemChange(oldItem, newItem, amountDifference));
                 }
             }
         }
-
         return new PlanItemDifferences(removedItems, addedItems, modifiedItems);
     }
 
@@ -337,9 +284,6 @@ public class ManageSupplyOrderUseCase {
      * Procesa todos los cambios de planItems de manera unificada
      */
     private void processPlanItemChanges(PlanItemDifferences differences) {
-        // 1. Devolver presupuesto de items removidos
-        returnBudgetForRemovedItems(differences.getRemovedItems());
-
         // 2. Aplicar diferencias de items modificados
         applyModifiedItemsChanges(differences.getModifiedItems());
 
@@ -486,27 +430,7 @@ public class ManageSupplyOrderUseCase {
         }
     }
 
-    /**
-     * Valida que la orden existente puede ser actualizada
-     */
-    private void validateOrderCanBeUpdated(SupplyOrder existingOrder) {
-        // Verificar que la orden no esté completamente aprobada
-        boolean allApproved = existingOrder.getApprovers().stream()
-                .allMatch(approver -> approver.getApprovalDate() != null && approver.isApproved());
 
-        if (allApproved) {
-            log.error("La orden {} ya está completamente aprobada y no puede ser actualizada", existingOrder.getId());
-            throw BusinessException.Type.INVALID_AMOUNT_OR_DELIVERY_DATE.build();
-        }
-
-        // Verificar que no hay rechazos definitivos
-        boolean hasRejection = existingOrder.getApprovers().stream()
-                .anyMatch(approver -> approver.getApprovalDate() != null && !approver.isApproved());
-
-        if (hasRejection) {
-            log.info("La orden {} puede actualizarse porque tiene rechazos pendientes", existingOrder.getId());
-        }
-    }
 
     // ==================== CLASES DE APOYO ====================
 

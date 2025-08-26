@@ -3,26 +3,14 @@ package co.com.datacom.config;
 import co.com.datacom.domain.models.gateway.EmailGateway;
 import co.com.datacom.domain.models.supplyplan.gateway.SupplyPlanRepository;
 import co.com.datacom.domain.models.supplyorder.gateway.SupplyOrderRepository;
+import co.com.datacom.domain.models.terceros.gateway.TerceroDomainGateway;
 import co.com.datacom.domain.models.user.gateway.UserRepository;
 import co.com.datacom.domain.usecase.project.SearchProjectUseCase;
-import co.com.datacom.domain.usecase.supplyorder.ApproveSupplyOrderUseCase;
-import co.com.datacom.domain.usecase.supplyorder.AssignSupplyOrderUseCase;
-import co.com.datacom.domain.usecase.supplyorder.ManageSupplyOrderUseCase;
-import co.com.datacom.domain.usecase.supplyorder.GetApprovalLevelsUseCase;
-import co.com.datacom.domain.usecase.supplyorder.GetSupplyOrdersByOwnerUseCase;
-import co.com.datacom.domain.usecase.supplyorder.GetSupplyOrdersForApprovalUseCase;
-import co.com.datacom.domain.usecase.supplyorder.GetUserApproversUseCase;
-import co.com.datacom.domain.usecase.supplyorder.RejectSupplyOrderUseCase;
-import co.com.datacom.domain.usecase.supplyorder.RejectAssignedSupplyOrderUseCase;
-import co.com.datacom.domain.usecase.supplyorder.UpdateSupplierForSupplyOrderUseCase;
-import co.com.datacom.domain.usecase.supplyorder.MarkOrderReceivedUseCase;
-import co.com.datacom.domain.usecase.supplyorder.RecordSatisfactionReceiptUseCase;
-import co.com.datacom.domain.usecase.supplyorder.UpdateSupplyOrderUseCase;
-import co.com.datacom.domain.usecase.supplyorder.GetSupplyOrderByIdUseCase;
-import co.com.datacom.domain.usecase.supplyorder.GetFullyApprovedSupplyOrdersUseCase;
+import co.com.datacom.domain.usecase.supplyorder.*;
 import co.com.datacom.domain.usecase.supplyplan.*;
 import co.com.datacom.domain.usecase.user.GetAllUsersUseCase;
 import co.com.datacom.infrastructure.drivenAdapter.jpa.users.UserApproverDataRepository;
+import co.com.datacom.repository.UsuarioRepository;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 
@@ -34,10 +22,10 @@ public class UseCaseConfig {
             SupplyOrderRepository supplyOrderRepository,
             SupplyPlanRepository supplyPlanRepository,
             EmailGateway emailGateway,
-            org.springframework.core.env.Environment env) {
+            org.springframework.core.env.Environment env, ValidateBudgetUseCase validateBudgetUseCase) {
         String approvalUrlTemplate = env.getProperty("datacom.approval-url-template", "");
         return new ManageSupplyOrderUseCase(supplyOrderRepository, supplyPlanRepository, emailGateway,
-                approvalUrlTemplate);
+                approvalUrlTemplate, validateBudgetUseCase);
     }
 
     // Alias para mantener compatibilidad con tests existentes
@@ -46,10 +34,10 @@ public class UseCaseConfig {
             SupplyOrderRepository supplyOrderRepository,
             SupplyPlanRepository supplyPlanRepository,
             EmailGateway emailGateway,
-            org.springframework.core.env.Environment env) {
+            org.springframework.core.env.Environment env, ValidateBudgetUseCase validateBudgetUseCase) {
         String approvalUrlTemplate = env.getProperty("datacom.approval-url-template", "");
         return new ManageSupplyOrderUseCase(supplyOrderRepository, supplyPlanRepository, emailGateway,
-                approvalUrlTemplate);
+                approvalUrlTemplate, validateBudgetUseCase);
     }
 
     @Bean
@@ -84,8 +72,11 @@ public class UseCaseConfig {
 
     @Bean
     public RejectSupplyOrderUseCase rejectSupplyOrderUseCase(
-            SupplyOrderRepository supplyOrderRepository) {
-        return new RejectSupplyOrderUseCase(supplyOrderRepository);
+            SupplyOrderRepository supplyOrderRepository,
+            UsuarioRepository usuarioRepository,
+            TerceroDomainGateway terceroDomainGateway,
+            EmailGateway emailGateway) {
+        return new RejectSupplyOrderUseCase(supplyOrderRepository, usuarioRepository, terceroDomainGateway, emailGateway);
     }
 
     @Bean
@@ -184,6 +175,16 @@ public class UseCaseConfig {
     public RecordSatisfactionReceiptUseCase recordSatisfactionReceiptUseCase(
             SupplyOrderRepository supplyOrderRepository) {
         return new RecordSatisfactionReceiptUseCase(supplyOrderRepository);
+    }
+
+    @Bean
+    public ValidateBudgetUseCase validateBudgetUseCase(SupplyPlanRepository supplyPlanRepository) {
+        return new ValidateBudgetUseCase(supplyPlanRepository);
+    }
+
+    @Bean
+    public CancelSupplyOrderUseCase cancelSupplyOrderUseCase(SupplyOrderRepository supplyOrderRepository) {
+        return new CancelSupplyOrderUseCase(supplyOrderRepository);
     }
 
 }

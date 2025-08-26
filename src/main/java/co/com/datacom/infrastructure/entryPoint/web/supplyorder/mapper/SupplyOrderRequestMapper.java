@@ -16,6 +16,7 @@ public class SupplyOrderRequestMapper {
                 .id(request.getId())
                 .subdireccion(request.getSubdireccion())
                 .description(request.getDescription())
+                .availableBudget(request.getAvailableBudget())
                 .approvalLevel(parseApprovalLevel(request.getApprovalLevel())) // ⭐ Convertir String a enum
                 .warranty(request.getWarranty())
                 .ownerUserId(request.getOwnerUserId())

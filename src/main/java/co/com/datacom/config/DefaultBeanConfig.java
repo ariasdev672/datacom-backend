@@ -9,6 +9,7 @@ import lombok.extern.java.Log;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnMissingBean;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
+import org.springframework.context.annotation.Profile;
 
 import java.util.Date;
 import java.util.List;
@@ -31,6 +32,7 @@ public class DefaultBeanConfig {
 
     @Bean
     @ConditionalOnMissingBean
+    @Profile("fake")
     public SupplyOrderRepository supplyOrderRepository() {
         alertFakeBean("SupplyOrderRepository");
         return supplyOrderRepository;
@@ -69,6 +71,11 @@ public class DefaultBeanConfig {
     };
 
     private final SupplyOrderRepository supplyOrderRepository = new SupplyOrderRepository() {
+        @Override
+        public void cancelSupplyOrder(String orderId, String owner) {
+            log.info("Usando SupplyOrderRepository.cancelSupplyOrder sin implementación");
+        }
+
         @Override
         public void createSupplyOrder(SupplyOrder supplyOrder) {
             log.info("Usando SupplyOrderRepository.createSupplyOrder sin implementación");

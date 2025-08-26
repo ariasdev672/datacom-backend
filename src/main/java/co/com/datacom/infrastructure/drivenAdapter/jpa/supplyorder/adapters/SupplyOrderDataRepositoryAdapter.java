@@ -78,7 +78,7 @@ public class SupplyOrderDataRepositoryAdapter implements SupplyOrderRepository {
 
         // Buscar el aprobador específico
         Optional<SupplyOrderApproverData> approverOpt = supplyOrder.getApprovers().stream()
-                .filter(approver -> approver.getId().equals(approverId))
+                .filter(approver -> approver.getUserId().equals(approverId))
                 .findFirst();
 
         if (approverOpt.isEmpty()) {
@@ -88,15 +88,23 @@ public class SupplyOrderDataRepositoryAdapter implements SupplyOrderRepository {
 
         SupplyOrderApproverData approver = approverOpt.get();
 
-        // Validar que el aprobador no haya tomado una decisión previa
-        if (approver.getApprovalDate() != null) {
-            throw new IllegalStateException("El aprobador ya ha tomado una decisión sobre esta solicitud");
-        }
-
         // Actualizar los campos del aprobador
         approver.setApproved(approved);
         approver.setApprovalDate(approvalDate);
         approver.setRejectionReason(rejectionReason);
+
+        // Actualizar estado global de la orden según decisión
+        if (!approved) {
+            // Rechazada
+            supplyOrder.setState(SupplyOrder.SupplyOrderState.REJECTED);
+        } else {
+            // Aprobada por este usuario: verificar si todos aprobaron
+            boolean allApproved = supplyOrder.getApprovers().stream()
+                    .allMatch(a -> a.getApprovalDate() != null && a.isApproved());
+            if (allApproved) {
+                supplyOrder.setState(SupplyOrder.SupplyOrderState.PENDING_SUPPLY);
+            }
+        }
 
         // Guardar los cambios
         repository.save(supplyOrder);
@@ -270,6 +278,20 @@ public class SupplyOrderDataRepositoryAdapter implements SupplyOrderRepository {
         return repository.findFullyApproved().stream()
                 .map(SupplyOrderDataMapper::toEntity)
                 .collect(Collectors.toList());
+    }
+
+    @Override
+    public void cancelSupplyOrder(String orderId, String owner) {
+        Optional<SupplyOrderData> supplyOrderOpt = repository.findById(orderId);
+        if (supplyOrderOpt.isEmpty()) {
+            throw new IllegalArgumentException("Supply order no encontrada con ID: " + orderId);
+        }
+        SupplyOrderData order = supplyOrderOpt.get();
+        if (order.getOwnerUserId() == null || !order.getOwnerUserId().equals(owner)) {
+            throw new IllegalStateException("Solo el propietario puede cancelar la orden");
+        }
+        order.setState(SupplyOrder.SupplyOrderState.CANCELED);
+        repository.save(order);
     }
 
     private SupplyOrderData createSupplyOrderData(SupplyOrder supplyOrder) {

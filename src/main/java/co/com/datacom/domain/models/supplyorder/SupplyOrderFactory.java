@@ -11,7 +11,7 @@ public class SupplyOrderFactory {
         if(checkRequiredField(supplyOrder)){
             throw BusinessException.Type.INVALID_SOLICITUD_INITIAL_DATA.build();
         }
-        return supplyOrder;
+        return supplyOrder.toBuilder().state(SupplyOrder.SupplyOrderState.PENDING_AUTHORIZATION).build();
     }
 
     protected static boolean checkRequiredField(SupplyOrder supplyOrder){
@@ -19,6 +19,7 @@ public class SupplyOrderFactory {
                 supplyOrder.getId(),
                 supplyOrder.getDescription(),
                 supplyOrder.getOwnerUserId())
+                || supplyOrder.getAvailableBudget() == null
                 || supplyOrder.getApprovers() == null
                 || supplyOrder.getDetails() == null
                 || supplyOrder.getPlanItems() == null
