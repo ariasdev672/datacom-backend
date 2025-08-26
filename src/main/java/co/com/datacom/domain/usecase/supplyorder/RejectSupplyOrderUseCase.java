@@ -5,7 +5,6 @@ import co.com.datacom.domain.models.supplyorder.SupplyOrder;
 import co.com.datacom.domain.models.supplyorder.gateway.SupplyOrderRepository;
 import co.com.datacom.domain.models.terceros.TerceroDomain;
 import co.com.datacom.domain.models.terceros.gateway.TerceroDomainGateway;
-import co.com.datacom.domain.models.user.gateway.UserRepository;
 import co.com.datacom.entity.User;
 import co.com.datacom.repository.UsuarioRepository;
 import lombok.RequiredArgsConstructor;
@@ -45,22 +44,36 @@ public class RejectSupplyOrderUseCase {
             // Rechazar la solicitud (approved=false, rejectionReason=provided)
             supplyOrderRepository.updateSupplyOrderApprover(orderId, approverId, false, new Date(),
                     rejectionReason.trim());
-            TerceroDomain terceroDomain = null;
-            // TODO: Consultar la orden para obtener detalles adicionales
+
             SupplyOrder existingOrder = supplyOrderRepository.findById(orderId);
+            String orderCode = existingOrder.getCode();
 
-            // TODO: Obtener detalles del propietario de la orden para notificación
+            // Obtener email del propietario a través del Tercero asociado al usuario
             Optional<User> ownerOpt = userRepository.findByUsername(existingOrder.getOwnerUserId());
-
-            if(ownerOpt.isPresent()){
+            String ownerEmail = null;
+            if (ownerOpt.isPresent()) {
                 User userOwner = ownerOpt.get();
-                // TODO: obtener el tercero para el email
-                terceroDomain = terceroDomainGateway.findById(userOwner.getTercero().getId().toString());
+                String terceroId = (userOwner.getTercero() != null && userOwner.getTercero().getId() != null)
+                        ? userOwner.getTercero().getId().toString()
+                        : null;
+                if (terceroId != null) {
+                    TerceroDomain tercero = terceroDomainGateway.findById(terceroId);
+                    ownerEmail = (tercero != null) ? tercero.getEmail() : null;
+                }
             }
 
+            // Obtener nombre del aprobador (si existe); si no, usar el identificador
+            Optional<User> approverOpt = userRepository.findByUsername(approverId);
+            String approverName = approverOpt.map(User::getNombreTercero)
+                    .filter(name -> name != null && !name.isBlank())
+                    .orElse(approverId);
 
-            // TODO: Notificar al propietario de la orden sobre el rechazo (fuera del alcance actual)
-            sendNotification(terceroDomain.getEmail(), existingOrder.getDescription(), approverId, rejectionReason);
+            // Notificar al propietario de la orden sobre el rechazo
+            sendNotification(ownerEmail,
+                    existingOrder.getDescription(),
+                    orderCode,
+                    approverName,
+                    rejectionReason.trim());
             log.info("Supply order rechazada exitosamente: orderId={}, approverId={}", orderId, approverId);
         } catch (Exception e) {
             log.error("Error al rechazar supply order: orderId={}, approverId={}, error={}", orderId, approverId,
@@ -69,14 +82,25 @@ public class RejectSupplyOrderUseCase {
         }
     }
 
-    private void sendNotification(String ownerEmail, String supplyOrderDescription, String userRejecting, String rejectionReason) {
+    private void sendNotification(String ownerEmail, String supplyOrderDescription, String supplyOrderCode,
+            String approverName,
+            String rejectionReason) {
+        if (ownerEmail == null || ownerEmail.isBlank()) {
+            log.warn("No se envía notificación: el propietario no tiene email configurado");
+            return;
+        }
         List<String> to = new ArrayList<>();
         to.add(ownerEmail);
-        String message = "el usuario: " + userRejecting
+        String description = (supplyOrderDescription == null || supplyOrderDescription.isBlank()) ? ""
+                : supplyOrderDescription;
+        String code = (supplyOrderCode == null || supplyOrderCode.isBlank()) ? "" : supplyOrderCode;
+        String message = "el usuario: " + approverName
                 + " ha rechazado la Solicitud de Abastecimiento: "
-                + supplyOrderDescription
+                + (code.isBlank() ? description : (code + " - " + description))
                 + " por el siguiente motivo: "
                 + rejectionReason;
-        emailGateway.sendEmail(to, "[Solicitud de Abastecimiento Rechazada] " + supplyOrderDescription, message);
+        String subject = "[Solicitud de Abastecimiento Rechazada] "
+                + (code.isBlank() ? description : (code + " - " + description));
+        emailGateway.sendEmail(to, subject, message);
     }
 }

@@ -28,3 +28,4 @@ public class TerceroDataRepositoryAdapter implements TerceroDomainGateway {
         return TerceroDataMapper.toDomain(dataOpt.get());
     }
 }
+

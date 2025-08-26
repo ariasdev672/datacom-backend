@@ -66,8 +66,11 @@ public class UseCaseConfig {
 
     @Bean
     public ApproveSupplyOrderUseCase approveSupplyOrderUseCase(
-            SupplyOrderRepository supplyOrderRepository) {
-        return new ApproveSupplyOrderUseCase(supplyOrderRepository);
+            SupplyOrderRepository supplyOrderRepository,
+            UsuarioRepository usuarioRepository,
+            TerceroDomainGateway terceroDomainGateway,
+            EmailGateway emailGateway) {
+        return new ApproveSupplyOrderUseCase(supplyOrderRepository, usuarioRepository, terceroDomainGateway, emailGateway);
     }
 
     @Bean
