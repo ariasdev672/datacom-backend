@@ -18,8 +18,9 @@ public class MarkOrderReceivedUseCase {
         if (assigneeUserId == null || assigneeUserId.isBlank())
             throw new IllegalArgumentException("assigneeUserId requerido");
         SupplyOrder order = repository.findById(orderId);
-        if (order.getProcurementAssigneeUserId() == null
-                || !assigneeUserId.equals(order.getProcurementAssigneeUserId())) {
+        if (order.getAssignment() == null
+                || order.getAssignment().getUserId() == null
+                || !assigneeUserId.equals(order.getAssignment().getUserId())) {
             throw new IllegalStateException("El usuario no es el asignado actual");
         }
         repository.markReceived(orderId, new Date());

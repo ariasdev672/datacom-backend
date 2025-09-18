@@ -21,6 +21,7 @@ public class SupplyOrderRequestMapper {
                 .warranty(request.getWarranty())
                 .ownerUserId(request.getOwnerUserId())
                 .notes(request.getNotes())
+                .requiereFlete(request.getRequiereFlete())
                 .shippingAddress(ShippingAddressDTOMapper.toEntity(request.getShippingAddress()))
                 .details(request.getDetails() != null ? request.getDetails().stream().map(SupplyOrderDetailDTOMapper::toEntity).toList() : null)
                 .approvers(request.getApprovers() != null ? request.getApprovers().stream().map(SupplyOrderApproverDTOMapper::toEntity).toList() : null)

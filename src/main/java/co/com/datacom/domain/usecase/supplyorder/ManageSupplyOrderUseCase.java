@@ -1,29 +1,27 @@
 package co.com.datacom.domain.usecase.supplyorder;
 
 import co.com.datacom.domain.models.gateway.EmailGateway;
-import co.com.datacom.domain.models.supplyplan.SupplyPlanItem;
 import co.com.datacom.domain.models.supplyplan.gateway.SupplyPlanRepository;
-import co.com.datacom.domain.models.shared.exceptions.BusinessException;
 import co.com.datacom.domain.models.supplyorder.SupplyOrder;
 import co.com.datacom.domain.models.supplyorder.SupplyOrderApprover;
 import co.com.datacom.domain.models.supplyorder.SupplyOrderFactory;
 import co.com.datacom.domain.models.supplyorder.SupplyOrderOperation;
 import co.com.datacom.domain.models.supplyorder.SupplyOrderPlanItem;
 import co.com.datacom.domain.models.supplyorder.gateway.SupplyOrderRepository;
-import lombok.RequiredArgsConstructor;
+import co.com.datacom.domain.models.audit.AuditEvent;
+import co.com.datacom.domain.usecase.audit.RecordAuditEventUseCase;
+import co.com.datacom.config.multitenant.TenantContext;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 import java.math.BigDecimal;
 import java.math.RoundingMode;
-import java.text.ParseException;
 import java.util.ArrayList;
 import java.util.Calendar;
 import java.util.List;
 import java.util.Optional;
 import java.util.stream.Collectors;
 
-@RequiredArgsConstructor
 public class ManageSupplyOrderUseCase {
     private static final Logger log = LoggerFactory.getLogger(ManageSupplyOrderUseCase.class);
     private final SupplyOrderRepository repository;
@@ -32,17 +30,47 @@ public class ManageSupplyOrderUseCase {
     private final String approvalUrlTemplate;
 
     private final ValidateBudgetUseCase validateBudgetUseCase;
+    private final RecordAuditEventUseCase recordAuditEventUseCase;
+
+    public ManageSupplyOrderUseCase(
+            SupplyOrderRepository repository,
+            SupplyPlanRepository supplyPlanRepository,
+            EmailGateway emailGateway) {
+        this.repository = repository;
+        this.supplyPlanRepository = supplyPlanRepository;
+        this.emailGateway = emailGateway;
+        this.approvalUrlTemplate = "";
+        this.validateBudgetUseCase = new ValidateBudgetUseCase(supplyPlanRepository);
+        this.recordAuditEventUseCase = null; // optional in legacy usage
+    }
 
     public ManageSupplyOrderUseCase(
             SupplyOrderRepository repository,
             SupplyPlanRepository supplyPlanRepository,
             EmailGateway emailGateway,
-            ValidateBudgetUseCase validateBudgetUseCase) {
+            ValidateBudgetUseCase validateBudgetUseCase,
+            RecordAuditEventUseCase recordAuditEventUseCase) {
         this.repository = repository;
         this.supplyPlanRepository = supplyPlanRepository;
         this.emailGateway = emailGateway;
         this.approvalUrlTemplate = "";
         this.validateBudgetUseCase = validateBudgetUseCase;
+        this.recordAuditEventUseCase = recordAuditEventUseCase;
+    }
+
+    public ManageSupplyOrderUseCase(
+            SupplyOrderRepository repository,
+            SupplyPlanRepository supplyPlanRepository,
+            EmailGateway emailGateway,
+            String approvalUrlTemplate,
+            ValidateBudgetUseCase validateBudgetUseCase,
+            RecordAuditEventUseCase recordAuditEventUseCase) {
+        this.repository = repository;
+        this.supplyPlanRepository = supplyPlanRepository;
+        this.emailGateway = emailGateway;
+        this.approvalUrlTemplate = approvalUrlTemplate == null ? "" : approvalUrlTemplate;
+        this.validateBudgetUseCase = validateBudgetUseCase;
+        this.recordAuditEventUseCase = recordAuditEventUseCase;
     }
 
     /**
@@ -93,10 +121,37 @@ public class ManageSupplyOrderUseCase {
     private void createSupplyOrder(SupplyOrder supplyOrder) {
         log.info("Validando nueva solicitud de abastecimiento");
         SupplyOrder order = SupplyOrderFactory.create(supplyOrder);
+        // Asignar allocatedAmount (Monto asignado a cada plan dentro de la orden) a planItems basado en porcentaje y total de orden
         order = setAllocatedAmountToPlanItems(order);
         validateOrder(order);
         repository.createSupplyOrder(order);
         log.info("Orden de suministro creada con éxito: {}", order.getId());
+        // Auditoría creación
+        try {
+            if (recordAuditEventUseCase != null) {
+                java.util.Map<String, Object> metadata = new java.util.HashMap<>();
+                if (order.getCode() != null && !order.getCode().isBlank()) {
+                    metadata.put("orderCode", order.getCode());
+                }
+                if (order.getState() != null) {
+                    metadata.put("state", order.getState().name());
+                }
+                recordAuditEventUseCase.execute( // TODO: Revisar que al guardar la orden por primera vez, el usuario del evento es el username del ownerUserId, debería ser el nombre completo traido desde tercero
+                        AuditEvent.builder()
+                                .entityType(AuditEvent.EntityType.SUPPLY_ORDER)
+                                .entityId(order.getId())
+                                .action(AuditEvent.Action.CREATED)
+                                .performedBy(order.getOwnerUserId())
+                                .tenantId(TenantContext.getCurrentTenant())
+                                .occurredAt(java.time.Instant.now())
+                                .summary("Creación de supply order "
+                                        + (order.getCode() == null ? order.getId() : order.getCode()))
+                                .metadata(metadata)
+                                .build());
+            }
+        } catch (Exception e) {
+            log.warn("error al registrar auditoría de creación de orden", e);
+        }
         sendMessageToAllApprovers(order);
         log.info("Email enviado a los aprobadores");
     }
@@ -112,7 +167,7 @@ public class ManageSupplyOrderUseCase {
         SupplyOrder existingOrder = repository.findById(supplyOrder.getId());
 
         // 2. Crear orden con allocatedAmount calculados ANTES de comparar diferencias
-        SupplyOrder updated = SupplyOrderFactory.create(supplyOrder);
+        SupplyOrder updated = SupplyOrderFactory.update(supplyOrder);
         updated = setAllocatedAmountToPlanItems(supplyOrder);
         validateOrder(updated);
 
@@ -120,15 +175,50 @@ public class ManageSupplyOrderUseCase {
         List<SupplyOrderApprover> mergedApprovers = mergeApprovers(
                 existingOrder.getApprovers(),
                 updated.getApprovers());
-        updated = updated.toBuilder().approvers(mergedApprovers).build();
 
         updated = updated.toBuilder()
+                .approvers(mergedApprovers)
                 .state(existingOrder.getState())
                 .build();
 
-        // 4. Guardar orden actualizada
+        // 4. Calcular y aplicar diferencias de presupuesto entre planItems
+        PlanItemDifferences differences = calculatePlanItemDifferences(
+                existingOrder.getPlanItems(),
+                updated.getPlanItems());
+        // Devolver presupuesto de items removidos
+        returnBudgetForRemovedItems(differences.getRemovedItems());
+        // Aplicar cambios de items modificados y asignar presupuesto a nuevos
+        processPlanItemChanges(differences);
+
+        // 5. Guardar orden actualizada
         repository.updateSupplyOrder(updated);
         log.info("SupplyOrder actualizada exitosamente: {}", supplyOrder.getId());
+        // Auditoría actualización
+        try {
+            if (recordAuditEventUseCase != null) {
+                java.util.Map<String, Object> metadata = new java.util.HashMap<>();
+                if (updated.getState() != null) {
+                    metadata.put("state", updated.getState().name());
+                }
+                if (updated.getCode() != null && !updated.getCode().isBlank()) {
+                    metadata.put("orderCode", updated.getCode());
+                }
+                recordAuditEventUseCase.execute(
+                        AuditEvent.builder()
+                                .entityType(AuditEvent.EntityType.SUPPLY_ORDER)
+                                .entityId(updated.getId())
+                                .action(AuditEvent.Action.UPDATED)
+                                .performedBy(updated.getOwnerUserId())
+                                .tenantId(TenantContext.getCurrentTenant())
+                                .occurredAt(java.time.Instant.now())
+                                .summary("Actualización de supply order "
+                                        + (updated.getCode() == null ? updated.getId() : updated.getCode()))
+                                .metadata(metadata)
+                                .build());
+            }
+        } catch (Exception e) {
+            log.warn("error al registrar auditoría de actualización de orden", e);
+        }
 
         // 9. Enviar correo solo a aprobadores nuevos
         sendMessageToNewApprovers(updated, existingOrder);
@@ -136,8 +226,9 @@ public class ManageSupplyOrderUseCase {
     }
 
     /*
-    * Actualiza la lista de planItems asignando el allocatedAmount (Monto asignado) basado en el porcentaje y el total de la orden
-    * */
+     * Actualiza la lista de planItems asignando el allocatedAmount (Monto asignado)
+     * basado en el porcentaje y el total de la orden
+     */
     protected SupplyOrder setAllocatedAmountToPlanItems(SupplyOrder order) {
         BigDecimal orderTotal = SupplyOrderOperation.calculateOrderTotal().apply(order);
         List<SupplyOrderPlanItem> updatedPlanItems = new ArrayList<>();
@@ -153,7 +244,7 @@ public class ManageSupplyOrderUseCase {
         BigDecimal orderTotal = SupplyOrderOperation.calculateOrderTotal().apply(order);
         Calendar deliveryDate = order.getShippingAddress().getDeliveryDate();
         validateBudgetUseCase.validate(orderTotal, planItems, deliveryDate);
-        //updatePlanItemBudgets(order);
+        // updatePlanItemBudgets(order);
         log.info("Orden validada correctamente!.");
     }
 
@@ -161,30 +252,35 @@ public class ManageSupplyOrderUseCase {
      * Valida una orden sin actualizar los presupuestos (para actualizaciones)
      */
     /*
-    private void validateOrderWithoutBudgetUpdate(SupplyOrder order) {
-        List<SupplyOrderPlanItem> planItems = order.getPlanItems();
-        BigDecimal orderTotal = SupplyOrderOperation.calculateOrderTotal().apply(order);
-        if (!isPlanItemsPercentValid(planItems)) {
-            log.info("La suma de los porcentajes de los items del plan debe ser exactamente 100%. Orden: {}",
-                    order.getId());
-            throw BusinessException.Type.INVALID_AMOUNT_OR_DELIVERY_DATE.build();
-        }
-        boolean isPlanItemValid = planItems.stream().anyMatch(planItem -> {
-            try {
-                return isValidPlanItem(planItem, orderTotal, order.getShippingAddress().getDeliveryDate());
-            } catch (ParseException e) {
-                e.printStackTrace();
-                return false;
-            }
-        });
-        if (!isPlanItemValid) {
-            throw BusinessException.Type.INVALID_AMOUNT_OR_DELIVERY_DATE.build();
-        }
-        // NO actualizar presupuestos aquí - ya fueron manejados en
-        // processPlanItemChanges
-        log.info("Orden validada correctamente (sin actualización de presupuestos)!.");
-    }
-    */
+     * private void validateOrderWithoutBudgetUpdate(SupplyOrder order) {
+     * List<SupplyOrderPlanItem> planItems = order.getPlanItems();
+     * BigDecimal orderTotal =
+     * SupplyOrderOperation.calculateOrderTotal().apply(order);
+     * if (!isPlanItemsPercentValid(planItems)) {
+     * log.
+     * info("La suma de los porcentajes de los items del plan debe ser exactamente 100%. Orden: {}"
+     * ,
+     * order.getId());
+     * throw BusinessException.Type.INVALID_AMOUNT_OR_DELIVERY_DATE.build();
+     * }
+     * boolean isPlanItemValid = planItems.stream().anyMatch(planItem -> {
+     * try {
+     * return isValidPlanItem(planItem, orderTotal,
+     * order.getShippingAddress().getDeliveryDate());
+     * } catch (ParseException e) {
+     * e.printStackTrace();
+     * return false;
+     * }
+     * });
+     * if (!isPlanItemValid) {
+     * throw BusinessException.Type.INVALID_AMOUNT_OR_DELIVERY_DATE.build();
+     * }
+     * // NO actualizar presupuestos aquí - ya fueron manejados en
+     * // processPlanItemChanges
+     * log.info("Orden validada correctamente (sin actualización de presupuestos)!."
+     * );
+     * }
+     */
     private void updatePlanItemBudgets(SupplyOrder order) {
         List<SupplyOrderPlanItem> planItems = order.getPlanItems();
         BigDecimal orderTotal = SupplyOrderOperation.calculateOrderTotal().apply(order);
@@ -429,8 +525,6 @@ public class ManageSupplyOrderUseCase {
             return "";
         }
     }
-
-
 
     // ==================== CLASES DE APOYO ====================
 

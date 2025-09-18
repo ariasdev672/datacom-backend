@@ -20,32 +20,28 @@ public class SupplyOrderResponseDTOMapper {
         }
 
         // Calcular el estado de la solicitud
-        SupplyOrderStatus status = SupplyOrderStatusCalculator.calculateStatus(supplyOrder.getApprovers());
+        // SupplyOrderStatus status =
+        // SupplyOrderStatusCalculator.calculateStatus(supplyOrder.getApprovers());
 
         return SupplyOrderResponseDTO.builder()
                 .id(supplyOrder.getId())
                 .code(supplyOrder.getCode())
                 .subdireccion(supplyOrder.getSubdireccion())
+                .availableBudget(supplyOrder.getAvailableBudget())
                 .description(supplyOrder.getDescription())
-                .approvalLevel(supplyOrder.getApprovalLevel() != null ? supplyOrder.getApprovalLevel().name() : null) // ⭐
-                                                                                                                      // Enum
-                                                                                                                      // a
-                                                                                                                      // String
+                .approvalLevel(supplyOrder.getApprovalLevel() != null ? supplyOrder.getApprovalLevel().name() : null)
                 .approvalLevelDescription(supplyOrder.getApprovalLevelDescription()) // ⭐ Descripción del nivel
                 .notes(supplyOrder.getNotes())
                 .warranty(supplyOrder.getWarranty())
                 .ownerUserId(supplyOrder.getOwnerUserId())
-                .status(status.name())
-                .statusDescription(status.getDescription())
+                // .status(status.name())
+                // .statusDescription(status.getDescription())
+                .status(supplyOrder.getState().name())
+                .statusDescription(supplyOrder.getState().getSupplyOrderStatus())
                 .shippingAddress(ShippingAddressDTOMapper.toDTO(supplyOrder.getShippingAddress()))
                 .details(SupplyOrderDetailDTOMapper.toDTOList(supplyOrder.getDetails()))
                 .approvers(SupplyOrderApproverDTOMapper.toDTOList(supplyOrder.getApprovers()))
                 .planItems(SupplyOrderPlanItemDTOMapper.toDTOList(supplyOrder.getPlanItems()))
-                .procurementStatus(
-                        supplyOrder.getProcurementStatus() != null ? supplyOrder.getProcurementStatus().name() : null)
-                .procurementAssigneeUserId(supplyOrder.getProcurementAssigneeUserId())
-                .supplier(SupplierInfoDTOMapper.toDTO(supplyOrder.getSupplier()))
-                .satisfactionReceipt(SatisfactionReceiptDTOMapper.toDTO(supplyOrder.getSatisfactionReceipt()))
                 .build();
     }
 

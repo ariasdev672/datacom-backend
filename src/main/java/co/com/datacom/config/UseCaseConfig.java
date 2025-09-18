@@ -6,6 +6,9 @@ import co.com.datacom.domain.models.supplyorder.gateway.SupplyOrderRepository;
 import co.com.datacom.domain.models.terceros.gateway.TerceroDomainGateway;
 import co.com.datacom.domain.models.user.gateway.UserRepository;
 import co.com.datacom.domain.usecase.project.SearchProjectUseCase;
+import co.com.datacom.domain.models.audit.gateway.AuditLogGateway;
+import co.com.datacom.domain.usecase.audit.GetAuditTrailUseCase;
+import co.com.datacom.domain.usecase.audit.RecordAuditEventUseCase;
 import co.com.datacom.domain.usecase.supplyorder.*;
 import co.com.datacom.domain.usecase.supplyplan.*;
 import co.com.datacom.domain.usecase.user.GetAllUsersUseCase;
@@ -18,26 +21,37 @@ import org.springframework.context.annotation.Configuration;
 public class UseCaseConfig {
 
     @Bean
+    public CreateSupplyOrderUseCase createSupplyOrderUseCase(
+            EmailGateway emailGateway,
+            RecordAuditEventUseCase recordAuditEventUseCase,
+            SupplyOrderRepository supplyOrderRepository,
+            ValidateBudgetUseCase validateBudgetUseCase,
+            UsuarioRepository userRepository) {
+        return new CreateSupplyOrderUseCase(emailGateway, recordAuditEventUseCase,
+                supplyOrderRepository, validateBudgetUseCase, userRepository);
+    }
+
+    @Bean
+    public UpdateSupplyOrderUseCase updateSupplyOrderUseCase(
+            SupplyOrderRepository repository,
+            SupplyPlanRepository supplyPlanRepository,
+            ValidateBudgetUseCase validateBudgetUseCase,
+            RecordAuditEventUseCase recordAuditEventUseCase,
+            EmailGateway emailGateway,
+            UsuarioRepository userRepository) {
+        return new UpdateSupplyOrderUseCase(repository, supplyPlanRepository,
+                validateBudgetUseCase, recordAuditEventUseCase, emailGateway, userRepository);
+    }
+
+    @Bean
     public ManageSupplyOrderUseCase manageSupplyOrderUseCase(
             SupplyOrderRepository supplyOrderRepository,
             SupplyPlanRepository supplyPlanRepository,
             EmailGateway emailGateway,
-            org.springframework.core.env.Environment env, ValidateBudgetUseCase validateBudgetUseCase) {
-        String approvalUrlTemplate = env.getProperty("datacom.approval-url-template", "");
+            org.springframework.core.env.Environment env, ValidateBudgetUseCase validateBudgetUseCase,
+            RecordAuditEventUseCase recordAuditEventUseCase) {
         return new ManageSupplyOrderUseCase(supplyOrderRepository, supplyPlanRepository, emailGateway,
-                approvalUrlTemplate, validateBudgetUseCase);
-    }
-
-    // Alias para mantener compatibilidad con tests existentes
-    @Bean(name = "createSupplyOrderUseCase")
-    public ManageSupplyOrderUseCase createSupplyOrderUseCase(
-            SupplyOrderRepository supplyOrderRepository,
-            SupplyPlanRepository supplyPlanRepository,
-            EmailGateway emailGateway,
-            org.springframework.core.env.Environment env, ValidateBudgetUseCase validateBudgetUseCase) {
-        String approvalUrlTemplate = env.getProperty("datacom.approval-url-template", "");
-        return new ManageSupplyOrderUseCase(supplyOrderRepository, supplyPlanRepository, emailGateway,
-                approvalUrlTemplate, validateBudgetUseCase);
+                validateBudgetUseCase, recordAuditEventUseCase);
     }
 
     @Bean
@@ -69,8 +83,10 @@ public class UseCaseConfig {
             SupplyOrderRepository supplyOrderRepository,
             UsuarioRepository usuarioRepository,
             TerceroDomainGateway terceroDomainGateway,
-            EmailGateway emailGateway) {
-        return new ApproveSupplyOrderUseCase(supplyOrderRepository, usuarioRepository, terceroDomainGateway, emailGateway);
+            EmailGateway emailGateway,
+            RecordAuditEventUseCase recordAuditEventUseCase) {
+        return new ApproveSupplyOrderUseCase(supplyOrderRepository, usuarioRepository, terceroDomainGateway,
+                emailGateway, recordAuditEventUseCase);
     }
 
     @Bean
@@ -78,21 +94,15 @@ public class UseCaseConfig {
             SupplyOrderRepository supplyOrderRepository,
             UsuarioRepository usuarioRepository,
             TerceroDomainGateway terceroDomainGateway,
-            EmailGateway emailGateway) {
-        return new RejectSupplyOrderUseCase(supplyOrderRepository, usuarioRepository, terceroDomainGateway, emailGateway);
+            EmailGateway emailGateway,
+            RecordAuditEventUseCase recordAuditEventUseCase) {
+        return new RejectSupplyOrderUseCase(supplyOrderRepository, usuarioRepository, terceroDomainGateway,
+                emailGateway, recordAuditEventUseCase);
     }
 
     @Bean
     public GetApprovalLevelsUseCase getApprovalLevelsUseCase() {
         return new GetApprovalLevelsUseCase();
-    }
-
-    @Bean
-    public UpdateSupplyOrderUseCase updateSupplyOrderUseCase(
-            SupplyOrderRepository supplyOrderRepository,
-            SupplyPlanRepository supplyPlanRepository,
-            EmailGateway emailGateway) {
-        return new UpdateSupplyOrderUseCase(supplyOrderRepository, supplyPlanRepository, emailGateway);
     }
 
     @Bean
@@ -188,6 +198,27 @@ public class UseCaseConfig {
     @Bean
     public CancelSupplyOrderUseCase cancelSupplyOrderUseCase(SupplyOrderRepository supplyOrderRepository) {
         return new CancelSupplyOrderUseCase(supplyOrderRepository);
+    }
+
+    @Bean
+    public ReactivateSupplyOrderUseCase reactivateSupplyOrderUseCase(
+            SupplyOrderRepository supplyOrderRepository,
+            UsuarioRepository usuarioRepository,
+            EmailGateway emailGateway,
+            RecordAuditEventUseCase recordAuditEventUseCase) {
+        return new ReactivateSupplyOrderUseCase(supplyOrderRepository, usuarioRepository, emailGateway,
+                recordAuditEventUseCase);
+    }
+
+    // ===== Audit use cases
+    @Bean
+    public RecordAuditEventUseCase recordAuditEventUseCase(AuditLogGateway auditLogGateway) {
+        return new RecordAuditEventUseCase(auditLogGateway);
+    }
+
+    @Bean
+    public GetAuditTrailUseCase getAuditTrailUseCase(AuditLogGateway auditLogGateway) {
+        return new GetAuditTrailUseCase(auditLogGateway);
     }
 
 }

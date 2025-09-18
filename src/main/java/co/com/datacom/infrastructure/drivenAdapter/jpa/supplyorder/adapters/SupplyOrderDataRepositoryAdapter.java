@@ -2,7 +2,7 @@ package co.com.datacom.infrastructure.drivenAdapter.jpa.supplyorder.adapters;
 
 import co.com.datacom.domain.models.supplyorder.ProcurementStatus;
 import co.com.datacom.domain.models.supplyorder.SatisfactionReceipt;
-import co.com.datacom.domain.models.supplyorder.SupplierInfo;
+import co.com.datacom.domain.models.shared.SupplierInfo;
 import co.com.datacom.domain.models.supplyorder.SupplyOrder;
 import co.com.datacom.domain.models.supplyorder.gateway.SupplyOrderRepository;
 import co.com.datacom.infrastructure.drivenAdapter.jpa.supplyorder.SupplyOrderCodeGenerator;
@@ -78,7 +78,7 @@ public class SupplyOrderDataRepositoryAdapter implements SupplyOrderRepository {
 
         // Buscar el aprobador específico
         Optional<SupplyOrderApproverData> approverOpt = supplyOrder.getApprovers().stream()
-                .filter(approver -> approver.getUserId().equals(approverId))
+                .filter(approver -> approver.getId().equals(approverId))
                 .findFirst();
 
         if (approverOpt.isEmpty()) {
@@ -291,6 +291,46 @@ public class SupplyOrderDataRepositoryAdapter implements SupplyOrderRepository {
             throw new IllegalStateException("Solo el propietario puede cancelar la orden");
         }
         order.setState(SupplyOrder.SupplyOrderState.CANCELED);
+        repository.save(order);
+    }
+
+    @Override
+    public void reactivateForApprover(String orderId, String approverId, Date reactivatedAt) {
+        Optional<SupplyOrderData> supplyOrderOpt = repository.findById(orderId);
+        if (supplyOrderOpt.isEmpty()) {
+            throw new IllegalArgumentException("Supply order no encontrada con ID: " + orderId);
+        }
+        SupplyOrderData order = supplyOrderOpt.get();
+
+        // localizar aprobador y resetear su decisión
+        Optional<SupplyOrderApproverData> approverOpt = order.getApprovers().stream()
+                .filter(a -> a.getId().equals(approverId))
+                .findFirst();
+        if (approverOpt.isEmpty()) {
+            throw new IllegalArgumentException(
+                    "Aprobador no encontrado con ID: " + approverId + " para la orden: " + orderId);
+        }
+        SupplyOrderApproverData approver = approverOpt.get();
+        approver.setApprovalDate(null);
+        approver.setRejectionReason(null);
+        approver.setApproved(false);
+
+        // Recalcular estado global tras reactivación:
+        boolean anyRejected = order.getApprovers().stream()
+                .anyMatch(a -> a.getApprovalDate() != null && !a.isApproved());
+        boolean allApproved = order.getApprovers().stream()
+                .allMatch(a -> a.getApprovalDate() != null && a.isApproved());
+        boolean anyUndecided = order.getApprovers().stream()
+                .anyMatch(a -> a.getApprovalDate() == null);
+
+        if (anyRejected) {
+            order.setState(SupplyOrder.SupplyOrderState.REJECTED);
+        } else if (allApproved) {
+            order.setState(SupplyOrder.SupplyOrderState.PENDING_SUPPLY);
+        } else if (anyUndecided) {
+            order.setState(SupplyOrder.SupplyOrderState.PENDING_AUTHORIZATION);
+        }
+
         repository.save(order);
     }
 

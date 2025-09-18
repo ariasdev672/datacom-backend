@@ -2,14 +2,19 @@ package co.com.datacom.domain.usecase.supplyorder;
 
 import co.com.datacom.domain.models.gateway.EmailGateway;
 import co.com.datacom.domain.models.supplyorder.SupplyOrder;
+import co.com.datacom.domain.models.supplyorder.SupplyOrderApprover;
 import co.com.datacom.domain.models.supplyorder.gateway.SupplyOrderRepository;
 import co.com.datacom.domain.models.terceros.TerceroDomain;
 import co.com.datacom.domain.models.terceros.gateway.TerceroDomainGateway;
+import co.com.datacom.domain.models.audit.AuditEvent;
+import co.com.datacom.domain.usecase.audit.RecordAuditEventUseCase;
+import co.com.datacom.config.multitenant.TenantContext;
 import co.com.datacom.entity.User;
 import co.com.datacom.repository.UsuarioRepository;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 
+import java.time.Instant;
 import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
@@ -22,6 +27,7 @@ public class ApproveSupplyOrderUseCase {
     private final UsuarioRepository userRepository;
     private final TerceroDomainGateway terceroDomainGateway;
     private final EmailGateway emailGateway;
+    private final RecordAuditEventUseCase recordAuditEventUseCase;
 
     public void execute(String orderId, String approverId) {
         log.info("Ejecutando aprobación de supply order: orderId={}, approverId={}", orderId, approverId);
@@ -56,10 +62,17 @@ public class ApproveSupplyOrderUseCase {
             }
 
             // Obtener nombre del aprobador
-            Optional<User> approverOpt = userRepository.findByUsername(approverId);
-            String approverName = approverOpt.map(User::getNombreTercero)
-                    .filter(name -> name != null && !name.isBlank())
-                    .orElse(approverId);
+            Optional<SupplyOrderApprover> approverUserOpt = existingOrder.getApprovers().stream()
+                    .filter(approver -> approver.getId().equals(approverId))
+                    .findFirst();
+            Optional<User> approverOpt = null;
+            String approverName = "";
+            if(approverUserOpt.isPresent()){
+                approverOpt = userRepository.findByUsername(approverUserOpt.get().getUserId());
+                approverName = approverOpt.map(User::getNombreTercero)
+                        .filter(name -> name != null && !name.isBlank())
+                        .orElse(approverId);
+            }
 
             // Notificar al propietario de la orden sobre la aprobación
             sendNotification(ownerEmail,
@@ -68,6 +81,19 @@ public class ApproveSupplyOrderUseCase {
                     approverName);
 
             log.info("Supply order aprobada exitosamente: orderId={}, approverId={}", orderId, approverId);
+
+            // Registrar evento de auditoría
+            recordAuditEventUseCase.execute(
+                    AuditEvent.builder()
+                            .entityType(AuditEvent.EntityType.SUPPLY_ORDER)
+                            .entityId(orderId)
+                            .action(AuditEvent.Action.APPROVED)
+                            .performedBy(approverName)
+                            .tenantId(TenantContext.getCurrentTenant())
+                            .occurredAt(Instant.now())
+                            .summary("Aprobación de supply order " + orderCode)
+                            .metadata(java.util.Map.of("orderCode", orderCode))
+                            .build());
         } catch (Exception e) {
             log.error("Error al aprobar supply order: orderId={}, approverId={}, error={}", orderId, approverId,
                     e.getMessage());

@@ -21,8 +21,9 @@ public class RejectAssignedSupplyOrderUseCase {
             throw new IllegalArgumentException("reason requerido");
 
         SupplyOrder order = repository.findById(orderId);
-        if (order.getProcurementAssigneeUserId() == null
-                || !order.getProcurementAssigneeUserId().equals(assigneeUserId)) {
+        if (order.getAssignment() == null
+                || order.getAssignment().getUserId() == null
+                || !order.getAssignment().getUserId().equals(assigneeUserId)) {
             throw new IllegalStateException("El usuario no es el asignado actual");
         }
 

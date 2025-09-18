@@ -3,9 +3,11 @@ package co.com.datacom.config;
 import co.com.datacom.domain.models.gateway.EmailGateway;
 import co.com.datacom.domain.models.project.Project;
 import co.com.datacom.domain.models.project.gateway.ProjectRepository;
+import co.com.datacom.domain.models.shared.SupplierInfo;
 import co.com.datacom.domain.models.supplyorder.SupplyOrder;
 import co.com.datacom.domain.models.supplyorder.gateway.SupplyOrderRepository;
 import lombok.extern.java.Log;
+import co.com.datacom.domain.models.audit.gateway.AuditLogGateway;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnMissingBean;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
@@ -77,6 +79,11 @@ public class DefaultBeanConfig {
         }
 
         @Override
+        public void reactivateForApprover(String orderId, String approverId, Date reactivatedAt) {
+            log.info("Usando SupplyOrderRepository.reactivateForApprover sin implementación");
+        }
+
+        @Override
         public void createSupplyOrder(SupplyOrder supplyOrder) {
             log.info("Usando SupplyOrderRepository.createSupplyOrder sin implementación");
         }
@@ -117,7 +124,7 @@ public class DefaultBeanConfig {
         }
 
         @Override
-        public void updateSupplier(String orderId, co.com.datacom.domain.models.supplyorder.SupplierInfo supplierInfo) {
+        public void updateSupplier(String orderId, SupplierInfo supplierInfo) {
         }
 
         @Override
@@ -139,4 +146,23 @@ public class DefaultBeanConfig {
             return List.of();
         }
     };
+
+    @Bean
+    @ConditionalOnMissingBean
+    public AuditLogGateway auditLogGateway() {
+        alertFakeBean("AuditLogGateway");
+        return new AuditLogGateway() {
+            @Override
+            public void record(co.com.datacom.domain.models.audit.AuditEvent event) {
+                log.info("Usando AuditLogGateway.record sin implementación");
+            }
+
+            @Override
+            public java.util.List<co.com.datacom.domain.models.audit.AuditEvent> findByEntity(String entityType,
+                    String entityId) {
+                log.info("Usando AuditLogGateway.findByEntity sin implementación");
+                return java.util.List.of();
+            }
+        };
+    }
 }

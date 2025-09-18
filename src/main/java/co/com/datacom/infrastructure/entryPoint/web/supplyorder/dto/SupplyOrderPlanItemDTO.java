@@ -13,7 +13,6 @@ import java.math.BigDecimal;
 @AllArgsConstructor
 public class SupplyOrderPlanItemDTO {
     private String id;
-    private String supplyOrderId;
     private String planItemId;
     private double percentage;
     private BigDecimal allocatedAmount;

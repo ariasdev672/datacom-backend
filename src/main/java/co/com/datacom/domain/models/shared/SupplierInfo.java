@@ -1,4 +1,4 @@
-package co.com.datacom.domain.models.supplyorder;
+package co.com.datacom.domain.models.shared;
 
 import lombok.Builder;
 import lombok.Data;

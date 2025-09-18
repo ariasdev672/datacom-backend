@@ -22,16 +22,13 @@ public class SupplyOrder {
     private final SupplyOrderState state;
     private final String stateReason;
     private final Date stateDate;
+    private final Boolean requiereFlete;
     private final ShippingAddress shippingAddress;
     private final List<SupplyOrderDetail> details;
     private final List<SupplyOrderApprover> approvers;
     private final List<SupplyOrderPlanItem> planItems;
     // Campos del flujo de abastecimiento (no afectan la aprobación)
-    private final ProcurementStatus procurementStatus;
-    private final String procurementAssigneeUserId;
-    private final Date procurementAssignmentDate;
-    private final SupplierInfo supplier;
-    private final SatisfactionReceipt satisfactionReceipt;
+    private final AssignmentInfo assignment;
 
     /**
      * Verifica si el usuario puede cancelar la orden
@@ -125,18 +122,22 @@ public class SupplyOrder {
     }
 
     public enum SupplyOrderState {
-        PENDING_AUTHORIZATION,
-        CANCELED,
+        ACTIVE,
+        INACTIVE,
         REJECTED,
+        PENDING_AUTHORIZATION,
         PENDING_SUPPLY,
+        CANCELED,
         STOCKED;
 
         public String getSupplyOrderStatus() {
             return switch (this) {
+                case ACTIVE -> "Activo";
+                case INACTIVE -> "Inactivo";
+                case REJECTED -> "Rechazado";
                 case PENDING_AUTHORIZATION -> "Pendiente de autorización";
-                case CANCELED -> "Cancelada";
-                case REJECTED -> "Rechazada";
                 case PENDING_SUPPLY -> "Pendiente de abastecimiento";
+                case CANCELED -> "Cancelada";
                 case STOCKED -> "Abastecida";
             };
         }

@@ -1,6 +1,6 @@
 package co.com.datacom.infrastructure.entryPoint.web.supplyorder.mapper;
 
-import co.com.datacom.domain.models.supplyorder.SupplierInfo;
+import co.com.datacom.domain.models.shared.SupplierInfo;
 import co.com.datacom.infrastructure.entryPoint.web.supplyorder.dto.SupplierInfoDTO;
 
 public class SupplierInfoDTOMapper {

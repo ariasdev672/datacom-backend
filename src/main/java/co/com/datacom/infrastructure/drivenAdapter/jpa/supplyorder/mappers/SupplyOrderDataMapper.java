@@ -2,7 +2,7 @@ package co.com.datacom.infrastructure.drivenAdapter.jpa.supplyorder.mappers;
 
 import co.com.datacom.domain.models.supplyorder.SatisfactionReceipt;
 import co.com.datacom.domain.models.supplyorder.ShippingAddress;
-import co.com.datacom.domain.models.supplyorder.SupplierInfo;
+import co.com.datacom.domain.models.shared.SupplierInfo;
 import co.com.datacom.domain.models.supplyorder.SupplyOrder;
 import co.com.datacom.infrastructure.drivenAdapter.jpa.supplyorder.data.SatisfactionReceiptData;
 import co.com.datacom.infrastructure.drivenAdapter.jpa.supplyorder.data.SupplierData;
@@ -21,7 +21,8 @@ public class SupplyOrderDataMapper {
                 SupplyOrderData supplyOrderData = SupplyOrderData.builder()
                                 .id(supplyOrder.getId())
                                 .code(supplyOrder.getCode())
-                                .state(supplyOrder.getState())
+                                .state(supplyOrder.getState() != null ? supplyOrder.getState()
+                                                : SupplyOrder.SupplyOrderState.PENDING_AUTHORIZATION)
                                 .availableBudget(supplyOrder.getAvailableBudget())
                                 .subdireccion(supplyOrder.getSubdireccion())
                                 .approvalLevel(supplyOrder.getApprovalLevel()) // ⭐ Usar enum directamente
@@ -35,11 +36,10 @@ public class SupplyOrderDataMapper {
                                 .departamento(supplyOrder.getShippingAddress().getDepartamento())
                                 .deliveryDate(supplyOrder.getShippingAddress().getDeliveryDate())
                                 .notes(supplyOrder.getNotes())
-                                .procurementStatus(supplyOrder.getProcurementStatus())
-                                .procurementAssigneeUserId(supplyOrder.getProcurementAssigneeUserId())
-                                .procurementAssignmentDate(dateToCalendar(supplyOrder.getProcurementAssignmentDate()))
-                                .supplier(toSupplierData(supplyOrder.getSupplier()))
-                                .satisfactionReceipt(toReceiptData(supplyOrder.getSatisfactionReceipt()))
+                                .procurementAssigneeUserId(supplyOrder.getAssignment() == null ? null
+                                                : supplyOrder.getAssignment().getUserId())
+                                .procurementAssignmentDate(supplyOrder.getAssignment() == null ? null
+                                                : dateToCalendar(supplyOrder.getAssignment().getAssignmentDate()))
                                 .build();
 
                 if (supplyOrder.getDetails() != null) {
@@ -78,19 +78,21 @@ public class SupplyOrderDataMapper {
                                 .id(supplyOrderData.getId())
                                 .code(supplyOrderData.getCode())
                                 .subdireccion(supplyOrderData.getSubdireccion())
+                                .availableBudget(supplyOrderData.getAvailableBudget())
                                 .approvalLevel(supplyOrderData.getApprovalLevel()) // ⭐ Usar enum directamente
                                 .state(supplyOrderData.getState())
-                                .availableBudget(supplyOrderData.getAvailableBudget())
                                 .description(supplyOrderData.getDescription())
                                 .warranty(supplyOrderData.getWarranty())
                                 .ownerUserId(supplyOrderData.getOwnerUserId())
                                 .notes(supplyOrderData.getNotes())
-                                .procurementStatus(supplyOrderData.getProcurementStatus())
-                                .procurementAssigneeUserId(supplyOrderData.getProcurementAssigneeUserId())
-                                .procurementAssignmentDate(
-                                                calendarToDate(supplyOrderData.getProcurementAssignmentDate()))
-                                .supplier(toSupplierInfo(supplyOrderData.getSupplier()))
-                                .satisfactionReceipt(toReceipt(supplyOrderData.getSatisfactionReceipt()))
+                                .assignment(co.com.datacom.domain.models.supplyorder.AssignmentInfo.builder()
+                                                .userId(supplyOrderData.getProcurementAssigneeUserId())
+                                                .assignmentDate(calendarToDate(
+                                                                supplyOrderData.getProcurementAssignmentDate()))
+                                                .username(null)
+                                                .email(null)
+                                                .assignmentNotes(null)
+                                                .build())
                                 .shippingAddress(shippingAddress)
                                 .details(supplyOrderData.getDetails() != null ? supplyOrderData.getDetails().stream()
                                                 .map(SupplyOrderDetailDataMapper::toEntity)

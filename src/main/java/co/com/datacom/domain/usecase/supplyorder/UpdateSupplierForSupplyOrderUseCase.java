@@ -1,6 +1,6 @@
 package co.com.datacom.domain.usecase.supplyorder;
 
-import co.com.datacom.domain.models.supplyorder.SupplierInfo;
+import co.com.datacom.domain.models.shared.SupplierInfo;
 import co.com.datacom.domain.models.supplyorder.SupplyOrder;
 import co.com.datacom.domain.models.supplyorder.gateway.SupplyOrderRepository;
 import lombok.RequiredArgsConstructor;
@@ -19,7 +19,7 @@ public class UpdateSupplierForSupplyOrderUseCase {
 
         SupplyOrder order = repository.findById(orderId);
         boolean isLeader = true; // TODO: integrar con seguridad; por ahora permitimos
-        boolean isAssignee = requesterUserId.equals(order.getProcurementAssigneeUserId());
+        boolean isAssignee = order.getAssignment() != null && requesterUserId.equals(order.getAssignment().getUserId());
         if (!isLeader && !isAssignee) {
             throw new IllegalStateException("No autorizado para actualizar proveedor");
         }

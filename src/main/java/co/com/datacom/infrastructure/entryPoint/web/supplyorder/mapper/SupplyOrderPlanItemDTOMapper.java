@@ -17,7 +17,6 @@ public class SupplyOrderPlanItemDTOMapper {
 
         return SupplyOrderPlanItem.builder()
                 .id(dto.getId())
-                .supplyOrderId(dto.getSupplyOrderId())
                 .planItemId(dto.getPlanItemId())
                 .percentage(dto.getPercentage())
                 .allocatedAmount(dto.getAllocatedAmount())
@@ -32,7 +31,6 @@ public class SupplyOrderPlanItemDTOMapper {
 
         return SupplyOrderPlanItemDTO.builder()
                 .id(entity.getId())
-                .supplyOrderId(entity.getSupplyOrderId())
                 .planItemId(entity.getPlanItemId())
                 .percentage(entity.getPercentage())
                 .allocatedAmount(entity.getAllocatedAmount())

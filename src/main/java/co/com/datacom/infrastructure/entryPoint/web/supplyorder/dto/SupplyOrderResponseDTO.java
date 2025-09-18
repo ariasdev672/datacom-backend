@@ -5,6 +5,7 @@ import lombok.Builder;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 
+import java.math.BigDecimal;
 import java.util.List;
 
 @Data
@@ -32,4 +33,5 @@ public class SupplyOrderResponseDTO {
     private String procurementAssigneeUserId;
     private SupplierInfoDTO supplier;
     private SatisfactionReceiptDTO satisfactionReceipt;
+    private BigDecimal availableBudget;
 }
