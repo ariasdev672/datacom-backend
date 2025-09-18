@@ -2,6 +2,8 @@ package co.com.datacom.config;
 
 import co.com.datacom.domain.models.gateway.EmailGateway;
 import co.com.datacom.domain.models.supplyplan.gateway.SupplyPlanRepository;
+import co.com.datacom.domain.models.purchaseorder.gateway.PurchaseOrderRepository;
+import co.com.datacom.domain.usecase.purchaseorder.CreatePurchaseOrderUseCase;
 import co.com.datacom.domain.models.supplyorder.gateway.SupplyOrderRepository;
 import co.com.datacom.domain.models.terceros.gateway.TerceroDomainGateway;
 import co.com.datacom.domain.models.user.gateway.UserRepository;
@@ -219,6 +221,14 @@ public class UseCaseConfig {
     @Bean
     public GetAuditTrailUseCase getAuditTrailUseCase(AuditLogGateway auditLogGateway) {
         return new GetAuditTrailUseCase(auditLogGateway);
+    }
+
+    // ===== PurchaseOrder use cases =====
+    @Bean
+    public CreatePurchaseOrderUseCase createPurchaseOrderUseCase(
+            PurchaseOrderRepository purchaseOrderRepository,
+            SupplyOrderRepository supplyOrderRepository) {
+        return new CreatePurchaseOrderUseCase(purchaseOrderRepository, supplyOrderRepository);
     }
 
 }

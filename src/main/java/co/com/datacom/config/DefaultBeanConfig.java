@@ -5,6 +5,8 @@ import co.com.datacom.domain.models.project.Project;
 import co.com.datacom.domain.models.project.gateway.ProjectRepository;
 import co.com.datacom.domain.models.shared.SupplierInfo;
 import co.com.datacom.domain.models.supplyorder.SupplyOrder;
+import co.com.datacom.domain.models.purchaseorder.PurchaseOrder;
+import co.com.datacom.domain.models.purchaseorder.gateway.PurchaseOrderRepository;
 import co.com.datacom.domain.models.supplyorder.gateway.SupplyOrderRepository;
 import lombok.extern.java.Log;
 import co.com.datacom.domain.models.audit.gateway.AuditLogGateway;
@@ -165,4 +167,19 @@ public class DefaultBeanConfig {
             }
         };
     }
+
+    @Bean
+    @ConditionalOnMissingBean
+    @Profile("fake")
+    public PurchaseOrderRepository purchaseOrderRepository() {
+        alertFakeBean("PurchaseOrderRepository");
+        return purchaseOrderRepository;
+    }
+
+    private final PurchaseOrderRepository purchaseOrderRepository = new PurchaseOrderRepository() {
+        @Override
+        public void createPurchaseOrder(PurchaseOrder purchaseOrder) {
+            log.info("Usando PurchaseOrderRepository.createPurchaseOrder sin implementación");
+        }
+    };
 }
