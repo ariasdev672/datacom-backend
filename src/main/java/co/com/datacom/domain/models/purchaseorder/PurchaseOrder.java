@@ -18,13 +18,14 @@ public class PurchaseOrder {
     private final PurchaseOrderStatus status;
     private final Date createdAt;
 
-    private final String assignedToUserId;        // gestión de abastecimiento
-    private final SupplierInfo supplier;
+    private final String assignedToUserId; // gestión de abastecimiento
+    private final String supplierId;
+    private final SupplierInfo supplier; // información enriquecida del proveedor
     private final String quotationNumber;
     private final String paymentTerms;
     private final Date agreedDeliveryDate;
 
-    private final String rejectionInfo;           // motivo de rechazo (si aplica)
+    private final String rejectionInfo; // motivo de rechazo (si aplica)
     private final List<SupplyOrderDetail> items;
 
     /**

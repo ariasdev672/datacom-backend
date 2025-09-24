@@ -38,6 +38,7 @@ public class SupplyOrderResponseDTOMapper {
                 // .statusDescription(status.getDescription())
                 .status(supplyOrder.getState().name())
                 .statusDescription(supplyOrder.getState().getSupplyOrderStatus())
+                .procurementAssigneeUserId(supplyOrder.getAssignment().getUserId())
                 .shippingAddress(ShippingAddressDTOMapper.toDTO(supplyOrder.getShippingAddress()))
                 .details(SupplyOrderDetailDTOMapper.toDTOList(supplyOrder.getDetails()))
                 .approvers(SupplyOrderApproverDTOMapper.toDTOList(supplyOrder.getApprovers()))

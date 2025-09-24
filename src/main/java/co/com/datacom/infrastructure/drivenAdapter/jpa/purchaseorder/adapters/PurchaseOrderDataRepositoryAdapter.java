@@ -10,6 +10,10 @@ import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Repository;
 
+import java.util.List;
+import java.util.Optional;
+import java.util.stream.Collectors;
+
 @Slf4j
 @Repository
 @RequiredArgsConstructor
@@ -29,5 +33,17 @@ public class PurchaseOrderDataRepositoryAdapter implements PurchaseOrderReposito
         PurchaseOrderData data = PurchaseOrderDataMapper.toData(toPersist);
         repository.save(data);
         log.info("PurchaseOrder creada con código {}", data.getCode());
+    }
+
+    @Override
+    public List<PurchaseOrder> findAll() {
+        return repository.findAll().stream()
+                .map(po -> PurchaseOrderDataMapper.toDomain(po, po.getItems()))
+                .collect(Collectors.toList());
+    }
+
+    @Override
+    public Optional<PurchaseOrder> findById(String id) {
+        return repository.findById(id).map(po -> PurchaseOrderDataMapper.toDomain(po, po.getItems()));
     }
 }

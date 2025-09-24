@@ -24,10 +24,8 @@ public class CreatePurchaseOrderUseCase {
     public String execute(String supplyOrderId,
             String assignedToUserId,
             String createdByUserId,
-            SupplierInfo supplier,
-            java.util.List<SupplyOrderDetail> items,
-            String quotationNumber,
-            String paymentTerms) {
+            String supplierId,
+            java.util.List<SupplyOrderDetail> items) {
         log.info("[UC] Creación manual de PurchaseOrder para supplyOrderId={}", supplyOrderId);
 
         if (supplyOrderId == null || supplyOrderId.isBlank()) {
@@ -55,9 +53,9 @@ public class CreatePurchaseOrderUseCase {
                 .status(PurchaseOrderStatus.QUOTING)
                 .createdAt(new Date())
                 .assignedToUserId(assignedToUserId)
-                .supplier(supplier)
-                .quotationNumber(quotationNumber)
-                .paymentTerms(paymentTerms)
+                .supplierId(supplierId)
+                .quotationNumber("quotationNumber")
+                .paymentTerms("paymentTerms")
                 .agreedDeliveryDate(null)
                 .rejectionInfo(null)
                 .items(items == null ? java.util.List.of() : items)

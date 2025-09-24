@@ -181,5 +181,17 @@ public class DefaultBeanConfig {
         public void createPurchaseOrder(PurchaseOrder purchaseOrder) {
             log.info("Usando PurchaseOrderRepository.createPurchaseOrder sin implementación");
         }
+
+        @Override
+        public List<PurchaseOrder> findAll() {
+            log.info("Usando PurchaseOrderRepository.findAll sin implementación");
+            return List.of();
+        }
+
+        @Override
+        public Optional<PurchaseOrder> findById(String id) {
+            log.info("Usando PurchaseOrderRepository.findById sin implementación");
+            return Optional.empty();
+        }
     };
 }

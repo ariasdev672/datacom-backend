@@ -32,11 +32,9 @@ public class CreatePurchaseOrderController {
                 request.getSupplyOrderId(),
                 request.getAssignedToUserId(),
                 request.getCreatedByUserId(),
-                SupplierInfoDTOMapper.toEntity(request.getSupplier()),
+                request.getSupplierId(),
                 request.getItems() == null ? java.util.List.of()
-                        : request.getItems().stream().map(SupplyOrderDetailDTOMapper::toEntity).toList(),
-                request.getQuotationNumber(),
-                request.getPaymentTerms());
+                        : request.getItems().stream().map(SupplyOrderDetailDTOMapper::toEntity).toList());
         return writer.http200("Orden de Compra creada", codeOrId);
     }
 }

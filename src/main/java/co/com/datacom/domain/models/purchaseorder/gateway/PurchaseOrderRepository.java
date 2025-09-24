@@ -4,4 +4,8 @@ import co.com.datacom.domain.models.purchaseorder.PurchaseOrder;
 
 public interface PurchaseOrderRepository {
     void createPurchaseOrder(PurchaseOrder purchaseOrder);
+
+    java.util.List<PurchaseOrder> findAll();
+
+    java.util.Optional<PurchaseOrder> findById(String id);
 }

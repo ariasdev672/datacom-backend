@@ -40,8 +40,8 @@ public class PurchaseOrderData extends AuditField implements Serializable {
     @Column(name = "assigned_to_user_id", nullable = false, length = 100)
     private String assignedToUserId;
 
-    @Embedded
-    private SupplierData supplier;
+    @Column(name = "supplier_id", length = 100)
+    private String supplierId;
 
     @Column(name = "quotation_number", length = 50)
     private String quotationNumber;

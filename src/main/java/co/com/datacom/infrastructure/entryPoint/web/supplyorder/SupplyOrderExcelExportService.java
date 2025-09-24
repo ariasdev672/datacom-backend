@@ -1,9 +1,11 @@
 package co.com.datacom.infrastructure.entryPoint.web.supplyorder;
 
+import co.com.datacom.domain.models.purchaseorder.PurchaseOrder;
+import co.com.datacom.domain.models.purchaseorder.PurchaseOrderDetail;
+import co.com.datacom.domain.models.shared.SupplierInfo;
 import co.com.datacom.domain.models.supplyorder.ShippingAddress;
 import co.com.datacom.domain.models.supplyorder.SupplyOrder;
 import co.com.datacom.domain.models.supplyorder.SupplyOrderDetail;
-import co.com.datacom.domain.usecase.supplyorder.GetSupplyOrderByIdUseCase;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.apache.poi.hssf.usermodel.HSSFWorkbook;
@@ -11,6 +13,10 @@ import org.apache.poi.ss.usermodel.Cell;
 import org.apache.poi.ss.usermodel.Row;
 import org.apache.poi.ss.usermodel.Sheet;
 import org.apache.poi.ss.usermodel.Workbook;
+import org.apache.poi.ss.util.CellRangeAddress;
+import org.apache.poi.ss.usermodel.BorderStyle;
+import org.apache.poi.ss.usermodel.HorizontalAlignment;
+import org.apache.poi.ss.usermodel.VerticalAlignment;
 import org.springframework.core.io.ClassPathResource;
 import org.springframework.stereotype.Service;
 
@@ -18,6 +24,8 @@ import java.io.ByteArrayOutputStream;
 import java.io.InputStream;
 import java.math.BigDecimal;
 import java.text.SimpleDateFormat;
+import java.text.DecimalFormat;
+import java.text.DecimalFormatSymbols;
 import java.util.Calendar;
 import java.util.HashMap;
 import java.util.List;
@@ -29,19 +37,17 @@ import java.util.Objects;
 @RequiredArgsConstructor
 public class SupplyOrderExcelExportService {
 
-    private final GetSupplyOrderByIdUseCase getSupplyOrderByIdUseCase;
+    private final AmountInWordsService amountInWordsService = new AmountInWordsService();
 
-    public byte[] exportToExcel(String orderId) {
+    public byte[] exportToExcel(PurchaseOrderDetail purchaseOrderDetail) {
         try {
-            SupplyOrder order = getSupplyOrderByIdUseCase.execute(orderId);
-
             ClassPathResource template = new ClassPathResource("formato_ocs.xls");
             try (InputStream is = template.getInputStream(); Workbook workbook = new HSSFWorkbook(is)) {
                 // 1) Rellenar tabla de detalles (multiples filas)
-                fillDetailsTable(workbook, order.getDetails());
+                fillDetailsTable(workbook, purchaseOrderDetail.getPurchaseOrder().getItems());
 
                 // 2) Reemplazar placeholders de valores simples (incluye proyectos)
-                Map<String, String> placeholders = buildPlaceholders(order);
+                Map<String, String> placeholders = buildPlaceholders(purchaseOrderDetail);
                 replacePlaceholders(workbook, placeholders);
 
                 try (ByteArrayOutputStream baos = new ByteArrayOutputStream()) {
@@ -55,35 +61,36 @@ public class SupplyOrderExcelExportService {
         }
     }
 
-    private Map<String, String> buildPlaceholders(SupplyOrder order) {
+    private Map<String, String> buildPlaceholders(PurchaseOrderDetail purchaseOrderDetail) {
         Map<String, String> map = new HashMap<>();
+        SupplyOrder supplyOrder = purchaseOrderDetail.getSupplyOrder();
+        PurchaseOrder purchaseOrder = purchaseOrderDetail.getPurchaseOrder();
+        SupplierInfo supplierInfo = purchaseOrderDetail.getSupplier();
 
-        put(map, "{{ORDER_ID}}", order.getId());
-        put(map, "{{ORDER_CODE}}", order.getCode());
-        put(map, "{{ORDER_DESCRIPTION}}", order.getDescription());
-        put(map, "{{ORDER_WARRANTY}}", order.getWarranty());
-        put(map, "{{ORDER_OWNER_USER_ID}}", order.getOwnerUserId());
-        put(map, "{{ORDER_NOTES}}", order.getNotes());
-        put(map, "{{ORDER_SUBDIRECCION}}", order.getSubdireccion());
+        put(map, "{{ORDER_ID}}", purchaseOrder.getId());
+        put(map, "{{ORDER_CODE}}", purchaseOrder.getCode());
+        put(map, "{{ORDER_DESCRIPTION}}", supplyOrder.getDescription());
+        put(map, "{{ORDER_WARRANTY}}", supplyOrder.getWarranty());
+        put(map, "{{ORDER_OWNER_USER_ID}}", supplyOrder.getOwnerUserId());
+        put(map, "{{ORDER_NOTES}}", supplyOrder.getNotes());
+        put(map, "{{ORDER_SUBDIRECCION}}", supplyOrder.getSubdireccion());
 
         // Approval level
-        put(map, "{{APPROVAL_LEVEL}}", order.getApprovalLevelDescription());
+        put(map, "{{APPROVAL_LEVEL}}", supplyOrder.getApprovalLevelDescription());
 
         // Supplier
-        /*
-         * SupplierInfo supplier = order.getSupplier();
-         * if (supplier != null) {
-         * put(map, "{{SUPPLIER_NAME}}", supplier.getName());
-         * put(map, "{{SUPPLIER_NIT}}", supplier.getNit());
-         * put(map, "{{SUPPLIER_CONTACT}}", supplier.getContactName());
-         * put(map, "{{SUPPLIER_EMAIL}}", supplier.getEmail());
-         * put(map, "{{SUPPLIER_PHONE}}", supplier.getPhone());
-         * put(map, "{{SUPPLIER_ADDRESS}}", supplier.getAddress());
-         * }
-         */
+
+        if (supplierInfo != null) {
+            put(map, "{{SUPPLIER_NAME}}", supplierInfo.getName());
+            put(map, "{{SUPPLIER_NIT}}", supplierInfo.getNit());
+            put(map, "{{SUPPLIER_CONTACT}}", supplierInfo.getContactName());
+            put(map, "{{SUPPLIER_EMAIL}}", supplierInfo.getEmail());
+            put(map, "{{SUPPLIER_PHONE}}", supplierInfo.getPhone());
+            put(map, "{{SUPPLIER_ADDRESS}}", supplierInfo.getAddress());
+        }
 
         // Shipping
-        ShippingAddress shipping = order.getShippingAddress();
+        ShippingAddress shipping = supplyOrder.getShippingAddress();
         if (shipping != null) {
             put(map, "{{SHIP_ADDRESS}}", shipping.getAddress());
             put(map, "{{SHIP_CONTACT}}", shipping.getContact());
@@ -94,17 +101,17 @@ public class SupplyOrderExcelExportService {
         }
 
         // Projects / Plan Items (concatenados)
-        if (order.getPlanItems() != null && !order.getPlanItems().isEmpty()) {
+        if (supplyOrder.getPlanItems() != null && !supplyOrder.getPlanItems().isEmpty()) {
             StringBuilder sb = new StringBuilder();
-            for (int i = 0; i < order.getPlanItems().size(); i++) {
-                co.com.datacom.domain.models.supplyorder.SupplyOrderPlanItem item = order.getPlanItems().get(i);
+            for (int i = 0; i < supplyOrder.getPlanItems().size(); i++) {
+                co.com.datacom.domain.models.supplyorder.SupplyOrderPlanItem item = supplyOrder.getPlanItems().get(i);
                 String desc = item.getPlanItemDescription() != null ? item.getPlanItemDescription()
                         : item.getPlanItemId();
                 sb.append(desc);
                 if (item.getAllocatedAmount() != null) {
-                    sb.append(" (" + item.getAllocatedAmount().toPlainString() + ")");
+                    sb.append(" (" + formatDecimal(item.getAllocatedAmount()) + ")");
                 }
-                if (i < order.getPlanItems().size() - 1) {
+                if (i < supplyOrder.getPlanItems().size() - 1) {
                     sb.append("\n");
                 }
             }
@@ -112,30 +119,60 @@ public class SupplyOrderExcelExportService {
         }
 
         // Totals
-        BigDecimal total = order.calculateTotal();
-        put(map, "{{ORDER_TOTAL}}", total != null ? total.toPlainString() : null);
+        BigDecimal total = purchaseOrder.calculateTotal();
+        put(map, "{{ORDER_TOTAL}}", total != null ? formatDecimal(total) : null);
+        // Total en letras
+        put(map, "{{ORDER_VALOR_LETRA}}", total != null ? amountInWordsService.toSpanishWords(total) : null);
 
         // Compatibilidad: si la plantilla sólo tiene placeholders indexados para 1 fila
-        List<SupplyOrderDetail> details = order.getDetails();
+        List<SupplyOrderDetail> details = purchaseOrder.getItems();
         if (details != null && !details.isEmpty()) {
             SupplyOrderDetail d0 = details.get(0);
             put(map, "{{DETAIL_1_NAME}}", d0.getProductName());
             put(map, "{{DETAIL_1_QTY}}", String.valueOf(d0.getQuantity()));
             put(map, "{{DETAIL_1_UNIT}}", d0.getUnit());
-            put(map, "{{DETAIL_1_UNIT_PRICE}}", d0.getUnitPrice() != null ? d0.getUnitPrice().toPlainString() : null);
-            put(map, "{{DETAIL_1_TOTAL}}", d0.total() != null ? d0.total().toPlainString() : null);
+            put(map, "{{DETAIL_1_UNIT_PRICE}}", d0.getUnitPrice() != null ? formatDecimal(d0.getUnitPrice()) : null);
+            put(map, "{{DETAIL_1_TOTAL}}", d0.total() != null ? formatDecimal(d0.total()) : null);
         }
 
         return map;
     }
 
     private void replacePlaceholders(Workbook workbook, Map<String, String> placeholders) {
+        org.apache.poi.ss.usermodel.CellStyle decimalStyle = createDecimalStyle(workbook);
+        org.apache.poi.ss.usermodel.CellStyle integerStyle = createIntegerStyle(workbook);
         for (int s = 0; s < workbook.getNumberOfSheets(); s++) {
             Sheet sheet = workbook.getSheetAt(s);
             for (Row row : sheet) {
                 for (Cell cell : row) {
                     if (cell.getCellType() == org.apache.poi.ss.usermodel.CellType.STRING) {
                         String text = cell.getStringCellValue();
+
+                        // Si la celda es exactamente un placeholder numérico conocido, setear como
+                        // número
+                        if (isNumericPlaceholder(text)) {
+                            String value = placeholders.get(text);
+                            if (value != null) {
+                                if ("{{DETAIL_1_QTY}}".equals(text)) {
+                                    try {
+                                        cell.setCellValue(Integer.parseInt(value));
+                                        cell.setCellStyle(integerStyle);
+                                        continue;
+                                    } catch (NumberFormatException ignore) {
+                                        // fallback a texto
+                                    }
+                                } else {
+                                    try {
+                                        cell.setCellValue(parseDecimal(value));
+                                        cell.setCellStyle(decimalStyle);
+                                        continue;
+                                    } catch (NumberFormatException ignore) {
+                                        // fallback a texto
+                                    }
+                                }
+                            }
+                        }
+
                         String replaced = replaceInText(text, placeholders);
                         if (!Objects.equals(text, replaced)) {
                             cell.setCellValue(replaced);
@@ -188,6 +225,7 @@ public class SupplyOrderExcelExportService {
         final String UNIT = "{{DETAIL_UNIT}}";
         final String PRICE = "{{DETAIL_UNIT_PRICE}}";
         final String TOTAL = "{{DETAIL_TOTAL}}";
+        final String CONSEC = "{{DETAIL_CONSECUTIVO}}";
 
         for (int s = 0; s < workbook.getNumberOfSheets(); s++) {
             Sheet sheet = workbook.getSheetAt(s);
@@ -235,6 +273,11 @@ public class SupplyOrderExcelExportService {
                 }
             }
 
+            // Estilos centrados y con bordes para detalles
+            org.apache.poi.ss.usermodel.CellStyle textCenteredStyle = createCenteredBorderedTextStyle(workbook);
+            org.apache.poi.ss.usermodel.CellStyle integerCenteredStyle = createCenteredBorderedIntegerStyle(workbook);
+            org.apache.poi.ss.usermodel.CellStyle decimalCenteredStyle = createCenteredBorderedDecimalStyle(workbook);
+
             // Para cada detalle, crear/usar fila y setear valores con base en snapshot
             for (int i = 0; i < details.size(); i++) {
                 int targetRowIndex = templateRowIndex + i;
@@ -266,14 +309,45 @@ public class SupplyOrderExcelExportService {
                         continue;
                     }
 
-                    String replaced = base;
-                    replaced = replaced.replace(NAME, safe(d.getProductName()));
-                    replaced = replaced.replace(QTY, String.valueOf(d.getQuantity()));
-                    replaced = replaced.replace(UNIT, safe(d.getUnit()));
-                    replaced = replaced.replace(PRICE,
-                            d.getUnitPrice() != null ? d.getUnitPrice().toPlainString() : "");
-                    replaced = replaced.replace(TOTAL, d.total() != null ? d.total().toPlainString() : "");
-                    cell.setCellValue(replaced);
+                    // Si la celda es numérica, escribir como número con estilo
+                    if (base.contains(CONSEC)) {
+                        cell.setCellValue(i + 1);
+                        cell.setCellStyle(integerCenteredStyle);
+                    } else if (base.contains(QTY)) {
+                        cell.setCellValue(d.getQuantity());
+                        cell.setCellStyle(integerCenteredStyle);
+                    } else if (base.contains(PRICE)) {
+                        if (d.getUnitPrice() != null) {
+                            cell.setCellValue(d.getUnitPrice().doubleValue());
+                            cell.setCellStyle(decimalCenteredStyle);
+                        } else {
+                            cell.setBlank();
+                        }
+                    } else if (base.contains(TOTAL)) {
+                        BigDecimal total = d.total();
+                        if (total != null) {
+                            cell.setCellValue(total.doubleValue());
+                            cell.setCellStyle(decimalCenteredStyle);
+                        } else {
+                            cell.setBlank();
+                        }
+                    } else {
+                        String replaced = base;
+                        replaced = replaced.replace(NAME, safe(d.getProductName()));
+                        replaced = replaced.replace(UNIT, safe(d.getUnit()));
+                        cell.setCellValue(replaced);
+                        cell.setCellStyle(textCenteredStyle);
+                    }
+                }
+
+                // Unificar el nombre del producto entre columnas D (3) y I (8)
+                // Evitar duplicar el merged region de la fila plantilla (i == 0)
+                if (i > 0) {
+                    try {
+                        sheet.addMergedRegion(new CellRangeAddress(targetRowIndex, targetRowIndex, 3, 8));
+                    } catch (IllegalArgumentException ignored) {
+                        // ya existe o rango inválido; continuar
+                    }
                 }
             }
         }
@@ -281,5 +355,83 @@ public class SupplyOrderExcelExportService {
 
     private String safe(String value) {
         return value == null ? "" : value;
+    }
+
+    private String formatDecimal(BigDecimal value) {
+        if (value == null) {
+            return null;
+        }
+        DecimalFormatSymbols symbols = new DecimalFormatSymbols();
+        symbols.setDecimalSeparator(',');
+        symbols.setGroupingSeparator('.'); // no se usa agrupación
+        DecimalFormat df = new DecimalFormat("0.00", symbols);
+        df.setGroupingUsed(false);
+        return df.format(value);
+    }
+
+    private boolean isNumericPlaceholder(String key) {
+        return "{{ORDER_TOTAL}}".equals(key)
+                || "{{DETAIL_1_QTY}}".equals(key)
+                || "{{DETAIL_1_UNIT_PRICE}}".equals(key)
+                || "{{DETAIL_1_TOTAL}}".equals(key);
+    }
+
+    private double parseDecimal(String value) {
+        if (value == null) {
+            throw new NumberFormatException("null");
+        }
+        // aceptar coma o punto como separador decimal, quitar separadores de miles
+        String normalized = value.trim().replace(" ", "");
+        // Si viene con formato europeo: 1.234,56 -> quitar puntos y cambiar coma por
+        // punto
+        normalized = normalized.replace(".", "").replace(",", ".");
+        return Double.parseDouble(normalized);
+    }
+
+    private org.apache.poi.ss.usermodel.CellStyle createDecimalStyle(Workbook workbook) {
+        org.apache.poi.ss.usermodel.CellStyle style = workbook.createCellStyle();
+        org.apache.poi.ss.usermodel.DataFormat df = workbook.createDataFormat();
+        style.setDataFormat(df.getFormat("#,##0.00"));
+        return style;
+    }
+
+    private org.apache.poi.ss.usermodel.CellStyle createIntegerStyle(Workbook workbook) {
+        org.apache.poi.ss.usermodel.CellStyle style = workbook.createCellStyle();
+        org.apache.poi.ss.usermodel.DataFormat df = workbook.createDataFormat();
+        style.setDataFormat(df.getFormat("#,##0"));
+        return style;
+    }
+
+    private org.apache.poi.ss.usermodel.CellStyle createCenteredBorderedTextStyle(Workbook workbook) {
+        org.apache.poi.ss.usermodel.CellStyle style = workbook.createCellStyle();
+        style.setAlignment(HorizontalAlignment.CENTER);
+        style.setVerticalAlignment(VerticalAlignment.CENTER);
+        style.setBorderTop(BorderStyle.THIN);
+        style.setBorderBottom(BorderStyle.THIN);
+        style.setBorderLeft(BorderStyle.THIN);
+        style.setBorderRight(BorderStyle.THIN);
+        return style;
+    }
+
+    private org.apache.poi.ss.usermodel.CellStyle createCenteredBorderedIntegerStyle(Workbook workbook) {
+        org.apache.poi.ss.usermodel.CellStyle style = createIntegerStyle(workbook);
+        style.setAlignment(HorizontalAlignment.CENTER);
+        style.setVerticalAlignment(VerticalAlignment.CENTER);
+        style.setBorderTop(BorderStyle.THIN);
+        style.setBorderBottom(BorderStyle.THIN);
+        style.setBorderLeft(BorderStyle.THIN);
+        style.setBorderRight(BorderStyle.THIN);
+        return style;
+    }
+
+    private org.apache.poi.ss.usermodel.CellStyle createCenteredBorderedDecimalStyle(Workbook workbook) {
+        org.apache.poi.ss.usermodel.CellStyle style = createDecimalStyle(workbook);
+        style.setAlignment(HorizontalAlignment.CENTER);
+        style.setVerticalAlignment(VerticalAlignment.CENTER);
+        style.setBorderTop(BorderStyle.THIN);
+        style.setBorderBottom(BorderStyle.THIN);
+        style.setBorderLeft(BorderStyle.THIN);
+        style.setBorderRight(BorderStyle.THIN);
+        return style;
     }
 }

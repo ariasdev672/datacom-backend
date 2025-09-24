@@ -22,9 +22,6 @@ public class CreatePurchaseOrderRequest {
     @NotBlank
     private String createdByUserId;
 
-    private SupplierInfoDTO supplier; // opcional al crear
+    private String supplierId; // opcional al crear
     private List<SupplyOrderDetailDTO> items; // ítems negociados (pueden diferir de la solicitud)
-
-    private String quotationNumber;
-    private String paymentTerms;
 }

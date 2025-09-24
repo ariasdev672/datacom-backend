@@ -50,6 +50,8 @@ dependencies {
 
 	// https://mvnrepository.com/artifact/net.sf.jasperreports/jasperreports
 	implementation group: 'net.sf.jasperreports', name: 'jasperreports', version: '6.18.1'
+	// ICU4J for number to words in Spanish
+	implementation 'com.ibm.icu:icu4j:74.2'
 	/*implementation 'org.springframework.boot:spring-boot-starter-oauth2-resource-server'
 	implementation 'org.springframework.boot:spring-boot-starter-oauth2-client'
 	implementation 'io.jsonwebtoken:jjwt-api:0.12.5'

@@ -4,6 +4,8 @@ import co.com.datacom.domain.models.gateway.EmailGateway;
 import co.com.datacom.domain.models.supplyplan.gateway.SupplyPlanRepository;
 import co.com.datacom.domain.models.purchaseorder.gateway.PurchaseOrderRepository;
 import co.com.datacom.domain.usecase.purchaseorder.CreatePurchaseOrderUseCase;
+import co.com.datacom.domain.usecase.purchaseorder.GetAllPurchaseOrdersUseCase;
+import co.com.datacom.domain.usecase.purchaseorder.GetPurchaseOrderByIdUseCase;
 import co.com.datacom.domain.models.supplyorder.gateway.SupplyOrderRepository;
 import co.com.datacom.domain.models.terceros.gateway.TerceroDomainGateway;
 import co.com.datacom.domain.models.user.gateway.UserRepository;
@@ -11,9 +13,12 @@ import co.com.datacom.domain.usecase.project.SearchProjectUseCase;
 import co.com.datacom.domain.models.audit.gateway.AuditLogGateway;
 import co.com.datacom.domain.usecase.audit.GetAuditTrailUseCase;
 import co.com.datacom.domain.usecase.audit.RecordAuditEventUseCase;
+import co.com.datacom.domain.usecase.purchaseorder.GetPurchaseOrderDetailUseCase;
 import co.com.datacom.domain.usecase.supplyorder.*;
 import co.com.datacom.domain.usecase.supplyplan.*;
 import co.com.datacom.domain.usecase.user.GetAllUsersUseCase;
+import co.com.datacom.domain.models.supplier.gateway.SupplierRepository;
+import co.com.datacom.domain.usecase.supplier.*;
 import co.com.datacom.infrastructure.drivenAdapter.jpa.users.UserApproverDataRepository;
 import co.com.datacom.repository.UsuarioRepository;
 import org.springframework.context.annotation.Bean;
@@ -229,6 +234,56 @@ public class UseCaseConfig {
             PurchaseOrderRepository purchaseOrderRepository,
             SupplyOrderRepository supplyOrderRepository) {
         return new CreatePurchaseOrderUseCase(purchaseOrderRepository, supplyOrderRepository);
+    }
+
+    @Bean
+    public GetAllPurchaseOrdersUseCase getAllPurchaseOrdersUseCase(PurchaseOrderRepository purchaseOrderRepository) {
+        return new GetAllPurchaseOrdersUseCase(purchaseOrderRepository);
+    }
+
+    @Bean
+    public GetPurchaseOrderByIdUseCase getPurchaseOrderByIdUseCase(PurchaseOrderRepository purchaseOrderRepository,
+            SupplierRepository supplierRepository) {
+        return new GetPurchaseOrderByIdUseCase(purchaseOrderRepository, supplierRepository);
+    }
+
+    @Bean
+    public GetPurchaseOrderDetailUseCase getPurchaseOrderDetailUseCase(
+            PurchaseOrderRepository purchaseOrderRepository,
+            SupplyOrderRepository supplyOrderRepository,
+            SupplierRepository supplierRepository) {
+        return new GetPurchaseOrderDetailUseCase(purchaseOrderRepository, supplyOrderRepository, supplierRepository);
+    }
+
+    // ===== Supplier use cases =====
+    @Bean
+    public CreateSupplierUseCase createSupplierUseCase(SupplierRepository supplierRepository) {
+        return new CreateSupplierUseCase(supplierRepository);
+    }
+
+    @Bean
+    public UpdateSupplierUseCase updateSupplierUseCase(SupplierRepository supplierRepository) {
+        return new UpdateSupplierUseCase(supplierRepository);
+    }
+
+    @Bean
+    public GetSupplierByIdUseCase getSupplierByIdUseCase(SupplierRepository supplierRepository) {
+        return new GetSupplierByIdUseCase(supplierRepository);
+    }
+
+    @Bean
+    public GetSuppliersUseCase getSuppliersUseCase(SupplierRepository supplierRepository) {
+        return new GetSuppliersUseCase(supplierRepository);
+    }
+
+    @Bean
+    public DeleteSupplierUseCase deleteSupplierUseCase(SupplierRepository supplierRepository) {
+        return new DeleteSupplierUseCase(supplierRepository);
+    }
+
+    @Bean
+    public SearchSuppliersUseCase searchSuppliersUseCase(SupplierRepository supplierRepository) {
+        return new SearchSuppliersUseCase(supplierRepository);
     }
 
 }

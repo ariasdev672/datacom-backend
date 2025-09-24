@@ -162,25 +162,4 @@ public class SupplyOrderController {
         var dto = events.stream().map(AuditEventDTO::from).toList();
         return ResponseEntity.ok(dto);
     }
-
-    @GetMapping(value = "/{orderId}/export", produces = MediaType.APPLICATION_OCTET_STREAM_VALUE)
-    public ResponseEntity<byte[]> exportSupplyOrder(@PathVariable("orderId") String orderId) {
-        try {
-            SupplyOrder order = getSupplyOrderByIdUseCase.execute(orderId);
-            byte[] file = supplyOrderExcelExportService.exportToExcel(orderId);
-
-            String fileName = (order.getCode() != null && !order.getCode().isBlank())
-                    ? order.getCode() + ".xls"
-                    : "OCS-" + order.getId() + ".xls";
-
-            return ResponseEntity.ok()
-                    .header("Content-Disposition", "attachment; filename=" + fileName)
-                    .contentType(MediaType.APPLICATION_OCTET_STREAM)
-                    .body(file);
-        } catch (IllegalArgumentException e) {
-            return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(null);
-        } catch (Exception e) {
-            return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).body(null);
-        }
-    }
 }
