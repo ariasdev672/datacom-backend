@@ -1,0 +1,27 @@
+# Build completo dentro de Docker (requiere todo el codigo fuente en el contexto)
+FROM eclipse-temurin:17-jdk-alpine AS build
+
+WORKDIR /app
+
+COPY gradle/ gradle/
+COPY gradlew settings.gradle build.gradle ./
+RUN chmod +x gradlew && ./gradlew --no-daemon dependencies || true
+
+COPY src/ src/
+RUN ./gradlew --no-daemon clean bootJar -x test
+
+FROM eclipse-temurin:17-jre-alpine
+
+WORKDIR /app
+
+RUN addgroup -S spring && adduser -S spring -G spring
+USER spring:spring
+
+COPY --from=build /app/build/libs/*.jar app.jar
+
+EXPOSE 3310
+
+ENV JAVA_OPTS=""
+ENV SPRING_PROFILES_ACTIVE=docker
+ENV DATACOM_MULTITENANT_ENABLED=false
+ENTRYPOINT ["sh", "-c", "java $JAVA_OPTS -jar app.jar"]

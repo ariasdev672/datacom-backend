@@ -9,6 +9,7 @@ import co.com.datacom.infrastructure.entryPoint.web.supplyplan.dto.SupplyPlanReq
 import co.com.datacom.infrastructure.entryPoint.web.supplyplan.dto.SupplyPlanResponseDTO;
 import co.com.datacom.infrastructure.entryPoint.web.supplyplan.mapper.SupplyPlanMapper;
 import co.com.datacom.domain.models.shared.exceptions.BusinessException;
+import com.fasterxml.jackson.databind.ObjectMapper;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.http.HttpStatus;
@@ -36,23 +37,28 @@ public class SupplyPlanController {
     private final DeleteSupplyPlanUseCase deleteSupplyPlanUseCase;
     private final SupplyPlanMapper supplyPlanMapper;
 
+    private final ObjectMapper objectMapper;
+
     /**
-     * Obtener todos los planes activos para select del frontend
+     * Obtener todos los planes para select del frontend
      */
     @GetMapping
-    public ResponseEntity<List<SupplyPlanSelectDTO>> getAllActiveSupplyPlans() {
+    public ResponseEntity<List<SupplyPlanSelectDTO>> getAllSupplyPlans() {
         try {
-            log.info("Obteniendo todos los planes activos para select");
+            log.info("Obteniendo todos los planes para select");
             
-            List<SupplyPlan> activePlans = getSupplyPlansUseCase.getActivePlans();
+            List<SupplyPlan> planes = getSupplyPlansUseCase.getAllPlans();
             
-            List<SupplyPlanSelectDTO> selectDTOs = activePlans.stream()
+            List<SupplyPlanSelectDTO> selectDTOs = planes.stream()
                     .map(this::toSelectDTO)
                     .collect(Collectors.toList());
-            
-            log.info("Planes activos obtenidos: {}", selectDTOs.size());
+
+            String json = objectMapper.writerWithDefaultPrettyPrinter().writeValueAsString(selectDTOs);
+            log.info("Planes obtenidos: {}", selectDTOs.size());
+            log.info("JSON del plan de abastecimiento: \n {}", json);
+
             return ResponseEntity.ok(selectDTOs);
-            
+
         } catch (BusinessException e) {
             log.error("Error de negocio al obtener planes activos: {}", e.getMessage());
             throw e;
@@ -109,8 +115,8 @@ public class SupplyPlanController {
                 requestDTO.getDescription(),
                 requestDTO.getOwnerId(),
                 requestDTO.getYear(),
-                requestDTO.getStartDate(),
-                requestDTO.getEndDate(),
+                supplyPlanMapper.parseDate(requestDTO.getStartDate()),
+                supplyPlanMapper.parseDate(requestDTO.getEndDate()),
                 requestDTO.getItems() != null ? 
                     requestDTO.getItems().stream()
                         .map(this::toDomainItem)
@@ -175,8 +181,8 @@ public class SupplyPlanController {
             var command = new UpdateSupplyPlanUseCase.UpdateSupplyPlanCommand(
                 requestDTO.getName(),
                 requestDTO.getDescription(),
-                requestDTO.getStartDate(),
-                requestDTO.getEndDate(),
+                supplyPlanMapper.parseDate(requestDTO.getStartDate()),
+                supplyPlanMapper.parseDate(requestDTO.getEndDate()),
                 null // No cambiar estado en actualización básica
             );
             
@@ -225,8 +231,8 @@ public class SupplyPlanController {
                 .name(dto.getName())
                 .description(dto.getDescription())
                 .totalBudget(dto.getTotalBudget())
-                .startDate(dto.getStartDate())
-                .endDate(dto.getEndDate())
+                .startDate(supplyPlanMapper.parseDate(dto.getStartDate()))
+                .endDate(supplyPlanMapper.parseDate(dto.getEndDate()))
                 .build();
     }
 
@@ -238,10 +244,10 @@ public class SupplyPlanController {
                 .id(supplyPlan.getId())
                 .name(supplyPlan.getName())
                 .year(supplyPlan.getYear())
-                .status(supplyPlan.getStatus().name())
-                .statusDescription(supplyPlan.getStatus().getDescription())
-                .totalBudget(supplyPlan.getTotalBudget())
-                .availableBudget(supplyPlan.getAvailableBudget())
+                .status(supplyPlan.getStatus() != null ? supplyPlan.getStatus().name() : "PENDING")
+                .statusDescription(supplyPlan.getStatus() != null ? supplyPlan.getStatus().getDescription() : "Pendiente")
+                .totalBudget(supplyPlan.getTotalBudget() != null ? supplyPlan.getTotalBudget() : BigDecimal.ZERO)
+                .availableBudget(supplyPlan.getAvailableBudget() != null ? supplyPlan.getAvailableBudget() : BigDecimal.ZERO)
                 .build();
     }
 
@@ -257,8 +263,8 @@ public class SupplyPlanController {
                 .totalBudget(item.getTotalBudget())
                 .usedBudget(item.getUsedBudget())
                 .availableBudget(item.getAvailableBudget())
-                .startDate(item.getStartDate())
-                .endDate(item.getEndDate())
+                .startDate(supplyPlanMapper.formatDate(item.getStartDate()))
+                .endDate(supplyPlanMapper.formatDate(item.getEndDate()))
                 .active(item.isActive())
                 .build();
     }

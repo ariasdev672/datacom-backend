@@ -106,7 +106,7 @@ public class CreateSupplyPlanUseCase {
     }
 
     private String generatePlanId(String ownerId, int year) {
-        return String.format("SP-%s-%d-%d", ownerId, year, System.currentTimeMillis());
+        return UUID.randomUUID().toString();
     }
 
     private String generateItemId(String planId) {

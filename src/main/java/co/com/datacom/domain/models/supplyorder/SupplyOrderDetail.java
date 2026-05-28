@@ -14,7 +14,10 @@ public class SupplyOrderDetail {
     private final String unit;
     private final BigDecimal unitPrice;
 
-    public BigDecimal total(){
+    public BigDecimal total() {
+        if (unitPrice == null) {
+            return BigDecimal.ZERO;
+        }
         return unitPrice.multiply(BigDecimal.valueOf(quantity));
     }
 }

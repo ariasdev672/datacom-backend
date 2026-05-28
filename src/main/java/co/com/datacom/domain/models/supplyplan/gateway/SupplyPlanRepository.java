@@ -37,6 +37,11 @@ public interface SupplyPlanRepository {
     List<SupplyPlan> findActivePlans();
     
     /**
+     * Busca todos los planes (sin importar estado)
+     */
+    List<SupplyPlan> findAll();
+    
+    /**
      * Elimina un plan
      */
     void deleteById(String id);

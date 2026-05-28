@@ -1,0 +1,11 @@
+# Perfil Docker: un solo DataSource (ver DockerDataSourceConfiguration)
+spring:
+  config:
+    activate:
+      on-profile: docker
+  datasource:
+    driver-class-name: org.mariadb.jdbc.Driver
+
+datacom:
+  multitenant:
+    enabled: false

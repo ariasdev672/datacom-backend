@@ -5,7 +5,6 @@ import lombok.Builder;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 
-import java.util.Calendar;
 import java.util.List;
 
 @Data
@@ -19,7 +18,7 @@ public class SupplyPlanRequestDTO {
     private String ownerId;
     private int year;
     private String status;
-    private Calendar startDate;
-    private Calendar endDate;
+    private String startDate;
+    private String endDate;
     private List<SupplyPlanItemRequestDTO> items;
 } 

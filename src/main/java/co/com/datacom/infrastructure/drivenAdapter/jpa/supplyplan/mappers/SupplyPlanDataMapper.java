@@ -23,7 +23,7 @@ public class SupplyPlanDataMapper {
                 .description(supplyPlan.getDescription())
                 .ownerId(supplyPlan.getOwnerId())
                 .year(supplyPlan.getYear())
-                .status(supplyPlan.getStatus())
+                .status(supplyPlan.getStatus() != null ? supplyPlan.getStatus().name() : null)
                 .startDate(supplyPlan.getStartDate())
                 .endDate(supplyPlan.getEndDate())
                 .items(supplyPlan.getItems() != null ?
@@ -44,7 +44,7 @@ public class SupplyPlanDataMapper {
                 .description(data.getDescription())
                 .ownerId(data.getOwnerId())
                 .year(data.getYear())
-                .status(data.getStatus())
+                .status(parseSafeStatus(data.getStatus()))
                 .startDate(data.getStartDate())
                 .endDate(data.getEndDate())
                 .items(data.getItems() != null ?
@@ -64,6 +64,18 @@ public class SupplyPlanDataMapper {
             return cal;
         } catch (Exception e) {
             return null;
+        }
+    }
+
+    private static co.com.datacom.domain.models.supplyplan.SupplyPlanStatus parseSafeStatus(String statusStr) {
+        if (statusStr == null || statusStr.trim().isEmpty()) {
+            return co.com.datacom.domain.models.supplyplan.SupplyPlanStatus.PENDING;
+        }
+        try {
+            return co.com.datacom.domain.models.supplyplan.SupplyPlanStatus.valueOf(statusStr.toUpperCase());
+        } catch (IllegalArgumentException e) {
+            if (statusStr.equalsIgnoreCase("pending")) return co.com.datacom.domain.models.supplyplan.SupplyPlanStatus.PENDING;
+            return co.com.datacom.domain.models.supplyplan.SupplyPlanStatus.PENDING;
         }
     }
 } 

@@ -9,8 +9,7 @@ import co.com.datacom.infrastructure.drivenAdapter.jpa.supplyorder.SupplyOrderCo
 import co.com.datacom.infrastructure.drivenAdapter.jpa.supplyorder.SupplyOrderDataRepository;
 import co.com.datacom.infrastructure.drivenAdapter.jpa.supplyorder.data.SupplyOrderApproverData;
 import co.com.datacom.infrastructure.drivenAdapter.jpa.supplyorder.data.SupplyOrderData;
-import co.com.datacom.infrastructure.drivenAdapter.jpa.supplyorder.data.SatisfactionReceiptData;
-import co.com.datacom.infrastructure.drivenAdapter.jpa.supplyorder.data.SupplierData;
+// Removed unused embedded data imports
 import co.com.datacom.infrastructure.drivenAdapter.jpa.supplyorder.mappers.SupplyOrderDataMapper;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
@@ -209,20 +208,14 @@ public class SupplyOrderDataRepositoryAdapter implements SupplyOrderRepository {
             throw new IllegalArgumentException("Supply order no encontrada con ID: " + orderId);
         }
         SupplyOrderData order = supplyOrderOpt.get();
-        if (supplierInfo == null) {
-            order.setSupplier(null);
-        } else {
-            SupplierData supplierData = SupplierData.builder()
-                    .supplierId(supplierInfo.getSupplierId())
-                    .name(supplierInfo.getName())
-                    .nit(supplierInfo.getNit())
-                    .contactName(supplierInfo.getContactName())
-                    .email(supplierInfo.getEmail())
-                    .phone(supplierInfo.getPhone())
-                    .address(supplierInfo.getAddress())
-                    .build();
-            order.setSupplier(supplierData);
-        }
+        // Campo embebido supplier removido del entity; persistimos como nota por ahora
+        String prefix = "[PROVEEDOR] ";
+        String serialized = supplierInfo == null ? "null"
+                : String.format("%s - %s (%s)",
+                        supplierInfo.getName(), supplierInfo.getNit(), supplierInfo.getSupplierId());
+        String notes = order.getNotes();
+        String newNotes = (notes == null || notes.isBlank() ? "" : notes + "\n") + prefix + serialized;
+        order.setNotes(newNotes);
         repository.save(order);
     }
 
@@ -244,22 +237,7 @@ public class SupplyOrderDataRepositoryAdapter implements SupplyOrderRepository {
             throw new IllegalArgumentException("Supply order no encontrada con ID: " + orderId);
         }
         SupplyOrderData order = supplyOrderOpt.get();
-        SatisfactionReceiptData data = null;
-        if (receipt != null) {
-            GregorianCalendar cal = null;
-            if (receipt.getReceivedAt() != null) {
-                cal = new GregorianCalendar();
-                cal.setTime(receipt.getReceivedAt());
-            }
-            data = SatisfactionReceiptData.builder()
-                    .receivedAt(cal)
-                    .accepted(receipt.isAccepted())
-                    .rating(receipt.getRating())
-                    .comments(receipt.getComments())
-                    .ownerUserId(receipt.getOwnerUserId())
-                    .build();
-        }
-        order.setSatisfactionReceipt(data);
+        // Campo embebido satisfactionReceipt removido del entity; solo movemos estado
         order.setProcurementStatus(ProcurementStatus.CLOSED);
         repository.save(order);
     }

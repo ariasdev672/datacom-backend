@@ -11,6 +11,7 @@ import co.com.datacom.domain.models.supplyorder.gateway.SupplyOrderRepository;
 import co.com.datacom.domain.usecase.audit.RecordAuditEventUseCase;
 import co.com.datacom.entity.User;
 import co.com.datacom.repository.UsuarioRepository;
+import com.fasterxml.jackson.databind.ObjectMapper;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
@@ -29,22 +30,27 @@ public class CreateSupplyOrderUseCase {
     private final ValidateBudgetUseCase validateBudgetUseCase;
     private final UsuarioRepository userRepository;
 
+    private final ObjectMapper objectMapper;
+
     public CreateSupplyOrderUseCase(
             EmailGateway emailGateway,
             RecordAuditEventUseCase recordAuditEventUseCase,
             SupplyOrderRepository supplyOrderRepository,
             ValidateBudgetUseCase validateBudgetUseCase,
-            UsuarioRepository userRepository) {
+            UsuarioRepository userRepository, ObjectMapper objectMapper) {
         this.emailGateway = emailGateway;
         this.approvalUrlTemplate = "";
         this.recordAuditEventUseCase = recordAuditEventUseCase;
         this.repository = supplyOrderRepository;
         this.validateBudgetUseCase = validateBudgetUseCase;
         this.userRepository = userRepository;
+        this.objectMapper = objectMapper;
     }
 
-    public void execute(SupplyOrder supplyOrder){
+    public void execute(SupplyOrder supplyOrder) throws Exception {
         log.info("[UseCase] Validando nueva solicitud de abastecimiento");
+        String json = objectMapper.writeValueAsString(supplyOrder);
+        log.info("Order supply: {}", json);
         SupplyOrder order = SupplyOrderFactory.create(supplyOrder);
         // Asignar allocatedAmount (Monto asignado a cada plan dentro de la orden) a planItems basado en porcentaje y total de orden
         order = setAllocatedAmountToPlanItems(order);

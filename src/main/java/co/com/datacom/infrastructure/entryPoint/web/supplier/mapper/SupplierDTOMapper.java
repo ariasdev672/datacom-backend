@@ -19,6 +19,13 @@ public class SupplierDTOMapper {
                 .phone(request.getPhone())
                 .email(request.getEmail())
                 .contactName(request.getContactName())
+                .allyType(request.getAllyType())
+                .birthDate(request.getBirthDate())
+                .gender(request.getGender())
+                .institutionalEmail(request.getInstitutionalEmail())
+                .municipalityCode(request.getMunicipalityCode())
+                .departmentCode(request.getDepartmentCode())
+                .localLabor(request.getLocalLabor())
                 .build();
     }
 
@@ -33,6 +40,13 @@ public class SupplierDTOMapper {
                 .phone(supplier.getPhone())
                 .email(supplier.getEmail())
                 .contactName(supplier.getContactName())
+                .allyType(supplier.getAllyType())
+                .birthDate(supplier.getBirthDate())
+                .gender(supplier.getGender())
+                .institutionalEmail(supplier.getInstitutionalEmail())
+                .municipalityCode(supplier.getMunicipalityCode())
+                .departmentCode(supplier.getDepartmentCode())
+                .localLabor(supplier.getLocalLabor())
                 .build();
     }
 }

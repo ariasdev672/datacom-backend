@@ -1,4 +1,16 @@
-FROM openjdk:8-jdk-alpine
-MAINTAINER enarvaezo@hotmail.com
-COPY build/libs/datacom-0.0.1-SNAPSHOT.jar datacom-0.0.1-SNAPSHOT.jar
-ENTRYPOINT ["java","-jar","/datacom-0.0.1-SNAPSHOT.jar"]
+# Generar antes: ./prepare-docker.sh
+FROM eclipse-temurin:17-jre-alpine
+
+WORKDIR /app
+
+COPY docker/app.jar app.jar
+
+RUN addgroup -S spring && adduser -S spring -G spring
+USER spring:spring
+
+EXPOSE 3310
+
+ENV JAVA_OPTS=""
+ENV SPRING_PROFILES_ACTIVE=docker
+ENV DATACOM_MULTITENANT_ENABLED=false
+ENTRYPOINT ["sh", "-c", "java $JAVA_OPTS -jar app.jar"]

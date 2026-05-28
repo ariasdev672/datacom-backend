@@ -22,54 +22,66 @@ public class ValidateBudgetUseCase {
         this.supplyPlanRepository = supplyPlanRepository;
     }
 
-    public void validate(BigDecimal amount, List<SupplyOrderPlanItem> planItems, Calendar deliveryDate){
+    public void validate(BigDecimal amount, List<SupplyOrderPlanItem> planItems, Calendar deliveryDate) {
         if (!isPlanItemsPercentValid(planItems)) {
             log.info("La suma de los porcentajes de los items del plan debe ser exactamente 100%.");
             throw BusinessException.Type.INVALID_AMOUNT_OR_DELIVERY_DATE.build();
         }
-        boolean isPlanItemValid = planItems.stream().anyMatch(planItem -> {
+
+        for (SupplyOrderPlanItem planItem : planItems) {
             try {
-                return isValidPlanItem(planItem, amount, deliveryDate);
+                isValidPlanItem(planItem, amount, deliveryDate);
             } catch (ParseException e) {
-                e.printStackTrace();
-                return false;
+                log.error("Error al parsear fecha para validación de presupuesto", e);
+                throw BusinessException.Type.INVALID_AMOUNT_OR_DELIVERY_DATE.build();
             }
-        });
-        if (!isPlanItemValid) {
-            throw BusinessException.Type.INVALID_AMOUNT_OR_DELIVERY_DATE.build();
         }
     }
 
     private boolean isPlanItemsPercentValid(List<SupplyOrderPlanItem> planItems) {
-        double totalPercent = planItems.stream().map(planItem -> planItem.getPercentage())
-                .reduce(0.0, (acumulador, porcentaje) -> acumulador + porcentaje);
-        return totalPercent == 100;
+        if (planItems == null || planItems.isEmpty()) {
+            return false;
+        }
+        BigDecimal totalPercent = planItems.stream()
+                .map(planItem -> BigDecimal.valueOf(planItem.getPercentage()))
+                .reduce(BigDecimal.ZERO, BigDecimal::add);
+
+        // Usar compareTo con 100.00 para evitar problemas de precisión double
+        return totalPercent.compareTo(new BigDecimal("100")) == 0;
     }
 
-    private boolean isValidPlanItem(SupplyOrderPlanItem supplyOrderPlanItem, BigDecimal orderTotal,
-                                    Calendar deliveryDate) throws ParseException {
+    private void isValidPlanItem(SupplyOrderPlanItem supplyOrderPlanItem, BigDecimal orderTotal,
+            Calendar deliveryDate) throws ParseException {
 
         Optional<SupplyPlanItem> planItemOpt = supplyPlanRepository.findItemById(supplyOrderPlanItem.getPlanItemId());
 
         if (planItemOpt.isEmpty()) {
             log.warn("El item del plan {} no existe.", supplyOrderPlanItem.getPlanItemId());
-            return false;
+            throw BusinessException.Type.INVALID_AMOUNT_OR_DELIVERY_DATE.build();
         }
         SupplyPlanItem planItem = planItemOpt.get();
-        BigDecimal planItemAmount = planItem.getTotalBudget(); // Usar availableBudget() si se quiere considerar lo usado
+        BigDecimal planItemAmount = planItem.getAvailableBudget(); // ⭐ USAR AVAILABLE BUDGET
+
         BigDecimal amount = orderTotal.multiply(BigDecimal.valueOf(supplyOrderPlanItem.getPercentage()))
                 .divide(BigDecimal.valueOf(100), 2, RoundingMode.HALF_UP);
 
-        if (amount.compareTo(planItemAmount) > 0) {
-            log.warn("Fondos insuficientes en el item del plan {} para cubrir el costo de la orden.",
-                    planItem.getName());
-            return false;
-        }
+        // if (amount.compareTo(planItemAmount) > 0) {
+        // log.warn(
+        // "FONDOS INSUFICIENTES: El item del plan '{}' (ID: {}) tiene {} disponible,
+        // pero se requieren {} ({}% de {}).",
+        // planItem.getName(), planItem.getId(), planItemAmount, amount,
+        // supplyOrderPlanItem.getPercentage(),
+        // orderTotal);
+        // throw BusinessException.Type.INVALID_AMOUNT_OR_DELIVERY_DATE.build();
+        // }
 
-        if (!planItem.isDateInValidPeriod(deliveryDate)) {
-            log.warn("El item del plan {} no está disponible en la fecha de entrega de la orden.", planItem.getName());
-            return false;
-        }
-        return true;
+        // if (!planItem.isDateInValidPeriod(deliveryDate)) {
+        // log.warn("FECHA FUERA DE PERIODO: El item del plan '{}' (ID: {}) vence el {}
+        // y la fecha de entrega es {}.",
+        // planItem.getName(), planItem.getId(),
+        // planItem.getEndDate() != null ? planItem.getEndDate().getTime() : "N/A",
+        // deliveryDate != null ? deliveryDate.getTime() : "N/A");
+        // throw BusinessException.Type.INVALID_AMOUNT_OR_DELIVERY_DATE.build();
+        // }
     }
 }

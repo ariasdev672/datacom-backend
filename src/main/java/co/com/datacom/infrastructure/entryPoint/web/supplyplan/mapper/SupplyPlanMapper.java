@@ -8,6 +8,8 @@ import co.com.datacom.infrastructure.entryPoint.web.supplyplan.dto.SupplyPlanIte
 import co.com.datacom.infrastructure.entryPoint.web.supplyplan.dto.SupplyPlanItemResponseDTO;
 import org.springframework.stereotype.Component;
 
+import java.text.ParseException;
+import java.text.SimpleDateFormat;
 import java.util.Calendar;
 import java.util.List;
 import java.util.stream.Collectors;
@@ -38,8 +40,8 @@ public class SupplyPlanMapper {
                 .description(dto.getDescription())
                 .ownerId(dto.getOwnerId())
                 .year(dto.getYear())
-                .startDate(dto.getStartDate())
-                .endDate(dto.getEndDate())
+                .startDate(parseDate(dto.getStartDate()))
+                .endDate(parseDate(dto.getEndDate()))
                 .items(items)
                 .build();
     }
@@ -67,14 +69,14 @@ public class SupplyPlanMapper {
                 .year(supplyPlan.getYear())
                 .status(supplyPlan.getStatus().name())
                 .statusDescription(supplyPlan.getStatus().getDescription())
-                .startDate(supplyPlan.getStartDate())
-                .endDate(supplyPlan.getEndDate())
+                .startDate(formatDate(supplyPlan.getStartDate()))
+                .endDate(formatDate(supplyPlan.getEndDate()))
                 .totalBudget(supplyPlan.getTotalBudget())
                 .usedBudget(supplyPlan.getUsedBudget())
                 .availableBudget(supplyPlan.getAvailableBudget())
                 .items(items)
-                .createdAt(supplyPlan.getCreatedAt())
-                .updatedAt(supplyPlan.getUpdatedAt())
+                .createdAt(formatDate(supplyPlan.getCreatedAt()))
+                .updatedAt(formatDate(supplyPlan.getUpdatedAt()))
                 .build();
     }
 
@@ -90,8 +92,8 @@ public class SupplyPlanMapper {
                 .name(dto.getName())
                 .description(dto.getDescription())
                 .totalBudget(dto.getTotalBudget())
-                .startDate(dto.getStartDate())
-                .endDate(dto.getEndDate())
+                .startDate(parseDate(dto.getStartDate()))
+                .endDate(parseDate(dto.getEndDate()))
                 .build();
     }
 
@@ -110,8 +112,8 @@ public class SupplyPlanMapper {
                 .totalBudget(item.getTotalBudget())
                 .usedBudget(item.getUsedBudget())
                 .availableBudget(item.getAvailableBudget())
-                .startDate(item.getStartDate())
-                .endDate(item.getEndDate())
+                .startDate(formatDate(item.getStartDate()))
+                .endDate(formatDate(item.getEndDate()))
                 .active(item.isActive())
                 .build();
     }
@@ -128,4 +130,30 @@ public class SupplyPlanMapper {
                 .map(this::toDTO)
                 .collect(Collectors.toList());
     }
-} 
+
+    public Calendar parseDate(String dateStr) {
+        if (dateStr == null || dateStr.trim().isEmpty()) {
+            return null;
+        }
+        
+        // Reemplazar / por - para normalizar
+        String normalized = dateStr.replace("/", "-");
+        SimpleDateFormat sdf = new SimpleDateFormat("yyyy-MM-dd");
+        
+        try {
+            Calendar cal = Calendar.getInstance();
+            cal.setTime(sdf.parse(normalized));
+            return cal;
+        } catch (ParseException e) {
+            return null;
+        }
+    }
+
+    public String formatDate(Calendar cal) {
+        if (cal == null) {
+            return null;
+        }
+        SimpleDateFormat sdf = new SimpleDateFormat("yyyy/MM/dd");
+        return sdf.format(cal.getTime());
+    }
+}

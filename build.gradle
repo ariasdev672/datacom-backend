@@ -27,23 +27,27 @@ dependencies {
 	implementation 'org.springframework.boot:spring-boot-starter-security'
 	//implementation group: 'org.springframework.security.oauth', name: 'spring-security-oauth2', version: '2.3.5.RELEASE'
 	implementation 'org.springframework.boot:spring-boot-starter-web'
-	compileOnly 'org.projectlombok:lombok'
-	runtimeOnly 'org.mariadb.jdbc:mariadb-java-client'
+	implementation "org.mariadb.jdbc:mariadb-java-client:3.5.7"
+	compileOnly 'org.projectlombok:lombok:1.18.34'
+	//runtimeOnly 'org.mariadb.jdbc:mariadb-java-client'
 	// https://mvnrepository.com/artifact/mysql/mysql-connector-java
 	implementation group: 'mysql', name: 'mysql-connector-java'
 	//implementation group: 'org.springframework.security', name: 'spring-security-jwt', version: '1.0.10.RELEASE'
 	//implementation group: 'io.jsonwebtoken', name: 'jjwt', version: '0.9.1'
-	implementation 'io.jsonwebtoken:jjwt-api:0.12.6'
-	runtimeOnly 'io.jsonwebtoken:jjwt-impl:0.12.6'
-	runtimeOnly 'io.jsonwebtoken:jjwt-jackson:0.12.6'
-	annotationProcessor 'org.projectlombok:lombok'
+	implementation "io.jsonwebtoken:jjwt-api:0.13.0"
+	runtimeOnly "io.jsonwebtoken:jjwt-impl:0.13.0"
+	runtimeOnly "io.jsonwebtoken:jjwt-jackson:0.13.0"
+//	implementation 'io.jsonwebtoken:jjwt-root:0.12.6'
+//	implementation("io.jsonwebtoken:jjwt:0.2")
+	//runtimeOnly 'io.jsonwebtoken:jjwt-impl:0.12.6'
+	//runtimeOnly 'io.jsonwebtoken:jjwt-jackson:0.12.6'
+	annotationProcessor 'org.projectlombok:lombok:1.18.34'
 	testImplementation 'org.springframework.boot:spring-boot-starter-test'
 	testImplementation 'org.springframework.security:spring-security-test'
 	runtimeOnly('org.springframework.boot:spring-boot-devtools')
 	// https://mvnrepository.com/artifact/org.apache.poi/poi
 	implementation("org.apache.poi:poi:5.4.0")
-	//compile group: 'org.apache.poi', name: 'poi', version: '5.4.0'
-	//compile group: 'org.apache.poi', name: 'poi-ooxml', version: '5.4.0'
+	implementation("org.apache.poi:poi-ooxml:5.4.0")
 
 	//implementation group: 'net.sf.jasperreports', name: 'jasperreports', version: '6.14.0'
 	//implementation 'net.sf.jasperreports:jasperreports:6.1.0'
@@ -52,6 +56,7 @@ dependencies {
 	implementation group: 'net.sf.jasperreports', name: 'jasperreports', version: '6.18.1'
 	// ICU4J for number to words in Spanish
 	implementation 'com.ibm.icu:icu4j:74.2'
+	implementation "jakarta.validation:jakarta.validation-api:4.0.0-M1"
 	/*implementation 'org.springframework.boot:spring-boot-starter-oauth2-resource-server'
 	implementation 'org.springframework.boot:spring-boot-starter-oauth2-client'
 	implementation 'io.jsonwebtoken:jjwt-api:0.12.5'
@@ -79,4 +84,15 @@ dependencies {
 
 test {
 	useJUnitPlatform()
+}
+
+tasks.register('copyDockerJar', Copy) {
+	dependsOn bootJar
+	from bootJar.archiveFile
+	into layout.projectDirectory.dir('docker')
+	rename { 'app.jar' }
+}
+
+bootJar {
+	finalizedBy copyDockerJar
 }

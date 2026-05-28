@@ -26,7 +26,7 @@ class SupplyOrderFactoryTest {
 
         @Test
         @DisplayName("Should create supply order successfully when all required fields are provided")
-        void shouldCreateSupplyOrderSuccessfullyWhenAllRequiredFieldsAreProvided() {
+        void shouldCreateSupplyOrderSuccessfullyWhenAllRequiredFieldsAreProvided() throws Exception {
             // Given
             SupplyOrder validSupplyOrder = SupplyOrderTestDataBuilder.createValidSupplyOrder();
 
@@ -43,7 +43,7 @@ class SupplyOrderFactoryTest {
 
         @Test
         @DisplayName("Should return same instance when valid supply order is provided")
-        void shouldReturnSameInstanceWhenValidSupplyOrderIsProvided() {
+        void shouldReturnSameInstanceWhenValidSupplyOrderIsProvided() throws Exception {
             // Given
             SupplyOrder validSupplyOrder = SupplyOrderTestDataBuilder.createValidSupplyOrder();
 
@@ -56,7 +56,7 @@ class SupplyOrderFactoryTest {
 
         @Test
         @DisplayName("Should create supply order with minimal required fields")
-        void shouldCreateSupplyOrderWithMinimalRequiredFields() {
+        void shouldCreateSupplyOrderWithMinimalRequiredFields() throws Exception {
             // Given
             SupplyOrder minimalSupplyOrder = SupplyOrder.builder()
                 .id("SO-MINIMAL")

@@ -1,8 +1,12 @@
 package co.com.datacom.domain.usecase.supplyorder;
 
+import co.com.datacom.domain.models.gateway.EmailGateway;
 import co.com.datacom.domain.models.shared.SupplierInfo;
 import co.com.datacom.domain.models.supplyorder.*;
 import co.com.datacom.domain.models.supplyorder.gateway.SupplyOrderRepository;
+import co.com.datacom.domain.models.terceros.gateway.TerceroDomainGateway;
+import co.com.datacom.domain.usecase.audit.RecordAuditEventUseCase;
+import co.com.datacom.repository.UsuarioRepository;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
@@ -20,6 +24,14 @@ class AssignAndProcurementFlowUseCaseTest {
 
         @Mock
         private SupplyOrderRepository repository;
+        @Mock
+        private UsuarioRepository userRepository;
+        @Mock
+        private TerceroDomainGateway terceroDomainGateway;
+        @Mock
+        private EmailGateway emailGateway;
+        @Mock
+        private RecordAuditEventUseCase recordAuditEventUseCase;
 
         private AssignSupplyOrderUseCase assign;
         private RejectAssignedSupplyOrderUseCase reject;
@@ -29,7 +41,8 @@ class AssignAndProcurementFlowUseCaseTest {
 
         @BeforeEach
         void setUp() {
-                assign = new AssignSupplyOrderUseCase(repository);
+                assign = new AssignSupplyOrderUseCase(repository, userRepository, terceroDomainGateway, emailGateway,
+                                recordAuditEventUseCase);
                 reject = new RejectAssignedSupplyOrderUseCase(repository);
                 updateSupplier = new UpdateSupplierForSupplyOrderUseCase(repository);
                 markReceived = new MarkOrderReceivedUseCase(repository);

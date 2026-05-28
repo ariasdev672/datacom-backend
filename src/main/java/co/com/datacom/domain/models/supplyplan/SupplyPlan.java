@@ -2,6 +2,7 @@ package co.com.datacom.domain.models.supplyplan;
 
 import lombok.Builder;
 import lombok.Data;
+import org.jetbrains.annotations.NotNull;
 
 import java.math.BigDecimal;
 import java.util.Calendar;

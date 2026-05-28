@@ -25,12 +25,12 @@ class SupplyOrderDetailTest {
         void shouldCreateSupplyOrderDetailWithAllFields() {
             // When
             SupplyOrderDetail detail = SupplyOrderDetail.builder()
-                .id("DETAIL-001")
-                .productName("Laptop Dell Inspiron")
-                .quantity(5)
-                .unit("unidad")
-                .unitPrice(new BigDecimal("2500000"))
-                .build();
+                    .id("DETAIL-001")
+                    .productName("Laptop Dell Inspiron")
+                    .quantity(5)
+                    .unit("unidad")
+                    .unitPrice(new BigDecimal("2500000"))
+                    .build();
 
             // Then
             assertThat(detail).isNotNull();
@@ -46,12 +46,12 @@ class SupplyOrderDetailTest {
         void shouldCreateSupplyOrderDetailWithMinimalRequiredFields() {
             // When
             SupplyOrderDetail detail = SupplyOrderDetail.builder()
-                .id("MIN-001")
-                .productName("Basic Product")
-                .quantity(1)
-                .unit("unit")
-                .unitPrice(BigDecimal.ONE)
-                .build();
+                    .id("MIN-001")
+                    .productName("Basic Product")
+                    .quantity(1)
+                    .unit("unit")
+                    .unitPrice(BigDecimal.ONE)
+                    .build();
 
             // Then
             assertThat(detail).isNotNull();
@@ -67,15 +67,16 @@ class SupplyOrderDetailTest {
         void shouldBeImmutableAfterCreation() {
             // Given
             SupplyOrderDetail detail = SupplyOrderDetail.builder()
-                .id("IMMUTABLE-001")
-                .productName("Test Product")
-                .quantity(2)
-                .unit("pieces")
-                .unitPrice(new BigDecimal("1000"))
-                .build();
+                    .id("IMMUTABLE-001")
+                    .productName("Test Product")
+                    .quantity(2)
+                    .unit("pieces")
+                    .unitPrice(new BigDecimal("1000"))
+                    .build();
 
             // When - attempt to verify immutability (compile-time check)
-            // Then - no setters should be available (this is a compile-time guarantee with Lombok @Data on final fields)
+            // Then - no setters should be available (this is a compile-time guarantee with
+            // Lombok @Data on final fields)
             assertThat(detail.getId()).isEqualTo("IMMUTABLE-001");
             assertThat(detail.getProductName()).isEqualTo("Test Product");
             assertThat(detail.getQuantity()).isEqualTo(2);
@@ -93,12 +94,12 @@ class SupplyOrderDetailTest {
         void shouldCalculateCorrectTotalForPositiveQuantityAndPrice() {
             // Given
             SupplyOrderDetail detail = SupplyOrderDetail.builder()
-                .id("CALC-001")
-                .productName("Laptop")
-                .quantity(3)
-                .unit("unidad")
-                .unitPrice(new BigDecimal("2500000"))
-                .build();
+                    .id("CALC-001")
+                    .productName("Laptop")
+                    .quantity(3)
+                    .unit("unidad")
+                    .unitPrice(new BigDecimal("2500000"))
+                    .build();
 
             // When
             BigDecimal total = detail.total();
@@ -112,12 +113,12 @@ class SupplyOrderDetailTest {
         void shouldCalculateTotalCorrectlyWithDecimalUnitPrice() {
             // Given
             SupplyOrderDetail detail = SupplyOrderDetail.builder()
-                .id("CALC-002")
-                .productName("Office Supplies")
-                .quantity(10)
-                .unit("pack")
-                .unitPrice(new BigDecimal("49.99"))
-                .build();
+                    .id("CALC-002")
+                    .productName("Office Supplies")
+                    .quantity(10)
+                    .unit("pack")
+                    .unitPrice(new BigDecimal("49.99"))
+                    .build();
 
             // When
             BigDecimal total = detail.total();
@@ -131,12 +132,12 @@ class SupplyOrderDetailTest {
         void shouldReturnZeroWhenQuantityIsZero() {
             // Given
             SupplyOrderDetail detail = SupplyOrderDetail.builder()
-                .id("ZERO-QUANTITY")
-                .productName("Product")
-                .quantity(0)
-                .unit("unit")
-                .unitPrice(new BigDecimal("1000"))
-                .build();
+                    .id("ZERO-QUANTITY")
+                    .productName("Product")
+                    .quantity(0)
+                    .unit("unit")
+                    .unitPrice(new BigDecimal("1000"))
+                    .build();
 
             // When
             BigDecimal total = detail.total();
@@ -150,12 +151,31 @@ class SupplyOrderDetailTest {
         void shouldReturnZeroWhenUnitPriceIsZero() {
             // Given
             SupplyOrderDetail detail = SupplyOrderDetail.builder()
-                .id("ZERO-PRICE")
-                .productName("Free Product")
-                .quantity(100)
-                .unit("unit")
-                .unitPrice(BigDecimal.ZERO)
-                .build();
+                    .id("ZERO-PRICE")
+                    .productName("Free Product")
+                    .quantity(100)
+                    .unit("unit")
+                    .unitPrice(BigDecimal.ZERO)
+                    .build();
+
+            // When
+            BigDecimal total = detail.total();
+
+            // Then
+            assertThat(total).isEqualByComparingTo(BigDecimal.ZERO);
+        }
+
+        @Test
+        @DisplayName("Should return zero when unit price is null")
+        void shouldReturnZeroWhenUnitPriceIsNull() {
+            // Given
+            SupplyOrderDetail detail = SupplyOrderDetail.builder()
+                    .id("NULL-PRICE")
+                    .productName("Missing Price Product")
+                    .quantity(10)
+                    .unit("unit")
+                    .unitPrice(null)
+                    .build();
 
             // When
             BigDecimal total = detail.total();
@@ -169,12 +189,12 @@ class SupplyOrderDetailTest {
         void shouldHandleLargeQuantitiesCorrectly() {
             // Given
             SupplyOrderDetail detail = SupplyOrderDetail.builder()
-                .id("LARGE-QUANTITY")
-                .productName("Bulk Item")
-                .quantity(1000000)
-                .unit("unit")
-                .unitPrice(new BigDecimal("0.01"))
-                .build();
+                    .id("LARGE-QUANTITY")
+                    .productName("Bulk Item")
+                    .quantity(1000000)
+                    .unit("unit")
+                    .unitPrice(new BigDecimal("0.01"))
+                    .build();
 
             // When
             BigDecimal total = detail.total();
@@ -188,12 +208,12 @@ class SupplyOrderDetailTest {
         void shouldHandleLargeUnitPricesCorrectly() {
             // Given
             SupplyOrderDetail detail = SupplyOrderDetail.builder()
-                .id("LARGE-PRICE")
-                .productName("Expensive Equipment")
-                .quantity(2)
-                .unit("unit")
-                .unitPrice(new BigDecimal("50000000"))
-                .build();
+                    .id("LARGE-PRICE")
+                    .productName("Expensive Equipment")
+                    .quantity(2)
+                    .unit("unit")
+                    .unitPrice(new BigDecimal("50000000"))
+                    .build();
 
             // When
             BigDecimal total = detail.total();
@@ -205,15 +225,16 @@ class SupplyOrderDetailTest {
         @ParameterizedTest
         @DisplayName("Should calculate total correctly for various quantity and price combinations")
         @MethodSource("quantityAndPriceCombinations")
-        void shouldCalculateTotalCorrectlyForVariousCombinations(int quantity, BigDecimal unitPrice, BigDecimal expectedTotal) {
+        void shouldCalculateTotalCorrectlyForVariousCombinations(int quantity, BigDecimal unitPrice,
+                BigDecimal expectedTotal) {
             // Given
             SupplyOrderDetail detail = SupplyOrderDetail.builder()
-                .id("PARAM-TEST")
-                .productName("Test Product")
-                .quantity(quantity)
-                .unit("unit")
-                .unitPrice(unitPrice)
-                .build();
+                    .id("PARAM-TEST")
+                    .productName("Test Product")
+                    .quantity(quantity)
+                    .unit("unit")
+                    .unitPrice(unitPrice)
+                    .build();
 
             // When
             BigDecimal total = detail.total();
@@ -224,15 +245,14 @@ class SupplyOrderDetailTest {
 
         static Stream<Arguments> quantityAndPriceCombinations() {
             return Stream.of(
-                Arguments.of(1, new BigDecimal("100"), new BigDecimal("100")),
-                Arguments.of(5, new BigDecimal("200"), new BigDecimal("1000")),
-                Arguments.of(10, new BigDecimal("99.99"), new BigDecimal("999.90")),
-                Arguments.of(100, new BigDecimal("1.50"), new BigDecimal("150.00")),
-                Arguments.of(3, new BigDecimal("2500000"), new BigDecimal("7500000")),
-                Arguments.of(1, new BigDecimal("0"), new BigDecimal("0")),
-                Arguments.of(0, new BigDecimal("1000"), new BigDecimal("0")),
-                Arguments.of(7, new BigDecimal("142857.14"), new BigDecimal("999999.98"))
-            );
+                    Arguments.of(1, new BigDecimal("100"), new BigDecimal("100")),
+                    Arguments.of(5, new BigDecimal("200"), new BigDecimal("1000")),
+                    Arguments.of(10, new BigDecimal("99.99"), new BigDecimal("999.90")),
+                    Arguments.of(100, new BigDecimal("1.50"), new BigDecimal("150.00")),
+                    Arguments.of(3, new BigDecimal("2500000"), new BigDecimal("7500000")),
+                    Arguments.of(1, new BigDecimal("0"), new BigDecimal("0")),
+                    Arguments.of(0, new BigDecimal("1000"), new BigDecimal("0")),
+                    Arguments.of(7, new BigDecimal("142857.14"), new BigDecimal("999999.98")));
         }
     }
 
@@ -245,12 +265,12 @@ class SupplyOrderDetailTest {
         void shouldHandleNegativeQuantity() {
             // Given
             SupplyOrderDetail detail = SupplyOrderDetail.builder()
-                .id("NEGATIVE-QUANTITY")
-                .productName("Return Item")
-                .quantity(-5)
-                .unit("unit")
-                .unitPrice(new BigDecimal("100"))
-                .build();
+                    .id("NEGATIVE-QUANTITY")
+                    .productName("Return Item")
+                    .quantity(-5)
+                    .unit("unit")
+                    .unitPrice(new BigDecimal("100"))
+                    .build();
 
             // When
             BigDecimal total = detail.total();
@@ -264,12 +284,12 @@ class SupplyOrderDetailTest {
         void shouldHandleNegativeUnitPrice() {
             // Given
             SupplyOrderDetail detail = SupplyOrderDetail.builder()
-                .id("NEGATIVE-PRICE")
-                .productName("Discount Item")
-                .quantity(3)
-                .unit("unit")
-                .unitPrice(new BigDecimal("-50"))
-                .build();
+                    .id("NEGATIVE-PRICE")
+                    .productName("Discount Item")
+                    .quantity(3)
+                    .unit("unit")
+                    .unitPrice(new BigDecimal("-50"))
+                    .build();
 
             // When
             BigDecimal total = detail.total();
@@ -283,12 +303,12 @@ class SupplyOrderDetailTest {
         void shouldHandleVerySmallDecimalValues() {
             // Given
             SupplyOrderDetail detail = SupplyOrderDetail.builder()
-                .id("SMALL-DECIMAL")
-                .productName("Micro Component")
-                .quantity(1000000)
-                .unit("unit")
-                .unitPrice(new BigDecimal("0.000001"))
-                .build();
+                    .id("SMALL-DECIMAL")
+                    .productName("Micro Component")
+                    .quantity(1000000)
+                    .unit("unit")
+                    .unitPrice(new BigDecimal("0.000001"))
+                    .build();
 
             // When
             BigDecimal total = detail.total();
@@ -302,12 +322,12 @@ class SupplyOrderDetailTest {
         void shouldHandleMaximumIntegerQuantity() {
             // Given
             SupplyOrderDetail detail = SupplyOrderDetail.builder()
-                .id("MAX-QUANTITY")
-                .productName("Bulk Product")
-                .quantity(Integer.MAX_VALUE)
-                .unit("unit")
-                .unitPrice(new BigDecimal("1"))
-                .build();
+                    .id("MAX-QUANTITY")
+                    .productName("Bulk Product")
+                    .quantity(Integer.MAX_VALUE)
+                    .unit("unit")
+                    .unitPrice(new BigDecimal("1"))
+                    .build();
 
             // When
             BigDecimal total = detail.total();
@@ -321,12 +341,12 @@ class SupplyOrderDetailTest {
         void shouldPreserveBigDecimalPrecisionInCalculations() {
             // Given
             SupplyOrderDetail detail = SupplyOrderDetail.builder()
-                .id("PRECISION-TEST")
-                .productName("Precision Item")
-                .quantity(3)
-                .unit("unit")
-                .unitPrice(new BigDecimal("33.333333"))
-                .build();
+                    .id("PRECISION-TEST")
+                    .productName("Precision Item")
+                    .quantity(3)
+                    .unit("unit")
+                    .unitPrice(new BigDecimal("33.333333"))
+                    .build();
 
             // When
             BigDecimal total = detail.total();
@@ -346,12 +366,12 @@ class SupplyOrderDetailTest {
         void shouldCalculateTotalForTypicalOfficeSuppliesOrder() {
             // Given - Typical office supplies scenario
             SupplyOrderDetail detail = SupplyOrderDetail.builder()
-                .id("OFFICE-001")
-                .productName("Office Chair")
-                .quantity(25)
-                .unit("unidad")
-                .unitPrice(new BigDecimal("350000"))
-                .build();
+                    .id("OFFICE-001")
+                    .productName("Office Chair")
+                    .quantity(25)
+                    .unit("unidad")
+                    .unitPrice(new BigDecimal("350000"))
+                    .build();
 
             // When
             BigDecimal total = detail.total();
@@ -365,12 +385,12 @@ class SupplyOrderDetailTest {
         void shouldCalculateTotalForHighValueTechnologyEquipment() {
             // Given - High-value tech equipment scenario
             SupplyOrderDetail detail = SupplyOrderDetail.builder()
-                .id("TECH-001")
-                .productName("Enterprise Server")
-                .quantity(2)
-                .unit("unidad")
-                .unitPrice(new BigDecimal("25000000"))
-                .build();
+                    .id("TECH-001")
+                    .productName("Enterprise Server")
+                    .quantity(2)
+                    .unit("unidad")
+                    .unitPrice(new BigDecimal("25000000"))
+                    .build();
 
             // When
             BigDecimal total = detail.total();
@@ -384,12 +404,12 @@ class SupplyOrderDetailTest {
         void shouldCalculateTotalForConsumableSuppliesWithFractionalPrices() {
             // Given - Consumables with fractional pricing
             SupplyOrderDetail detail = SupplyOrderDetail.builder()
-                .id("CONSUMABLE-001")
-                .productName("Printer Paper")
-                .quantity(50)
-                .unit("resma")
-                .unitPrice(new BigDecimal("12.50"))
-                .build();
+                    .id("CONSUMABLE-001")
+                    .productName("Printer Paper")
+                    .quantity(50)
+                    .unit("resma")
+                    .unitPrice(new BigDecimal("12.50"))
+                    .build();
 
             // When
             BigDecimal total = detail.total();
@@ -408,20 +428,20 @@ class SupplyOrderDetailTest {
         void shouldBeEqualWhenAllFieldsAreTheSame() {
             // Given
             SupplyOrderDetail detail1 = SupplyOrderDetail.builder()
-                .id("EQUAL-001")
-                .productName("Same Product")
-                .quantity(5)
-                .unit("unit")
-                .unitPrice(new BigDecimal("100"))
-                .build();
+                    .id("EQUAL-001")
+                    .productName("Same Product")
+                    .quantity(5)
+                    .unit("unit")
+                    .unitPrice(new BigDecimal("100"))
+                    .build();
 
             SupplyOrderDetail detail2 = SupplyOrderDetail.builder()
-                .id("EQUAL-001")
-                .productName("Same Product")
-                .quantity(5)
-                .unit("unit")
-                .unitPrice(new BigDecimal("100"))
-                .build();
+                    .id("EQUAL-001")
+                    .productName("Same Product")
+                    .quantity(5)
+                    .unit("unit")
+                    .unitPrice(new BigDecimal("100"))
+                    .build();
 
             // When & Then
             assertThat(detail1).isEqualTo(detail2);
@@ -433,20 +453,20 @@ class SupplyOrderDetailTest {
         void shouldNotBeEqualWhenIdsAreDifferent() {
             // Given
             SupplyOrderDetail detail1 = SupplyOrderDetail.builder()
-                .id("DIFFERENT-001")
-                .productName("Same Product")
-                .quantity(5)
-                .unit("unit")
-                .unitPrice(new BigDecimal("100"))
-                .build();
+                    .id("DIFFERENT-001")
+                    .productName("Same Product")
+                    .quantity(5)
+                    .unit("unit")
+                    .unitPrice(new BigDecimal("100"))
+                    .build();
 
             SupplyOrderDetail detail2 = SupplyOrderDetail.builder()
-                .id("DIFFERENT-002")
-                .productName("Same Product")
-                .quantity(5)
-                .unit("unit")
-                .unitPrice(new BigDecimal("100"))
-                .build();
+                    .id("DIFFERENT-002")
+                    .productName("Same Product")
+                    .quantity(5)
+                    .unit("unit")
+                    .unitPrice(new BigDecimal("100"))
+                    .build();
 
             // When & Then
             assertThat(detail1).isNotEqualTo(detail2);
@@ -457,23 +477,23 @@ class SupplyOrderDetailTest {
         void shouldNotBeEqualWhenQuantitiesAreDifferent() {
             // Given
             SupplyOrderDetail detail1 = SupplyOrderDetail.builder()
-                .id("SAME-ID")
-                .productName("Same Product")
-                .quantity(5)
-                .unit("unit")
-                .unitPrice(new BigDecimal("100"))
-                .build();
+                    .id("SAME-ID")
+                    .productName("Same Product")
+                    .quantity(5)
+                    .unit("unit")
+                    .unitPrice(new BigDecimal("100"))
+                    .build();
 
             SupplyOrderDetail detail2 = SupplyOrderDetail.builder()
-                .id("SAME-ID")
-                .productName("Same Product")
-                .quantity(10)
-                .unit("unit")
-                .unitPrice(new BigDecimal("100"))
-                .build();
+                    .id("SAME-ID")
+                    .productName("Same Product")
+                    .quantity(10)
+                    .unit("unit")
+                    .unitPrice(new BigDecimal("100"))
+                    .build();
 
             // When & Then
             assertThat(detail1).isNotEqualTo(detail2);
         }
     }
-} 
+}

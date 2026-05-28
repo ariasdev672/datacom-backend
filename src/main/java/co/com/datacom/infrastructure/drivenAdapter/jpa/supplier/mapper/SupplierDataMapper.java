@@ -2,6 +2,8 @@ package co.com.datacom.infrastructure.drivenAdapter.jpa.supplier.mapper;
 
 import co.com.datacom.domain.models.supplier.Supplier;
 import co.com.datacom.infrastructure.drivenAdapter.jpa.supplier.data.SupplierData;
+import co.com.datacom.domain.models.supplier.AllyType;
+import co.com.datacom.domain.models.supplier.Gender;
 
 public class SupplierDataMapper {
     private SupplierDataMapper() {
@@ -19,6 +21,13 @@ public class SupplierDataMapper {
                 .phone(supplier.getPhone())
                 .email(supplier.getEmail())
                 .contactName(supplier.getContactName())
+                .allyType(supplier.getAllyType() != null ? supplier.getAllyType().name() : null)
+                .birthDate(supplier.getBirthDate())
+                .gender(supplier.getGender() != null ? supplier.getGender().name() : null)
+                .institutionalEmail(supplier.getInstitutionalEmail())
+                .municipalityCode(supplier.getMunicipalityCode())
+                .departmentCode(supplier.getDepartmentCode())
+                .localLabor(supplier.getLocalLabor())
                 .build();
     }
 
@@ -33,6 +42,13 @@ public class SupplierDataMapper {
                 .phone(data.getPhone())
                 .email(data.getEmail())
                 .contactName(data.getContactName())
+                .allyType(data.getAllyType() != null ? AllyType.valueOf(data.getAllyType()) : null)
+                .birthDate(data.getBirthDate())
+                .gender(data.getGender() != null ? Gender.valueOf(data.getGender()) : null)
+                .institutionalEmail(data.getInstitutionalEmail())
+                .municipalityCode(data.getMunicipalityCode())
+                .departmentCode(data.getDepartmentCode())
+                .localLabor(data.getLocalLabor())
                 .build();
     }
 }

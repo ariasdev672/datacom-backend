@@ -3,6 +3,7 @@ package co.com.datacom.config;
 import co.com.datacom.domain.models.gateway.EmailGateway;
 import co.com.datacom.domain.models.project.Project;
 import co.com.datacom.domain.models.project.gateway.ProjectRepository;
+import co.com.datacom.domain.models.purchaseorder.PurchaseOrderStatus;
 import co.com.datacom.domain.models.shared.SupplierInfo;
 import co.com.datacom.domain.models.supplyorder.SupplyOrder;
 import co.com.datacom.domain.models.purchaseorder.PurchaseOrder;
@@ -192,6 +193,11 @@ public class DefaultBeanConfig {
         public Optional<PurchaseOrder> findById(String id) {
             log.info("Usando PurchaseOrderRepository.findById sin implementación");
             return Optional.empty();
+        }
+
+        @Override
+        public void updateStatus(String id, PurchaseOrderStatus newStatus) {
+            log.info("Usando PurchaseOrderRepository.updateStatus sin implementación");
         }
     };
 }

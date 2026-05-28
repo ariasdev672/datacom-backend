@@ -10,24 +10,24 @@ import java.util.Collections;
 import java.util.List;
 
 public class ResponseFactory {
-    public static <T> ResponseEntity<ResponseDTO<T>> http200(String message, T data) {
+    public static <T> ResponseEntity<ResponseDTO<?>> http200(String message, T data) {
         return sucess(HttpStatus.OK, message, data);
     }
 
-    public static <T> ResponseEntity<ResponseDTO<T>> http201(String message, T data) {
+    public static <T> ResponseEntity<ResponseDTO<?>> http201(String message, T data) {
         return sucess(HttpStatus.CREATED, message, data);
     }
 
-    public static <T> ResponseDTO<T> http400(String message, List<ResponseErrorDTO> data) {
+    public static <T> ResponseEntity<ResponseDTO<?>> http400(String message, List<ResponseErrorDTO> data) {
         return error(400, message, data);
     }
 
-    public static <T> ResponseDTO<T> http500(String message, List<ResponseErrorDTO> data) {
+    public static <T> ResponseEntity<ResponseDTO<?>> http500(String message, List<ResponseErrorDTO> data) {
         return error(500, message, data);
     }
 
-    private static <T> ResponseEntity<ResponseDTO<T>> sucess(HttpStatus code, String message, T data) {
-        return new ResponseEntity<>(ResponseDTO.<T>builder()
+    private static <T> ResponseEntity<ResponseDTO<?>> sucess(HttpStatus code, String message, T data) {
+        return new ResponseEntity<>(ResponseDTO.builder()
                 .id(LocalDateTime.now().toString())
                 .status(code.value())
                 .message(message)
@@ -36,12 +36,12 @@ public class ResponseFactory {
                 .build(), code );
     }
 
-    private static <T> ResponseDTO<T> error(int code, String message, List<ResponseErrorDTO> data) {
-        return ResponseDTO.<T>builder()
+    private static <T> ResponseEntity<ResponseDTO<?>> error(int code, String message, List<ResponseErrorDTO> data) {
+        return new ResponseEntity<>(ResponseDTO.builder()
                 .id(LocalDateTime.now().toString())
                 .status(code)
                 .message(message)
                 .errors(data)
-                .build();
+                .build(), HttpStatus.valueOf(code));
     }
 }

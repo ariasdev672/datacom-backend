@@ -2,6 +2,7 @@ package co.com.datacom.infrastructure.drivenAdapter.jpa.purchaseorder.adapters;
 
 import co.com.datacom.domain.models.purchaseorder.PurchaseOrder;
 import co.com.datacom.domain.models.purchaseorder.gateway.PurchaseOrderRepository;
+import co.com.datacom.domain.models.purchaseorder.PurchaseOrderStatus;
 import co.com.datacom.infrastructure.drivenAdapter.jpa.purchaseorder.PurchaseOrderCodeGenerator;
 import co.com.datacom.infrastructure.drivenAdapter.jpa.purchaseorder.PurchaseOrderDataRepository;
 import co.com.datacom.infrastructure.drivenAdapter.jpa.purchaseorder.data.PurchaseOrderData;
@@ -45,5 +46,16 @@ public class PurchaseOrderDataRepositoryAdapter implements PurchaseOrderReposito
     @Override
     public Optional<PurchaseOrder> findById(String id) {
         return repository.findById(id).map(po -> PurchaseOrderDataMapper.toDomain(po, po.getItems()));
+    }
+
+    @Override
+    public void updateStatus(String id, PurchaseOrderStatus newStatus) {
+        var dataOpt = repository.findById(id);
+        if (dataOpt.isEmpty()) {
+            throw new IllegalArgumentException("PurchaseOrder no encontrada con ID: " + id);
+        }
+        var data = dataOpt.get();
+        data.setStatus(newStatus);
+        repository.save(data);
     }
 }

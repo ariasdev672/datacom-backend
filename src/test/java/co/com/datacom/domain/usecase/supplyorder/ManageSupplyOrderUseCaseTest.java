@@ -56,7 +56,7 @@ class ManageSupplyOrderUseCaseTest {
 
         @Test
         @DisplayName("Debe crear nueva SupplyOrder cuando no existe en BD")
-        void shouldCreateNewSupplyOrderWhenNotExistsInDB() {
+        void shouldCreateNewSupplyOrderWhenNotExistsInDB() throws Exception {
             // Given
             SupplyOrder newSupplyOrder = SupplyOrderTestDataBuilder.createValidSupplyOrder();
             SupplyPlanItem validPlanItem = createValidPlanItem();
@@ -77,7 +77,7 @@ class ManageSupplyOrderUseCaseTest {
 
         @Test
         @DisplayName("Debe actualizar SupplyOrder cuando ya existe en BD")
-        void shouldUpdateSupplyOrderWhenExistsInDB() {
+        void shouldUpdateSupplyOrderWhenExistsInDB() throws Exception {
             // Given
             SupplyOrder existingOrder = SupplyOrderTestDataBuilder.createValidSupplyOrder();
             SupplyOrder updatedOrder = existingOrder.toBuilder()
@@ -104,7 +104,7 @@ class ManageSupplyOrderUseCaseTest {
 
         @Test
         @DisplayName("Debe conservar aprobaciones existentes al actualizar")
-        void shouldPreserveExistingApprovalsWhenUpdating() {
+        void shouldPreserveExistingApprovalsWhenUpdating() throws Exception {
             // Given
             SupplyOrderApprover approvedApprover = SupplyOrderTestDataBuilder.createApprovedApprover(
                     "1", "user1", "user1@test.com", "LIDER");
@@ -155,7 +155,7 @@ class ManageSupplyOrderUseCaseTest {
 
         @Test
         @DisplayName("Debe devolver presupuesto de planItems removidos")
-        void shouldReturnBudgetForRemovedPlanItems() {
+        void shouldReturnBudgetForRemovedPlanItems() throws Exception {
             // Given
             SupplyOrderPlanItem existingItem1 = SupplyOrderTestDataBuilder.createPlanItem(
                     "1", "PLAN-ITEM-001", 60.0, new BigDecimal("1500000"));
@@ -192,7 +192,7 @@ class ManageSupplyOrderUseCaseTest {
 
         @Test
         @DisplayName("No debe enviar correo si no hay nuevos aprobadores")
-        void shouldNotSendEmailIfNoNewApprovers() {
+        void shouldNotSendEmailIfNoNewApprovers() throws Exception {
             // Given
             SupplyOrder existingOrder = SupplyOrderTestDataBuilder.createValidSupplyOrder();
             SupplyOrder updatedOrder = existingOrder.toBuilder()
@@ -248,7 +248,7 @@ class ManageSupplyOrderUseCaseTest {
 
         @Test
         @DisplayName("Método create() debe mantener compatibilidad con tests existentes")
-        void createMethodShouldMaintainCompatibility() {
+        void createMethodShouldMaintainCompatibility() throws Exception {
             // Given
             SupplyOrder validSupplyOrder = SupplyOrderTestDataBuilder.createValidSupplyOrder();
             SupplyPlanItem validPlanItem = createValidPlanItem();

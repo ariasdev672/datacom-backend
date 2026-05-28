@@ -8,7 +8,11 @@ public enum SupplyPlanStatus {
     ACTIVE("Activo"),
     INACTIVE("Inactivo"),
     COMPLETED("Completado"),
-    CANCELLED("Cancelado");
+    CANCELLED("Cancelado"),
+    PENDING("Pendiente"),
+    PENDING_SUPPLY("Suministro Pendiente"),
+    REJECTED("Rechazado"),
+    PENDING_AUTHORIZATION("Pendiente de Autorización");
 
     private final String description;
 

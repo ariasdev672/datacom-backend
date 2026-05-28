@@ -3,8 +3,6 @@ package co.com.datacom.config.multitenant;
 import jakarta.servlet.*;
 import jakarta.servlet.http.HttpServletRequest;
 import lombok.extern.slf4j.Slf4j;
-import org.springframework.core.annotation.Order;
-import org.springframework.stereotype.Component;
 
 import java.io.IOException;
 @Slf4j
@@ -20,7 +18,7 @@ public class TenantFilter implements Filter {
         try {
             chain.doFilter(request, response);
         } finally {
-            TenantContext.setCurrentTenant("");
+            TenantContext.clear();
         }
 
     }

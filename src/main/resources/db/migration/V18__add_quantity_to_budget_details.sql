@@ -1,0 +1,2 @@
+ALTER TABLE budget_details
+    ADD COLUMN IF NOT EXISTS quantity INT NOT NULL DEFAULT 1;

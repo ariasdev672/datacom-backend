@@ -76,7 +76,7 @@ public class ManageSupplyOrderUseCase {
     /**
      * Método público principal que determina si crear o actualizar una SupplyOrder
      */
-    public void manage(SupplyOrder supplyOrder) {
+    public void manage(SupplyOrder supplyOrder) throws Exception {
         log.info("Gestionando SupplyOrder: {}", supplyOrder.getId());
 
         if (isNewSupplyOrder(supplyOrder)) {
@@ -91,7 +91,7 @@ public class ManageSupplyOrderUseCase {
     /**
      * Método público para mantener compatibilidad con tests existentes
      */
-    public void create(SupplyOrder supplyOrder) {
+    public void create(SupplyOrder supplyOrder) throws Exception {
         createSupplyOrder(supplyOrder);
     }
 
@@ -118,7 +118,7 @@ public class ManageSupplyOrderUseCase {
     /**
      * Lógica privada para crear una nueva SupplyOrder
      */
-    private void createSupplyOrder(SupplyOrder supplyOrder) {
+    private void createSupplyOrder(SupplyOrder supplyOrder) throws Exception {
         log.info("Validando nueva solicitud de abastecimiento");
         SupplyOrder order = SupplyOrderFactory.create(supplyOrder);
         // Asignar allocatedAmount (Monto asignado a cada plan dentro de la orden) a planItems basado en porcentaje y total de orden

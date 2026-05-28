@@ -51,6 +51,14 @@ public class GetSupplyPlansUseCase {
     }
 
     /**
+     * Obtiene todos los planes (sin filtro de estado)
+     */
+    public List<SupplyPlan> getAllPlans() {
+        log.info("Buscando todos los planes de abastecimiento");
+        return repository.findAll();
+    }
+
+    /**
      * Obtiene planes por propietario y año
      */
     public List<SupplyPlan> getByOwnerIdAndYear(String ownerId, int year) {

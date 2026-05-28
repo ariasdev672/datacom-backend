@@ -87,7 +87,7 @@ public class SupplyOrder {
             return BigDecimal.ZERO;
         }
         return details.stream()
-                .map(SupplyOrderDetail::total)
+                .map(detail -> detail.total() != null ? detail.total() : BigDecimal.ZERO)
                 .reduce(BigDecimal.ZERO, BigDecimal::add);
     }
 
@@ -117,7 +117,7 @@ public class SupplyOrder {
             return BigDecimal.ZERO;
         }
         return planItems.stream()
-                .map(SupplyOrderPlanItem::getAllocatedAmount)
+                .map(item -> item.getAllocatedAmount() != null ? item.getAllocatedAmount() : BigDecimal.ZERO)
                 .reduce(BigDecimal.ZERO, BigDecimal::add);
     }
 

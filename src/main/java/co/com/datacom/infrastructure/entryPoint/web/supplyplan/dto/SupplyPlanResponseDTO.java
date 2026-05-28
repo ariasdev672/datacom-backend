@@ -6,7 +6,6 @@ import lombok.Data;
 import lombok.NoArgsConstructor;
 
 import java.math.BigDecimal;
-import java.util.Calendar;
 import java.util.List;
 
 @Data
@@ -21,12 +20,12 @@ public class SupplyPlanResponseDTO {
     private int year;
     private String status;
     private String statusDescription;
-    private Calendar startDate;
-    private Calendar endDate;
+    private String startDate;
+    private String endDate;
     private BigDecimal totalBudget;
     private BigDecimal usedBudget;
     private BigDecimal availableBudget;
-    private Calendar createdAt;
-    private Calendar updatedAt;
+    private String createdAt;
+    private String updatedAt;
     private List<SupplyPlanItemResponseDTO> items;
 } 

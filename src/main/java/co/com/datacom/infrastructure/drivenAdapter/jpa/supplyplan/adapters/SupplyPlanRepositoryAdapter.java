@@ -16,6 +16,7 @@ import org.springframework.stereotype.Repository;
 import java.util.List;
 import java.util.Optional;
 import java.util.stream.Collectors;
+import org.springframework.transaction.annotation.Transactional;
 
 @Repository
 @RequiredArgsConstructor
@@ -77,6 +78,17 @@ public class SupplyPlanRepositoryAdapter implements SupplyPlanRepository {
         log.debug("Buscando todos los planes activos");
         
         return supplyPlanDataRepository.findByStatus(SupplyPlanStatus.ACTIVE)
+                .stream()
+                .map(SupplyPlanDataMapper::toEntity)
+                .collect(Collectors.toList());
+    }
+
+    @Override
+    @Transactional(readOnly = true)
+    public List<SupplyPlan> findAll() {
+        log.debug("Buscando todos los planes de abastecimiento (todos los estados)");
+        
+        return supplyPlanDataRepository.findAll()
                 .stream()
                 .map(SupplyPlanDataMapper::toEntity)
                 .collect(Collectors.toList());

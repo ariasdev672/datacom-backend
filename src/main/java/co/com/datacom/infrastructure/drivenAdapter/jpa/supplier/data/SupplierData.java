@@ -12,6 +12,7 @@ import lombok.ToString;
 import lombok.experimental.SuperBuilder;
 
 import java.io.Serializable;
+import java.time.LocalDate;
 
 @Entity
 @Table(name = "sp_suppliers")
@@ -41,4 +42,25 @@ public class SupplierData extends AuditField implements Serializable {
 
     @Column(name = "contact_name", length = 150)
     private String contactName;
+
+    @Column(name = "ally_type", length = 30)
+    private String allyType; // SUPPLIER, CONTRACTOR
+
+    @Column(name = "birth_date")
+    private LocalDate birthDate;
+
+    @Column(name = "gender", length = 20)
+    private String gender; // MALE, FEMALE, OTHER
+
+    @Column(name = "institutional_email", length = 150)
+    private String institutionalEmail;
+
+    @Column(name = "municipality_code", length = 20)
+    private String municipalityCode;
+
+    @Column(name = "department_code", length = 20)
+    private String departmentCode;
+
+    @Column(name = "local_labor")
+    private Boolean localLabor;
 }

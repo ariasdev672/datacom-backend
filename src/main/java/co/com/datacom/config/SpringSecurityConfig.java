@@ -14,8 +14,16 @@ import org.springframework.security.config.http.SessionCreationPolicy;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.security.web.SecurityFilterChain;
+import org.springframework.security.web.util.matcher.AntPathRequestMatcher;
 
-@EnableMethodSecurity(prePostEnabled = true)//Para activar las anotaciones de seguridad en el controller
+import org.springframework.security.config.Customizer;
+import org.springframework.web.cors.CorsConfiguration;
+import org.springframework.web.cors.CorsConfigurationSource;
+import org.springframework.web.cors.UrlBasedCorsConfigurationSource;
+
+import java.util.Arrays;
+
+@EnableMethodSecurity(prePostEnabled = true) // Para activar las anotaciones de seguridad en el controller
 @Configuration
 public class SpringSecurityConfig {
 
@@ -27,23 +35,48 @@ public class SpringSecurityConfig {
     }
 
     @Bean
-    PasswordEncoder passwordEncoder(){
+    PasswordEncoder passwordEncoder() {
         return new BCryptPasswordEncoder();
     }
 
     @Bean
     SecurityFilterChain filterChain(HttpSecurity http) throws Exception {
         return http.authorizeHttpRequests((authz) -> authz
-                        .requestMatchers("/jac/*").permitAll()
-                        //.requestMatchers("/api/supply-order/*").permitAll()
-                        .requestMatchers("/api/users").permitAll()
-                        //.requestMatchers("/api/users").hasRole("ADMIN")
-                        .requestMatchers(HttpMethod.GET,"/api/users").hasAnyRole("USER", "ADMIN")
-                        .anyRequest().authenticated())
+                .requestMatchers(HttpMethod.OPTIONS, "/**").permitAll()
+                .requestMatchers("/jac/*").permitAll()
+                // Dashboard legacy (Vue PageHome / widgets): agregados públicos sin JWT
+                .requestMatchers(HttpMethod.GET, "/encuesta/total-encuestas-modulos").permitAll()
+                .requestMatchers(HttpMethod.GET, "/encuesta/encuestas-por-departamentos").permitAll()
+                // .requestMatchers("/api/supply-order/*").permitAll()
+                .requestMatchers("/api/users").permitAll()
+                .requestMatchers(HttpMethod.POST, "/api/v1/terceros").permitAll()
+                .requestMatchers(HttpMethod.GET, "/api/v1/terceros").permitAll()
+                .requestMatchers("/api/v1/ordenes-compra/**").permitAll()
+                .requestMatchers("/api/v1/solicitudes-terrestre/**").permitAll()
+                .requestMatchers(new AntPathRequestMatcher("/api/v1/cost-center/**")).permitAll()
+                .requestMatchers(new AntPathRequestMatcher("/api/v1/budget/**")).permitAll()
+                // .requestMatchers("/api/users").hasRole("ADMIN")
+                .requestMatchers(HttpMethod.GET, "/api/users").hasAnyRole("USER", "ADMIN")
+                .anyRequest().authenticated())
                 .addFilter(new JwtAuthenticationFilter(authenticationManager()))
                 .addFilter(new JwtValidationFilter(authenticationManager()))
                 .csrf(config -> config.disable())
+                .cors(Customizer.withDefaults())
                 .sessionManagement(management -> management.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
                 .build();
+    }
+
+    @Bean
+    CorsConfigurationSource corsConfigurationSource() {
+        CorsConfiguration configuration = new CorsConfiguration();
+        configuration.setAllowedOrigins(
+                Arrays.asList("http://localhost:8080", "http://localhost:4422", "http://localhost:4423"));
+        configuration.setAllowedMethods(Arrays.asList("GET", "POST", "PUT", "DELETE", "PATCH", "OPTIONS"));
+        configuration.setAllowedHeaders(
+                Arrays.asList("Authorization", "Content-Type", "Origin", "Accept", "X-Requested-With", "X-Tenantid"));
+        configuration.setAllowCredentials(true);
+        UrlBasedCorsConfigurationSource source = new UrlBasedCorsConfigurationSource();
+        source.registerCorsConfiguration("/**", configuration);
+        return source;
     }
 }

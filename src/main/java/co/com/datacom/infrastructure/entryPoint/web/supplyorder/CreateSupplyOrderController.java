@@ -26,7 +26,7 @@ public class CreateSupplyOrderController {
 
     @PostMapping(value = "/api/supply-order/", produces = MediaType.APPLICATION_JSON_VALUE, consumes = MediaType.APPLICATION_JSON_VALUE)
     public ResponseEntity<Response<String>> createSupplyOrder(
-            @Valid @RequestBody SupplyOrderRequest request) {
+            @Valid @RequestBody SupplyOrderRequest request) throws Exception {
         log.info("[Controller] Solicitud recibida: {}", request.getId());
         createSupplyOrderUseCase.execute(SupplyOrderRequestMapper.toEntity(request));
         return ResponseEntity.ok(

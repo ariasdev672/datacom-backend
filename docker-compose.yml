@@ -1,27 +1,50 @@
-version: '3'
-
+# Backend + MariaDB. Stack completo con frontend: ../docker-compose.yml
 services:
   mariadb:
-    container_name: mariadb
-    image: mariadb:latest
+    container_name: mariadb-server
+    image: mariadb:10.11
+
+    restart: unless-stopped
     environment:
-      MARIADB_ROOT_PASSWORD: Stapp2022*
+      MARIADB_ROOT_PASSWORD: datacom1234
+      MARIADB_DATABASE: datacomdb
+      MARIADB_USER: root
+      MARIADB_PASSWORD: datacom1234
     ports:
-      - 3308:3306
+      - "3309:3306" # host:contenedor (3307 suele estar ocupado)
+    volumes:
+      - ~/datacom/mysql:/var/lib/mysql
+    command: --innodb-use-native-aio=0
     networks:
       - datacom-net
 
-  datacom-app:
-    container_name: datacom_app_1
-    image: datacom-api:latest
-    build: .
+  datacom-backend:
+    build:
+      context: .
+      dockerfile: Dockerfile.build
+    image: datacom-backend:latest
+    container_name: datacom-backend
+    restart: unless-stopped
     depends_on:
       - mariadb
     ports:
-      - 80:28181
+      - "3310:3310"
+    # La config de tenants va embebida en la imagen (allTenants-docker ? allTenants).
+    # Para sobrescribir en runtime, descomente y asegure que la carpeta tenga *.properties:
+    # volumes:
+    #   - ./allTenants-docker:/app/allTenants:ro
+
+    environment:
+      SPRING_PROFILES_ACTIVE: docker
+      DATACOM_MULTITENANT_ENABLED: "false"
+      SPRING_DATASOURCE_URL: jdbc:mariadb://mariadb:3306/datacomdb?allowPublicKeyRetrieval=true&createDatabaseIfNotExist=true
+      SPRING_DATASOURCE_USERNAME: root
+      SPRING_DATASOURCE_PASSWORD: datacom1234
+      SPRING_DATASOURCE_DRIVER_CLASS_NAME: org.mariadb.jdbc.Driver
     networks:
       - datacom-net
 
 networks:
   datacom-net:
+    name: datacom-net
     driver: bridge

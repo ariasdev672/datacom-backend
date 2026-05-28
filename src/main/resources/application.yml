@@ -1,9 +1,19 @@
 server:
   servlet:
     context-path:
-  port: ${PORT:28181}
-   
+  port: 3310
+
 spring:
+  datasource:
+    url: jdbc:mariadb://mariadb:3306/datacomdb?allowPublicKeyRetrieval=true&createDatabaseIfNotExist=true
+    username: root
+    password: ${DB_PASSWORD}
+    driver-class-name: org.mariadb.jdbc.Driver
+    hikari:
+      maximum-pool-size: 10
+      connection-timeout: 30000
+      idle-timeout: 700000
+      max-lifetime: 1800000
   servlet:
     multipart:
       max-file-size: -1
@@ -14,14 +24,29 @@ spring:
       naming:
         physical-strategy: org.hibernate.boot.model.naming.PhysicalNamingStrategyStandardImpl
       ddl-auto: update
+      show-sql: true
     properties:
       hibernate:
         dialect: org.hibernate.dialect.MariaDB103Dialect
+        format_sql: true
+        jdbc:
+          batch_size: 20
+          #database-platform: org.hibernate.dialect.H2Dialect
+          hibernate:
+            ddl-auto: create-drop
+          show-sql: true
+
+        h2:
+          console:
+            enabled: true
+            path: /h2-console
 
 tenant-id: ${AZURE_TENANT_ID}
 client-id: ${AZURE_CLIENT_ID}
 client-secret: ${AZURE_CLIENT_SECRET}
 datacom:
+  multitenant:
+    enabled: ${DATACOM_MULTITENANT_ENABLED:true}
   defaultTenant: tenant_fodc
   path-files: /home/datacom/datacom-backend/upload
   #path-files: /home/enarvaezo/code/datacom-project/upload
@@ -29,3 +54,42 @@ datacom:
   # Template para construir el enlace de aprobación en los correos.
   # Use {id} como placeholder del identificador de la solicitud.
   approval-url-template: http://datacom.fodc.org.co/#/abastecimiento/aprobaciones
+
+  # Configuración del módulo de soporte
+  support:
+    upload-dir: uploads/support
+    max-file-size: 5242880
+    allowed-extensions: jpg,jpeg,png,pdf,docx
+    max-attachments-per-request: 5
+
+# server:
+#   servlet:
+#     context-path:
+#   port: ${PORT:28181}
+
+# spring:
+#   servlet:
+#     multipart:
+#       max-file-size: -1
+#       max-request-size: -1
+#   jpa:
+#     show-sql: true
+#     hibernate:
+#       naming:
+#         physical-strategy: org.hibernate.boot.model.naming.PhysicalNamingStrategyStandardImpl
+#       ddl-auto: update
+#     properties:
+#       hibernate:
+#         dialect: org.hibernate.dialect.MariaDB103Dialect
+
+# tenant-id: ${AZURE_TENANT_ID}
+# client-id: ${AZURE_CLIENT_ID}
+# client-secret: ${AZURE_CLIENT_SECRET}
+# datacom:
+#   defaultTenant: tenant_fodc
+#   path-files: /home/datacom/datacom-backend/upload
+#   #path-files: /home/enarvaezo/code/datacom-project/upload
+#   path-files-local: C:\\Users\\enarv\\Documentos\\code\\upload
+#   # Template para construir el enlace de aprobación en los correos.
+#   # Use {id} como placeholder del identificador de la solicitud.
+#   approval-url-template: http://datacom.fodc.org.co/#/abastecimiento/aprobaciones

@@ -31,7 +31,7 @@ public class JpaUserDetailsService implements UserDetailsService {
         User user = userOptional.orElseThrow();
 
         List<GrantedAuthority> authorities = user.getRoles().stream()
-                .map(role -> new SimpleGrantedAuthority(role.getNombre()))
+                .map(role -> new SimpleGrantedAuthority(toSpringAuthority(role.getNombre())))
                 .collect(Collectors.toList());
 
         return new CustomUserDetail(user.getUsername(), user.getPassword(),
@@ -42,5 +42,17 @@ public class JpaUserDetailsService implements UserDetailsService {
                 authorities,
                 user.getTenant()
         );
+    }
+
+    /** Spring interpreta {@code hasRole("X")} como authority {@code ROLE_X}. */
+    private static String toSpringAuthority(String nombreRol) {
+        if (nombreRol == null || nombreRol.isBlank()) {
+            return "ROLE_USER";
+        }
+        String n = nombreRol.trim();
+        if (n.startsWith("ROLE_")) {
+            return n;
+        }
+        return "ROLE_" + n;
     }
 }

@@ -34,7 +34,7 @@ public class SupplyOrderData extends AuditField implements Serializable {
     @Column(name = "subdireccion", nullable = false, length = 100)
     private String subdireccion;
 
-    @Column(name="available_budget", columnDefinition="Decimal(10,2) default '0.00'")
+    @Column(name = "available_budget", columnDefinition = "Decimal(10,2) default '0.00'")
     private BigDecimal availableBudget;
 
     @Enumerated(EnumType.STRING)
@@ -139,10 +139,7 @@ public class SupplyOrderData extends AuditField implements Serializable {
     @Column(name = "proc_assignment_date")
     private Calendar procurementAssignmentDate;
 
-    @Embedded
-    private SupplierData supplier;
-
-    @Embedded
-    private SatisfactionReceiptData satisfactionReceipt;
+    // Campos supplier y satisfactionReceipt removidos; ahora se manejan fuera del
+    // entity
 
 }
