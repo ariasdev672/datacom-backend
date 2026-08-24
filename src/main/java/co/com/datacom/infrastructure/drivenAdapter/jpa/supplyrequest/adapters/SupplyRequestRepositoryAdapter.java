@@ -45,7 +45,23 @@ public class SupplyRequestRepositoryAdapter implements SupplyRequestRepository {
     @Override
     @Transactional(readOnly = true)
     public Optional<SupplyRequest> findById(String id) {
-        return repository.findById(id).map(SupplyRequestDataMapper::toEntity);
+        return repository.findByIdWithProjects(id).map(data -> {
+            initializeLazyCollections(data);
+            return SupplyRequestDataMapper.toEntity(data);
+        });
+    }
+
+    private void initializeLazyCollections(SupplyRequestData data) {
+        if (data.getProyectos() != null) {
+            data.getProyectos().forEach(project -> {
+                if (project.getProductosServicios() != null) {
+                    project.getProductosServicios().size();
+                }
+            });
+        }
+        if (data.getHistorial() != null) {
+            data.getHistorial().size();
+        }
     }
 
     @Override

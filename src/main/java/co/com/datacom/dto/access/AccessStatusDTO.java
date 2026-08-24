@@ -16,4 +16,11 @@ import lombok.NoArgsConstructor;
 public class AccessStatusDTO {
     private boolean hasAccess;
     private Long accessId;
+    /** Username actual (solo cuando hasAccess es true). */
+    private String username;
+    private Boolean active;
+    private Boolean forcePasswordChange;
+    private Boolean sendWelcomeEmail;
+    private Boolean requireMfa;
+    private String accessToken;
 }

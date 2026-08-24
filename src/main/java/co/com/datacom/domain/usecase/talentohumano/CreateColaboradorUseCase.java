@@ -37,13 +37,13 @@ public class CreateColaboradorUseCase {
 
     private void validateColaborador(Colaborador c) {
         if (c.getNombreCompleto() == null || c.getNombreCompleto().trim().isEmpty()) {
-            throw BusinessException.Type.INVALID_AMOUNT_OR_DELIVERY_DATE.build(); // Reusando tipos existentes por ahora
+            throw BusinessException.Type.INVALID_COLABORADOR_NOMBRE.build();
         }
         if (c.getNumeroDocumento() == null || c.getNumeroDocumento().trim().isEmpty()) {
-            throw BusinessException.Type.INVALID_AMOUNT_OR_DELIVERY_DATE.build();
+            throw BusinessException.Type.INVALID_COLABORADOR_DOCUMENTO.build();
         }
         if (c.getCorreoElectronico() == null || !c.getCorreoElectronico().contains("@")) {
-            throw BusinessException.Type.INVALID_AMOUNT_OR_DELIVERY_DATE.build();
+            throw BusinessException.Type.INVALID_COLABORADOR_CORREO.build();
         }
     }
 }

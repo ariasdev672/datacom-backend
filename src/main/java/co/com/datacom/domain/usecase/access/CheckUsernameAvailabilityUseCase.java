@@ -1,6 +1,6 @@
 package co.com.datacom.domain.usecase.access;
 
-import co.com.datacom.domain.models.access.gateway.UserAccessRepository;
+import co.com.datacom.domain.models.access.gateway.UsernameRegistry;
 import lombok.RequiredArgsConstructor;
 
 /**
@@ -9,10 +9,14 @@ import lombok.RequiredArgsConstructor;
 @RequiredArgsConstructor
 public class CheckUsernameAvailabilityUseCase {
 
-    private final UserAccessRepository userAccessRepository;
+    private final UsernameRegistry usernameRegistry;
 
     public boolean execute(String username) {
+        return execute(username, null);
+    }
+
+    public boolean execute(String username, Long excludeUserAccessId) {
         if (username == null || username.isBlank()) return false;
-        return !userAccessRepository.existsByUsername(username.trim().toLowerCase());
+        return !usernameRegistry.existsExcluding(username.trim().toLowerCase(), excludeUserAccessId);
     }
 }

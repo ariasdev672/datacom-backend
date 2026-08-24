@@ -40,6 +40,11 @@ public interface SupplyPlanRepository {
      * Busca todos los planes (sin importar estado)
      */
     List<SupplyPlan> findAll();
+
+    /**
+     * Indica si ya existe un plan con el mismo nombre en el año fiscal indicado.
+     */
+    boolean existsByNameAndYear(String name, int year);
     
     /**
      * Elimina un plan

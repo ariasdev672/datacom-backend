@@ -1,0 +1,15 @@
+# Perfil local: un solo DataSource en MariaDB del puerto 3308 (sin tenant Ocensa en 13306).
+spring:
+  config:
+    activate:
+      on-profile: local
+  datasource:
+    url: jdbc:mariadb://localhost:3308/datacom?allowPublicKeyRetrieval=true
+    username: genoma
+    password: G3n0m4Plus1!
+    driver-class-name: org.mariadb.jdbc.Driver
+
+datacom:
+  defaultTenant: tenant_fodc
+  multitenant:
+    enabled: false

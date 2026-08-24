@@ -95,6 +95,14 @@ public class SupplyPlanRepositoryAdapter implements SupplyPlanRepository {
     }
 
     @Override
+    public boolean existsByNameAndYear(String name, int year) {
+        if (name == null || name.trim().isEmpty()) {
+            return false;
+        }
+        return supplyPlanDataRepository.existsByNameIgnoreCaseAndYear(name.trim(), year);
+    }
+
+    @Override
     public Optional<SupplyPlanItem> findItemById(String itemId) {
         log.debug("Buscando item de plan por ID: {}", itemId);
         

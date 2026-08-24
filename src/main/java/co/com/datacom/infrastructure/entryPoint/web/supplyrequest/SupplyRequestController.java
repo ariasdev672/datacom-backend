@@ -4,9 +4,11 @@ import co.com.datacom.domain.models.shared.exceptions.BusinessException;
 import co.com.datacom.domain.models.supplyrequest.SupplyRequest;
 import co.com.datacom.domain.usecase.supplyrequest.*;
 import co.com.datacom.infrastructure.entryPoint.web.supplyrequest.dto.ApprovalRequestDTO;
+import co.com.datacom.infrastructure.entryPoint.web.supplyrequest.dto.OrderNameUpdateRequest;
 import co.com.datacom.infrastructure.entryPoint.web.supplyrequest.dto.ReturnRequestDTO;
 import co.com.datacom.infrastructure.entryPoint.web.supplyrequest.dto.SupplyRequestDTO;
 import co.com.datacom.infrastructure.entryPoint.web.supplyrequest.mapper.SupplyWebMapper;
+import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.http.HttpStatus;
@@ -24,8 +26,10 @@ public class SupplyRequestController {
 
     private final CreateSupplyRequestUseCase createSupplyRequestUseCase;
     private final GetAllSupplyRequestsUseCase getAllSupplyRequestsUseCase;
+    private final GetSupplyRequestByIdUseCase getSupplyRequestByIdUseCase;
     private final UpdateSupplyRequestStatusUseCase updateSupplyRequestStatusUseCase;
     private final UpdateSupplyRequestUseCase updateSupplyRequestUseCase;
+    private final UpdateSupplyRequestOrderNameUseCase updateSupplyRequestOrderNameUseCase;
     private final DeleteSupplyRequestUseCase deleteSupplyRequestUseCase;
     private final SupplyWebMapper mapper;
 
@@ -58,6 +62,23 @@ public class SupplyRequestController {
         }
     }
     
+    @GetMapping("/{id}")
+    public ResponseEntity<SupplyRequestDTO> getSupplyRequestById(@PathVariable String id) {
+        try {
+            log.info("Recibida petición para obtener solicitud de abastecimiento: {}", id);
+            return getSupplyRequestByIdUseCase.execute(id)
+                    .map(mapper::toDTO)
+                    .map(ResponseEntity::ok)
+                    .orElse(ResponseEntity.notFound().build());
+        } catch (BusinessException e) {
+            log.error("Excepción de negocio al obtener solicitud: {}", e.getMessage());
+            throw e;
+        } catch (Exception e) {
+            log.error("Error inesperado al obtener solicitud de abastecimiento: {}", id, e);
+            throw BusinessException.Type.INVALID_AMOUNT_OR_DELIVERY_DATE.build();
+        }
+    }
+
     @GetMapping
     public ResponseEntity<java.util.List<SupplyRequestDTO>> getAllSupplyRequests() {
         try {
@@ -76,6 +97,26 @@ public class SupplyRequestController {
     /**
      * Actualizar una solicitud de abastecimiento completa
      */
+    @PatchMapping("/{id}/nombre-orden")
+    public ResponseEntity<SupplyRequestDTO> updateOrderName(
+            @PathVariable String id,
+            @Valid @RequestBody OrderNameUpdateRequest request) {
+        try {
+            log.info("Actualizando nombre de orden para solicitud: {}", id);
+            SupplyRequest updated = updateSupplyRequestOrderNameUseCase.execute(
+                    id,
+                    request.getNombreOrden()
+            );
+            return ResponseEntity.ok(mapper.toDTO(updated));
+        } catch (BusinessException e) {
+            log.error("Excepción de negocio al actualizar nombre de orden: {}", e.getMessage());
+            throw e;
+        } catch (Exception e) {
+            log.error("Error inesperado al actualizar nombre de orden", e);
+            throw BusinessException.Type.INVALID_AMOUNT_OR_DELIVERY_DATE.build();
+        }
+    }
+
     @PutMapping("/{id}")
     public ResponseEntity<SupplyRequestDTO> update(@PathVariable String id, @RequestBody SupplyRequestDTO requestDTO) {
         try {

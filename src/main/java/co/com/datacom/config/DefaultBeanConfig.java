@@ -199,5 +199,10 @@ public class DefaultBeanConfig {
         public void updateStatus(String id, PurchaseOrderStatus newStatus) {
             log.info("Usando PurchaseOrderRepository.updateStatus sin implementación");
         }
+
+        @Override
+        public void update(PurchaseOrder purchaseOrder) {
+            log.info("Usando PurchaseOrderRepository.update sin implementación");
+        }
     };
 }

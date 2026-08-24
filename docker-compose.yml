@@ -15,6 +15,12 @@ services:
     volumes:
       - ~/datacom/mysql:/var/lib/mysql
     command: --innodb-use-native-aio=0
+    healthcheck:
+      test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 30s
     networks:
       - datacom-net
 
@@ -26,7 +32,8 @@ services:
     container_name: datacom-backend
     restart: unless-stopped
     depends_on:
-      - mariadb
+      mariadb:
+        condition: service_healthy
     ports:
       - "3310:3310"
     # La config de tenants va embebida en la imagen (allTenants-docker ? allTenants).

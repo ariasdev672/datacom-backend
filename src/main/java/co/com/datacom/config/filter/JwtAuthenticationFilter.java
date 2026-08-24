@@ -89,6 +89,7 @@ public class JwtAuthenticationFilter extends UsernamePasswordAuthenticationFilte
             CustomUserDetail user = (CustomUserDetail) authResult.getPrincipal();
             String username = user.getUsername();
             String tenantId = user.getTenant();
+            Long userId = user.getUserId();
             Collection<? extends GrantedAuthority> roles = authResult.getAuthorities();
 
             // Convertir roles a JSON con manejo de error especifico.
@@ -104,6 +105,7 @@ public class JwtAuthenticationFilter extends UsernamePasswordAuthenticationFilte
             try{
                 claims = Jwts.claims()
                     .add("authorites", rolesJson)
+                    .add("userId", userId)
                     .build();
             }
             catch (Exception e){
@@ -129,10 +131,11 @@ public class JwtAuthenticationFilter extends UsernamePasswordAuthenticationFilte
                 throw new ServletException("Error al agregar el header de autorizacion", e);
             }
 
-            Map<String, String> body = new HashMap<>();
+            Map<String, Object> body = new HashMap<>();
             body.put("token", token);
             body.put("username", username);
             body.put("tenant", tenantId);
+            body.put("userId", userId);
             body.put("message", String.format("Hola %s has iniciado sesión con éxito!", username));
 
             try{

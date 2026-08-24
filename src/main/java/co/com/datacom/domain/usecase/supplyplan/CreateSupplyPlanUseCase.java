@@ -70,38 +70,45 @@ public class CreateSupplyPlanUseCase {
     private void validateCommand(CreateSupplyPlanCommand command) {
         if (command.getName() == null || command.getName().trim().isEmpty()) {
             log.error("El nombre del plan es requerido");
-            throw BusinessException.Type.INVALID_AMOUNT_OR_DELIVERY_DATE.build();
-        }
-
-        if (command.getOwnerId() == null || command.getOwnerId().trim().isEmpty()) {
-            log.error("El propietario del plan es requerido");
-            throw BusinessException.Type.INVALID_AMOUNT_OR_DELIVERY_DATE.build();
+            throw new IllegalArgumentException("El nombre del plan es requerido.");
         }
 
         if (command.getYear() <= 0) {
             log.error("El año del plan debe ser válido");
-            throw BusinessException.Type.INVALID_AMOUNT_OR_DELIVERY_DATE.build();
+            throw new IllegalArgumentException("El año del plan debe ser válido.");
+        }
+
+        if (repository.existsByNameAndYear(command.getName().trim(), command.getYear())) {
+            log.error("Ya existe un plan identificado como '{}' para el año {}", command.getName(), command.getYear());
+            throw new IllegalArgumentException(
+                    "Ya existe un plan de abastecimiento con el nombre '" + command.getName().trim()
+                            + "' en el año " + command.getYear() + ". Elija un nombre diferente.");
+        }
+
+        if (command.getOwnerId() == null || command.getOwnerId().trim().isEmpty()) {
+            log.error("El propietario del plan es requerido");
+            throw new IllegalArgumentException("El líder del plan es requerido.");
         }
 
         if (command.getStartDate() == null || command.getEndDate() == null) {
             log.error("Las fechas de inicio y fin son requeridas");
-            throw BusinessException.Type.INVALID_AMOUNT_OR_DELIVERY_DATE.build();
+            throw new IllegalArgumentException("Las fechas de inicio y fin son requeridas.");
         }
 
         if (command.getStartDate().after(command.getEndDate())) {
             log.error("La fecha de inicio no puede ser posterior a la fecha de fin");
-            throw BusinessException.Type.INVALID_AMOUNT_OR_DELIVERY_DATE.build();
+            throw new IllegalArgumentException("La fecha final debe ser posterior a la fecha de inicio.");
         }
 
-        // Validar que no exista un plan activo para el mismo propietario y año
+        // Informativo: Verificar planes existentes del mismo líder en el año
         var existingPlans = repository.findByOwnerId(command.getOwnerId());
-        boolean hasActivePlanForYear = existingPlans.stream()
-                .anyMatch(plan -> plan.getYear() == command.getYear() && plan.isActive());
+        long activePlanCount = existingPlans.stream()
+                .filter(plan -> plan.getYear() == command.getYear() && plan.isActive())
+                .count();
         
-        if (hasActivePlanForYear) {
-            log.error("Ya existe un plan activo para el propietario {} en el año {}", 
-                    command.getOwnerId(), command.getYear());
-            throw BusinessException.Type.INVALID_AMOUNT_OR_DELIVERY_DATE.build();
+        if (activePlanCount > 0) {
+            log.info("El líder {} ya cuenta con {} plan(es) activo(s) en el {}. Se creará un plan adicional.",
+                    command.getOwnerId(), activePlanCount, command.getYear());
         }
     }
 

@@ -66,6 +66,15 @@ public class SupplyOrderData extends AuditField implements Serializable {
     @Column(name = "departamento", nullable = false, length = 50)
     private String departamento;
 
+    @Column(name = "departamento_id", length = 36)
+    private String departamentoId;
+
+    @Column(name = "departamento_nombre", length = 100)
+    private String departamentoNombre;
+
+    @Column(name = "area_nombre", length = 100)
+    private String areaNombre;
+
     @Temporal(TemporalType.TIMESTAMP)
     @Column(name = "delivery_date", nullable = false)
     private Calendar deliveryDate;

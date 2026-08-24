@@ -95,4 +95,11 @@ public class GetSupplyPlansUseCase {
         log.info("Buscando items activos del plan: {}", planId);
         return repository.findActiveItemsByPlanId(planId);
     }
-} 
+
+    /**
+     * Verifica si el nombre de orden/plan está disponible como identificador en el año indicado.
+     */
+    public boolean existsByNameAndYear(String orderName, int year) {
+        return repository.existsByNameAndYear(orderName, year);
+    }
+}

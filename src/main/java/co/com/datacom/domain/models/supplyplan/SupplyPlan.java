@@ -86,6 +86,15 @@ public class SupplyPlan {
     }
 
     /**
+     * Verifica si el plan tiene aprobaciones u operaciones pendientes
+     */
+    public boolean hasPendingApprovals() {
+        return status == SupplyPlanStatus.PENDING
+                || status == SupplyPlanStatus.PENDING_AUTHORIZATION
+                || status == SupplyPlanStatus.PENDING_SUPPLY;
+    }
+
+    /**
      * Busca un item por ID
      */
     public SupplyPlanItem findItemById(String itemId) {

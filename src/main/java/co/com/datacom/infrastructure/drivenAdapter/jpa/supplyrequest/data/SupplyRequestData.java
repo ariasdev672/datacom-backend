@@ -21,6 +21,9 @@ import java.util.List;
 @AllArgsConstructor
 public class SupplyRequestData extends AuditField {
 
+    @Column(name = "nombre_orden", length = 200)
+    private String nombreOrden;
+
     @Column(name = "subdireccion", length = 200)
     private String subdireccion;
 
@@ -36,31 +39,6 @@ public class SupplyRequestData extends AuditField {
     @Column(name = "observaciones_productos", columnDefinition = "TEXT")
     private String observacionesProductos;
 
-    @Column(name = "departamento", length = 100)
-    private String departamento;
-
-    @Column(name = "municipio", length = 100)
-    private String municipio;
-
-    @Column(name = "direccion", length = 200)
-    private String direccion;
-
-    @Column(name = "contacto", length = 100)
-    private String contacto;
-
-    @Column(name = "telefono", length = 50)
-    private String telefono;
-
-    @Temporal(TemporalType.TIMESTAMP)
-    @Column(name = "fecha_entrega")
-    private Calendar fechaEntrega;
-
-    @Column(name = "requiere_flete")
-    private Boolean requiereFlete;
-
-    @Column(name = "garantias", columnDefinition = "TEXT")
-    private String garantias;
-
     @Column(name = "estado", length = 50)
     private String estado;
 
@@ -71,6 +49,39 @@ public class SupplyRequestData extends AuditField {
 
     @Column(name = "nota_devolucion", columnDefinition = "TEXT")
     private String notaDevolucion;
+
+    @Column(name = "departamento", length = 200)
+    private String departamento;
+
+    @Column(name = "municipio", length = 200)
+    private String municipio;
+
+    @Column(name = "direccion", length = 300)
+    private String direccion;
+
+    @Column(name = "contacto", length = 200)
+    private String contacto;
+
+    @Column(name = "telefono", length = 50)
+    private String telefono;
+
+    @Column(name = "fecha_entrega", columnDefinition = "VARCHAR(50)")
+    private String fechaEntrega;
+
+    @Column(name = "requiere_flete")
+    private Boolean requiereFlete;
+
+    @Column(name = "garantias", columnDefinition = "TEXT")
+    private String garantias;
+
+    @Column(name = "departamento_id", length = 50)
+    private String departamentoId;
+
+    @Column(name = "departamento_nombre", length = 200)
+    private String departamentoNombre;
+
+    @Column(name = "area_nombre", length = 200)
+    private String areaNombre;
 
     @OneToMany(mappedBy = "supplyRequestData", fetch = FetchType.LAZY, cascade = CascadeType.ALL, orphanRemoval = true)
     private List<SupplyRequestProjectData> proyectos;

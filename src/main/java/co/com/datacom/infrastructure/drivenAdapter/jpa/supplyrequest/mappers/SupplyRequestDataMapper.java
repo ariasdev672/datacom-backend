@@ -18,22 +18,26 @@ public class SupplyRequestDataMapper {
 
         SupplyRequestData data = SupplyRequestData.builder()
                 .id(entity.getId())
+                .nombreOrden(entity.getNombreOrden())
                 .subdireccion(entity.getSubdireccion())
                 .descripcionNecesidad(entity.getDescripcionNecesidad())
                 .presupuestoDisponible(entity.getPresupuestoDisponible())
                 .nivelAprobacion(entity.getNivelAprobacion())
                 .observacionesProductos(entity.getObservacionesProductos())
+                .estado(entity.getEstado())
+                .encargados(entity.getEncargados())
+                .notaDevolucion(entity.getNotaDevolucion())
                 .departamento(entity.getDepartamento())
                 .municipio(entity.getMunicipio())
                 .direccion(entity.getDireccion())
                 .contacto(entity.getContacto())
                 .telefono(entity.getTelefono())
-                .fechaEntrega(entity.getFechaEntrega())
+                .fechaEntrega(sanitize(entity.getFechaEntrega()))
                 .requiereFlete(entity.getRequiereFlete())
                 .garantias(entity.getGarantias())
-                .estado(entity.getEstado())
-                .encargados(entity.getEncargados())
-                .notaDevolucion(entity.getNotaDevolucion())
+                .departamentoId(entity.getDepartamentoId())
+                .departamentoNombre(entity.getDepartamentoNombre())
+                .areaNombre(entity.getAreaNombre())
                 .createdAt(parseStringSafe(entity.getCreatedAt()))
                 .build();
 
@@ -56,22 +60,26 @@ public class SupplyRequestDataMapper {
     public static void updateData(SupplyRequestData data, SupplyRequest entity) {
         if (data == null || entity == null) return;
 
+        data.setNombreOrden(entity.getNombreOrden());
         data.setSubdireccion(entity.getSubdireccion());
         data.setDescripcionNecesidad(entity.getDescripcionNecesidad());
         data.setPresupuestoDisponible(entity.getPresupuestoDisponible());
         data.setNivelAprobacion(entity.getNivelAprobacion());
         data.setObservacionesProductos(entity.getObservacionesProductos());
+        data.setEstado(entity.getEstado());
+        data.setEncargados(entity.getEncargados());
+        data.setNotaDevolucion(entity.getNotaDevolucion());
         data.setDepartamento(entity.getDepartamento());
         data.setMunicipio(entity.getMunicipio());
         data.setDireccion(entity.getDireccion());
         data.setContacto(entity.getContacto());
         data.setTelefono(entity.getTelefono());
-        data.setFechaEntrega(entity.getFechaEntrega());
+        data.setFechaEntrega(sanitize(entity.getFechaEntrega()));
         data.setRequiereFlete(entity.getRequiereFlete());
         data.setGarantias(entity.getGarantias());
-        data.setEstado(entity.getEstado());
-        data.setEncargados(entity.getEncargados());
-        data.setNotaDevolucion(entity.getNotaDevolucion());
+        data.setDepartamentoId(entity.getDepartamentoId());
+        data.setDepartamentoNombre(entity.getDepartamentoNombre());
+        data.setAreaNombre(entity.getAreaNombre());
 
         // Map child collections
         if (entity.getProyectos() != null) {
@@ -92,11 +100,15 @@ public class SupplyRequestDataMapper {
 
         return SupplyRequest.builder()
                 .id(data.getId())
+                .nombreOrden(data.getNombreOrden())
                 .subdireccion(data.getSubdireccion())
                 .descripcionNecesidad(data.getDescripcionNecesidad())
                 .presupuestoDisponible(data.getPresupuestoDisponible())
                 .nivelAprobacion(data.getNivelAprobacion())
                 .observacionesProductos(data.getObservacionesProductos())
+                .estado(data.getEstado())
+                .encargados(data.getEncargados())
+                .notaDevolucion(data.getNotaDevolucion())
                 .departamento(data.getDepartamento())
                 .municipio(data.getMunicipio())
                 .direccion(data.getDireccion())
@@ -105,9 +117,9 @@ public class SupplyRequestDataMapper {
                 .fechaEntrega(data.getFechaEntrega())
                 .requiereFlete(data.getRequiereFlete())
                 .garantias(data.getGarantias())
-                .estado(data.getEstado())
-                .encargados(data.getEncargados())
-                .notaDevolucion(data.getNotaDevolucion())
+                .departamentoId(data.getDepartamentoId())
+                .departamentoNombre(data.getDepartamentoNombre())
+                .areaNombre(data.getAreaNombre())
                 .createdAt(parseCalendarSafe(data.getCreatedAt()))
                 .proyectos(data.getProyectos() != null ?
                         data.getProyectos().stream().map(SupplyRequestDataMapper::toProjectEntity).collect(Collectors.toList()) : null)
@@ -129,6 +141,8 @@ public class SupplyRequestDataMapper {
                 .itemId(entity.getItemId())
                 .item(entity.getItem())
                 .porcentaje(entity.getPorcentaje())
+                .presupuestoDisponibleRubro(entity.getPresupuestoDisponibleRubro())
+                .presupuestoAsignado(entity.getPresupuestoAsignado())
                 .build();
 
         projectData.setProductosServicios(productos);
@@ -145,6 +159,8 @@ public class SupplyRequestDataMapper {
                 .itemId(data.getItemId())
                 .item(data.getItem())
                 .porcentaje(data.getPorcentaje())
+                .presupuestoDisponibleRubro(data.getPresupuestoDisponibleRubro())
+                .presupuestoAsignado(data.getPresupuestoAsignado())
                 .productosServicios(data.getProductosServicios() != null ?
                         data.getProductosServicios().stream().map(SupplyRequestDataMapper::toProductEntity).collect(Collectors.toList()) : null)
                 .build();
@@ -158,6 +174,8 @@ public class SupplyRequestDataMapper {
                 .cantidad(entity.getCantidad())
                 .unidadMedida(entity.getUnidadMedida())
                 .valorUnitario(entity.getValorUnitario())
+                .fechaInicio(entity.getFechaInicio())
+                .fechaFin(entity.getFechaFin())
                 .build();
     }
 
@@ -170,6 +188,8 @@ public class SupplyRequestDataMapper {
                 .cantidad(data.getCantidad())
                 .unidadMedida(data.getUnidadMedida())
                 .valorUnitario(data.getValorUnitario())
+                .fechaInicio(data.getFechaInicio())
+                .fechaFin(data.getFechaFin())
                 .build();
     }
     
@@ -214,5 +234,10 @@ public class SupplyRequestDataMapper {
         }catch(Exception e){
             return null;
         }
+    }
+
+    private static String sanitize(String value) {
+        if (value == null || value.trim().isEmpty()) return null;
+        return value;
     }
 }

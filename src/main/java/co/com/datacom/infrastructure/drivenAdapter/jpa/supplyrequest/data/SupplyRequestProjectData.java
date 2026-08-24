@@ -40,6 +40,12 @@ public class SupplyRequestProjectData {
     @Column(name = "porcentaje")
     private Double porcentaje;
 
+    @Column(name = "presupuesto_disponible_rubro")
+    private Double presupuestoDisponibleRubro;
+
+    @Column(name = "presupuesto_asignado")
+    private Double presupuestoAsignado;
+
     @OneToMany(mappedBy = "projectData", fetch = FetchType.LAZY, cascade = CascadeType.ALL, orphanRemoval = true)
     private List<SupplyRequestProductData> productosServicios;
 

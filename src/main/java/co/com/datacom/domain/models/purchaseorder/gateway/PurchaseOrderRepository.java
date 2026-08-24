@@ -11,4 +11,6 @@ public interface PurchaseOrderRepository {
     java.util.Optional<PurchaseOrder> findById(String id);
 
     void updateStatus(String id, PurchaseOrderStatus newStatus);
+
+    void update(PurchaseOrder purchaseOrder);
 }

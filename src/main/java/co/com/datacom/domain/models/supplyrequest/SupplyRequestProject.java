@@ -20,6 +20,8 @@ public class SupplyRequestProject {
     private String itemId;
     private String item;
     private Double porcentaje;
+    private Double presupuestoDisponibleRubro;
+    private Double presupuestoAsignado;
     
     // Jerarquía anidada
     private List<SupplyRequestProduct> productosServicios;

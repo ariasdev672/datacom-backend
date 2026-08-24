@@ -7,6 +7,7 @@ import lombok.Data;
 import lombok.NoArgsConstructor;
 
 import java.math.BigDecimal;
+import java.time.LocalDate;
 
 @Entity
 @Table(name = "supply_request_products")
@@ -35,4 +36,10 @@ public class SupplyRequestProductData {
 
     @Column(name = "valor_unitario", precision = 15, scale = 2)
     private BigDecimal valorUnitario;
+
+    @Column(name = "fecha_inicio")
+    private LocalDate fechaInicio;
+
+    @Column(name = "fecha_fin")
+    private LocalDate fechaFin;
 }

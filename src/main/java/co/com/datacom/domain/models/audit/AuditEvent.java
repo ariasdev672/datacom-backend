@@ -10,11 +10,11 @@ import java.util.Map;
 @Builder
 public class AuditEvent {
     public enum EntityType {
-        SUPPLY_ORDER, SHIPPING_ORDER
+        SUPPLY_ORDER, SHIPPING_ORDER, SUPPLY_PLAN
     }
 
     public enum Action {
-        CREATED, UPDATED, APPROVED, REJECTED, CANCELED,
+        CREATED, UPDATED, APPROVED, REJECTED, CANCELED, DELETED,
         ASSIGNED, SUPPLIER_UPDATED, RECEIVED, SATISFACTION_RECORDED,
         PURCHASE_ORDER_CREATED
     }

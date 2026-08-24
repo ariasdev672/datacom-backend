@@ -48,10 +48,10 @@ public class CreateSupplyRequestUseCase {
         if (request.getProyectos() == null || request.getProyectos().isEmpty()) {
             throw BusinessException.Type.INVALID_AMOUNT_OR_DELIVERY_DATE.build();
         }
-        if (request.getSubdireccion() == null || request.getSubdireccion().trim().isEmpty()) {
-            throw BusinessException.Type.INVALID_AMOUNT_OR_DELIVERY_DATE.build();
+        if (request.getNombreOrden() == null || request.getNombreOrden().trim().isEmpty()) {
+            throw BusinessException.Type.INVALID_SOLICITUD_INITIAL_DATA.build();
         }
-        if (request.getFechaEntrega() == null) {
+        if (request.getSubdireccion() == null || request.getSubdireccion().trim().isEmpty()) {
             throw BusinessException.Type.INVALID_AMOUNT_OR_DELIVERY_DATE.build();
         }
     }

@@ -18,6 +18,9 @@ public class ShippingAddressDTOMapper {
                 .cellphone(dto.getCellphone())
                 .ciudad(dto.getCiudad())
                 .departamento(dto.getDepartamento())
+                .departamentoId(dto.getDepartamentoId())
+                .departamentoNombre(dto.getDepartamentoNombre())
+                .areaNombre(dto.getAreaNombre())
                 .build();
     }
 
@@ -32,6 +35,9 @@ public class ShippingAddressDTOMapper {
                 .cellphone(shippingAddress.getCellphone())
                 .ciudad(shippingAddress.getCiudad())
                 .departamento(shippingAddress.getDepartamento())
+                .departamentoId(shippingAddress.getDepartamentoId())
+                .departamentoNombre(shippingAddress.getDepartamentoNombre())
+                .areaNombre(shippingAddress.getAreaNombre())
                 .build();
     }
 }

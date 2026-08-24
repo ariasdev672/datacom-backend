@@ -19,20 +19,7 @@ import java.util.Calendar;
 @AllArgsConstructor
 public class ColaboradorData extends AuditField {
 
-    // 1. Identificación del cargo
-    @Column(name = "nombre_cargo")
-    private String nombreCargo;
-
-    @Column(name = "codigo_cargo")
-    private String codigoCargo;
-
-    @Column(name = "area_departamento")
-    private String areaDepartamento;
-
-    @Column(name = "nivel_jerarquico")
-    private String nivelJerarquico;
-
-    // 2. Información Personal
+    // 1. Información Personal
     @Column(name = "nombre_completo")
     private String nombreCompleto;
 
@@ -52,7 +39,7 @@ public class ColaboradorData extends AuditField {
     @Column(name = "nacionalidad")
     private String nacionalidad;
 
-    // 3. Datos de contacto
+    // 2. Datos de contacto
     @Column(name = "telefono")
     private String telefono;
 
@@ -62,13 +49,7 @@ public class ColaboradorData extends AuditField {
     @Column(name = "direccion_residencia")
     private String direccionResidencia;
 
-    // 4. Información Laboral
-    @Column(name = "id_puesto_trabajo")
-    private String idPuestoTrabajo;
-
-    @Column(name = "cargo_asignado")
-    private String cargoAsignado;
-
+    // 3. Información Laboral
     @Temporal(TemporalType.DATE)
     @Column(name = "fecha_ingreso")
     private Calendar fechaIngreso;
@@ -82,7 +63,16 @@ public class ColaboradorData extends AuditField {
     @Column(name = "estado")
     private String estado;
 
-    // 5. Formación y Experiencia
+    @Column(name = "cargo_asignado")
+    private String cargoAsignado;
+
+    @Column(name = "nombre_cargo")
+    private String nombreCargo;
+
+    @Column(name = "area_departamento")
+    private String areaDepartamento;
+
+    // 4. Formación y Experiencia
     @Column(name = "nivel_educativo")
     private String nivelEducativo;
 
@@ -95,7 +85,7 @@ public class ColaboradorData extends AuditField {
     @Column(name = "url_certificado_pdf")
     private String urlCertificadoPdf;
 
-    // 6. Información administrativa
+    // 5. Información administrativa
     @Column(name = "eps")
     private String eps;
 

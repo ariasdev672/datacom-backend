@@ -70,8 +70,13 @@ public class BudgetSchemaMigration implements ApplicationRunner {
             statement.execute("ALTER TABLE budget_details ADD COLUMN IF NOT EXISTS quantity INT NOT NULL DEFAULT 1");
             log.info("Migración de presupuestos aplicada para tenant '{}'", tenantId);
         } catch (SQLException ex) {
-            log.warn("No se pudo aplicar migración de presupuestos en tenant '{}': {}",
-                    tenantId, ex.getMessage());
+            log.warn(
+                    "No se pudo aplicar migración de presupuestos en tenant '{}': {}. "
+                            + "Verifique que MariaDB esté activo para ese tenant.",
+                    tenantId,
+                    ex.getMessage()
+            );
+            log.debug("Detalle de migración de presupuestos en tenant '{}'", tenantId, ex);
         }
     }
 }

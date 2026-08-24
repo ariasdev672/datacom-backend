@@ -5,7 +5,7 @@ WORKDIR /app
 
 COPY gradle/ gradle/
 COPY gradlew settings.gradle build.gradle ./
-RUN chmod +x gradlew && ./gradlew --no-daemon dependencies || true
+RUN sed -i 's/\r$//' gradlew && chmod +x gradlew && ./gradlew --no-daemon dependencies || true
 
 COPY src/ src/
 RUN ./gradlew --no-daemon clean bootJar -x test

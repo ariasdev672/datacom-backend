@@ -6,6 +6,7 @@ import org.springframework.stereotype.Component;
 
 import java.text.ParseException;
 import java.text.SimpleDateFormat;
+import java.time.LocalDate;
 import java.util.Calendar;
 import java.util.stream.Collectors;
 
@@ -19,21 +20,25 @@ public class SupplyWebMapper {
 
         return SupplyRequest.builder()
                 .id(dto.getId())
+                .nombreOrden(dto.getNombreOrden())
                 .subdireccion(dto.getSubdireccion())
                 .descripcionNecesidad(dto.getDescripcionNecesidad())
                 .presupuestoDisponible(dto.getPresupuestoDisponible())
                 .nivelAprobacion(dto.getNivelAprobacion())
                 .observacionesProductos(dto.getObservacionesProductos())
+                .estado(dto.getEstado())
+                .encargados(dto.getEncargados())
                 .departamento(dto.getDepartamento())
                 .municipio(dto.getMunicipio())
                 .direccion(dto.getDireccion())
                 .contacto(dto.getContacto())
                 .telefono(dto.getTelefono())
+                .fechaEntrega(dto.getFechaEntrega())
                 .requiereFlete(dto.getRequiereFlete())
                 .garantias(dto.getGarantias())
-                .estado(dto.getEstado())
-                .encargados(dto.getEncargados())
-                .fechaEntrega(parseDate(dto.getFechaEntrega()))
+                .departamentoId(dto.getDepartamentoId())
+                .departamentoNombre(dto.getDepartamentoNombre())
+                .areaNombre(dto.getAreaNombre())
                 .proyectos(dto.getProyectos() != null ?
                         dto.getProyectos().stream().map(this::toProjectDomain).collect(Collectors.toList()) : null)
                 .build();
@@ -44,21 +49,25 @@ public class SupplyWebMapper {
 
         return SupplyRequestDTO.builder()
                 .id(domain.getId())
+                .nombreOrden(domain.getNombreOrden())
                 .subdireccion(domain.getSubdireccion())
                 .descripcionNecesidad(domain.getDescripcionNecesidad())
                 .presupuestoDisponible(domain.getPresupuestoDisponible())
                 .nivelAprobacion(domain.getNivelAprobacion())
                 .observacionesProductos(domain.getObservacionesProductos())
+                .estado(domain.getEstado())
+                .encargados(domain.getEncargados())
                 .departamento(domain.getDepartamento())
                 .municipio(domain.getMunicipio())
                 .direccion(domain.getDireccion())
                 .contacto(domain.getContacto())
                 .telefono(domain.getTelefono())
+                .fechaEntrega(domain.getFechaEntrega())
                 .requiereFlete(domain.getRequiereFlete())
                 .garantias(domain.getGarantias())
-                .estado(domain.getEstado())
-                .encargados(domain.getEncargados())
-                .fechaEntrega(formatDate(domain.getFechaEntrega()))
+                .departamentoId(domain.getDepartamentoId())
+                .departamentoNombre(domain.getDepartamentoNombre())
+                .areaNombre(domain.getAreaNombre())
                 .proyectos(domain.getProyectos() != null ?
                         domain.getProyectos().stream().map(this::toProjectDTO).collect(Collectors.toList()) : null)
                 .historial(domain.getHistorial() != null ?
@@ -75,6 +84,8 @@ public class SupplyWebMapper {
                 .itemId(dto.getItemId())
                 .item(dto.getItem())
                 .porcentaje(dto.getPorcentaje())
+                .presupuestoDisponibleRubro(dto.getPresupuestoDisponibleRubro())
+                .presupuestoAsignado(dto.getPresupuestoAsignado())
                 .productosServicios(dto.getProductosServicios() != null ?
                         dto.getProductosServicios().stream().map(this::toProductDomain).collect(Collectors.toList()) : null)
                 .build();
@@ -89,6 +100,8 @@ public class SupplyWebMapper {
                 .itemId(domain.getItemId())
                 .item(domain.getItem())
                 .porcentaje(domain.getPorcentaje())
+                .presupuestoDisponibleRubro(domain.getPresupuestoDisponibleRubro())
+                .presupuestoAsignado(domain.getPresupuestoAsignado())
                 .productosServicios(domain.getProductosServicios() != null ?
                         domain.getProductosServicios().stream().map(this::toProductDTO).collect(Collectors.toList()) : null)
                 .build();
@@ -102,6 +115,8 @@ public class SupplyWebMapper {
                 .cantidad(dto.getCantidad())
                 .unidadMedida(dto.getUnidadMedida())
                 .valorUnitario(dto.getValorUnitario())
+                .fechaInicio(parseLocalDate(dto.getFechaInicio()))
+                .fechaFin(parseLocalDate(dto.getFechaFin()))
                 .build();
     }
 
@@ -113,6 +128,8 @@ public class SupplyWebMapper {
                 .cantidad(domain.getCantidad())
                 .unidadMedida(domain.getUnidadMedida())
                 .valorUnitario(domain.getValorUnitario())
+                .fechaInicio(domain.getFechaInicio() != null ? domain.getFechaInicio().toString() : null)
+                .fechaFin(domain.getFechaFin() != null ? domain.getFechaFin().toString() : null)
                 .build();
     }
 
@@ -124,6 +141,15 @@ public class SupplyWebMapper {
                 .nota(domain.getNota())
                 .fecha(domain.getFecha() != null ? domain.getFecha().toString() : null)
                 .build();
+    }
+
+    private LocalDate parseLocalDate(String dateStr) {
+        if (dateStr == null || dateStr.trim().isEmpty()) return null;
+        try {
+            return LocalDate.parse(dateStr);
+        } catch (Exception e) {
+            return null;
+        }
     }
 
     private Calendar parseDate(String dateStr) {

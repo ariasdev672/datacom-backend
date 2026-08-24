@@ -18,23 +18,29 @@ import java.util.List;
 @AllArgsConstructor
 public class SupplyRequest {
     private String id;
+    private String nombreOrden;
     private String subdireccion;
     private String descripcionNecesidad;
     private BigDecimal presupuestoDisponible;
     private String nivelAprobacion;
     private String observacionesProductos;
+    private String estado;
+    private List<String> encargados;
+    private String notaDevolucion;
+
+    // Datos de entrega
     private String departamento;
     private String municipio;
     private String direccion;
     private String contacto;
     private String telefono;
-    private Calendar fechaEntrega;
+    private String fechaEntrega;
     private Boolean requiereFlete;
     private String garantias;
-    private String estado;
-    private List<String> encargados;
-    private String notaDevolucion;
-    
+    private String departamentoId;
+    private String departamentoNombre;
+    private String areaNombre;
+
     // Relaciones
     private List<SupplyRequestProject> proyectos;
     private List<SupplyRequestHistory> historial;

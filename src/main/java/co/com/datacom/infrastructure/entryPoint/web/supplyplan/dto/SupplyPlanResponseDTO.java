@@ -28,4 +28,5 @@ public class SupplyPlanResponseDTO {
     private String createdAt;
     private String updatedAt;
     private List<SupplyPlanItemResponseDTO> items;
+    private List<String> warnings;
 } 

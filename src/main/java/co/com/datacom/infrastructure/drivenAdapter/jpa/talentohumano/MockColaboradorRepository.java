@@ -8,6 +8,7 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.Optional;
 
 //@Repository
 public class MockColaboradorRepository implements ColaboradorRepository {
@@ -22,6 +23,11 @@ public class MockColaboradorRepository implements ColaboradorRepository {
     @Override
     public List<Colaborador> findAll() {
         return new ArrayList<>(DB.values());
+    }
+
+    @Override
+    public Optional<Colaborador> findById(String id) {
+        return Optional.ofNullable(DB.get(id));
     }
 
     @Override

@@ -79,7 +79,7 @@ public class DepartamentoController {
         return ResponseEntity.status(HttpStatus.CREATED).body(departamentoService.guardar(departamentoDB));
 
     }
-    @GetMapping(value="/{idPais}", produces= MediaType.APPLICATION_JSON_VALUE)
+    @GetMapping(value="/pais/{idPais}", produces= MediaType.APPLICATION_JSON_VALUE)
     public ResponseEntity<List<Departamento>> listarPorPais(@PathVariable("idPais") Long idPais) {
         List<Departamento> departamentos = new ArrayList<>();
         try {

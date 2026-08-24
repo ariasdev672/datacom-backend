@@ -33,4 +33,4 @@ public class UserController {
         log.info("Consulta de usuarios completada exitosamente. Total: {}", users.size());
         return writer.http200("Consulta de usuarios exitosa", users);
     }
-} 
+}

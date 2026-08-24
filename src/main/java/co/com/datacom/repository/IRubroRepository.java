@@ -7,6 +7,7 @@ import java.util.Optional;
 
 public interface IRubroRepository {
   Optional<Rubro> save(Rubro rubro);
+  Optional<Rubro> update(Rubro rubro);
 
   Optional<Rubro> findById(String id);
 

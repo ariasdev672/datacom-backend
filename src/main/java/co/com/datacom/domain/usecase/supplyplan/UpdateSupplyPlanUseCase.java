@@ -73,16 +73,23 @@ public class UpdateSupplyPlanUseCase {
         if (currentStatus == SupplyPlanStatus.DRAFT) {
             if (newStatus != SupplyPlanStatus.ACTIVE && newStatus != SupplyPlanStatus.CANCELLED) {
                 log.error("Transición de estado no permitida: {} -> {}", currentStatus, newStatus);
-                throw BusinessException.Type.INVALID_AMOUNT_OR_DELIVERY_DATE.build();
+                throw BusinessException.Type.INVALID_STATUS_TRANSITION.build();
             }
         } else if (currentStatus == SupplyPlanStatus.ACTIVE) {
             if (newStatus != SupplyPlanStatus.INACTIVE && newStatus != SupplyPlanStatus.COMPLETED) {
                 log.error("Transición de estado no permitida: {} -> {}", currentStatus, newStatus);
-                throw BusinessException.Type.INVALID_AMOUNT_OR_DELIVERY_DATE.build();
+                throw BusinessException.Type.INVALID_STATUS_TRANSITION.build();
+            }
+        } else if (currentStatus == SupplyPlanStatus.PENDING) {
+            // Desde PENDING permitimos pasar a ACTIVE, CANCELLED, PENDING_AUTHORIZATION o REJECTED
+            if (newStatus != SupplyPlanStatus.ACTIVE && newStatus != SupplyPlanStatus.CANCELLED
+                    && newStatus != SupplyPlanStatus.PENDING_AUTHORIZATION && newStatus != SupplyPlanStatus.REJECTED) {
+                log.error("Transición de estado no permitida: {} -> {}", currentStatus, newStatus);
+                throw BusinessException.Type.INVALID_STATUS_TRANSITION.build();
             }
         } else {
             log.error("No se puede cambiar el estado de un plan en estado: {}", currentStatus);
-            throw BusinessException.Type.INVALID_AMOUNT_OR_DELIVERY_DATE.build();
+            throw BusinessException.Type.INVALID_STATUS_TRANSITION.build();
         }
     }
 

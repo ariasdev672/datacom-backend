@@ -7,5 +7,6 @@ spring:
     driver-class-name: org.mariadb.jdbc.Driver
 
 datacom:
+  defaultTenant: tenant_fodc
   multitenant:
     enabled: false

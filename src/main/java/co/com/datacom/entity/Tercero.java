@@ -13,7 +13,7 @@ import jakarta.persistence.*;
 @Getter
 @Setter
 public class Tercero extends Transversal {
-    @OneToOne
+    @ManyToOne
     @JoinColumn(name = "id_tipo_identificacion")
     private Parametro tipoIdentificacion;
     @Column(name = "identificacion")

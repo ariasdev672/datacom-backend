@@ -33,6 +33,11 @@ public interface SupplyPlanDataRepository extends JpaRepository<SupplyPlanData, 
      * Busca planes por propietario y año
      */
     List<SupplyPlanData> findByOwnerIdAndYear(String ownerId, int year);
+
+    /**
+     * Verifica si ya existe un plan con el mismo nombre en el año (identificación única).
+     */
+    boolean existsByNameIgnoreCaseAndYear(String name, int year);
     
     /**
      * Busca planes activos por propietario

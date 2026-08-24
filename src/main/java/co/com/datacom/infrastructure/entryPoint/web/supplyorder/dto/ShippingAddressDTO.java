@@ -18,4 +18,7 @@ public class ShippingAddressDTO {
     private String address;
     private String departamento;
     private String ciudad;
+    private String departamentoId;
+    private String departamentoNombre;
+    private String areaNombre;
 }

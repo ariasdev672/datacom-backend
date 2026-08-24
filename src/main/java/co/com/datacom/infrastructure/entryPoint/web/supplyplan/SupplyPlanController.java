@@ -7,8 +7,10 @@ import co.com.datacom.infrastructure.entryPoint.web.supplyplan.dto.SupplyPlanIte
 import co.com.datacom.infrastructure.entryPoint.web.supplyplan.dto.SupplyPlanItemResponseDTO;
 import co.com.datacom.infrastructure.entryPoint.web.supplyplan.dto.SupplyPlanRequestDTO;
 import co.com.datacom.infrastructure.entryPoint.web.supplyplan.dto.SupplyPlanResponseDTO;
+import co.com.datacom.infrastructure.entryPoint.web.supplyplan.dto.UpdateSupplyPlanStatusDTO;
 import co.com.datacom.infrastructure.entryPoint.web.supplyplan.mapper.SupplyPlanMapper;
 import co.com.datacom.domain.models.shared.exceptions.BusinessException;
+import co.com.datacom.domain.models.supplyplan.SupplyPlanStatus;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
@@ -19,6 +21,7 @@ import org.springframework.web.bind.annotation.*;
 import jakarta.validation.Valid;
 import java.math.BigDecimal;
 import java.util.List;
+import java.util.Map;
 import java.util.Optional;
 import java.util.stream.Collectors;
 
@@ -105,10 +108,15 @@ public class SupplyPlanController {
      * Crear un nuevo plan de abastecimiento
      */
     @PostMapping
-    public ResponseEntity<SupplyPlanResponseDTO> createSupplyPlan(@Valid @RequestBody SupplyPlanRequestDTO requestDTO) {
+    public ResponseEntity<?> createSupplyPlan(@Valid @RequestBody SupplyPlanRequestDTO requestDTO) {
         try {
             log.info("Creando plan de abastecimiento: {}", requestDTO.getName());
             
+            // Verificar si el líder ya tiene planes activos en el mismo año (para advertencia)
+            List<SupplyPlan> existingOwnerPlans = getSupplyPlansUseCase.getByOwnerId(requestDTO.getOwnerId()).stream()
+                    .filter(p -> p.getYear() == requestDTO.getYear() && p.isActive())
+                    .collect(Collectors.toList());
+
             // Convertir DTO a comando
             var command = new CreateSupplyPlanUseCase.CreateSupplyPlanCommand(
                 requestDTO.getName(),
@@ -125,6 +133,20 @@ public class SupplyPlanController {
             
             SupplyPlan createdPlan = createSupplyPlanUseCase.execute(command);
             SupplyPlanResponseDTO responseDTO = supplyPlanMapper.toDTO(createdPlan);
+
+            // Construir advertencias psicológicamente empáticas
+            if (!existingOwnerPlans.isEmpty()) {
+                String nombreLider = requestDTO.getOwnerId();
+                int totalPlanes = existingOwnerPlans.size() + 1;
+                responseDTO.setWarnings(List.of(
+                    "Identificamos que el líder \"" + nombreLider + "\" ya cuenta con "
+                        + existingOwnerPlans.size() + " plan(es) activo(s) en el año " + requestDTO.getYear() + ". "
+                        + "Este nuevo plan se sumará a los existentes. "
+                        + "Le recomendamos revisar la distribución de recursos entre todos los planes para asegurar una gestión equilibrada."
+                ));
+                log.info("Advertencia: el líder {} ya tiene {} plan(es) activo(s) en {}. Se creó el plan adicional {}.",
+                        nombreLider, existingOwnerPlans.size(), requestDTO.getYear(), createdPlan.getId());
+            }
             
             log.info("Plan de abastecimiento creado exitosamente: {}", createdPlan.getId());
             return ResponseEntity.status(HttpStatus.CREATED).body(responseDTO);
@@ -132,6 +154,15 @@ public class SupplyPlanController {
         } catch (BusinessException e) {
             log.error("Error de negocio al crear plan de abastecimiento: {}", e.getMessage());
             throw e;
+        } catch (IllegalArgumentException e) {
+            log.error("Validación al crear plan de abastecimiento: {}", e.getMessage());
+            return ResponseEntity.badRequest().body(
+                    Map.of(
+                            "error", Map.of(
+                                    "code", "VALIDATION_ERROR",
+                                    "message", e.getMessage()
+                            )
+                    ));
         } catch (Exception e) {
             log.error("Error inesperado al crear plan de abastecimiento", e);
             throw BusinessException.Type.INVALID_AMOUNT_OR_DELIVERY_DATE.build();
@@ -183,7 +214,7 @@ public class SupplyPlanController {
                 requestDTO.getDescription(),
                 supplyPlanMapper.parseDate(requestDTO.getStartDate()),
                 supplyPlanMapper.parseDate(requestDTO.getEndDate()),
-                null // No cambiar estado en actualización básica
+                requestDTO.getStatus() != null ? SupplyPlanStatus.valueOf(requestDTO.getStatus().toUpperCase()) : null
             );
             
             SupplyPlan updatedPlan = updateSupplyPlanUseCase.execute(id, command);
@@ -195,8 +226,43 @@ public class SupplyPlanController {
         } catch (BusinessException e) {
             log.error("Error de negocio al actualizar plan de abastecimiento: {}", id);
             throw e;
+        } catch (IllegalArgumentException e) {
+            log.error("Estado no válido al actualizar plan de abastecimiento: {}", requestDTO.getStatus());
+            return ResponseEntity.badRequest().build();
         } catch (Exception e) {
             log.error("Error al actualizar plan de abastecimiento: {}", id, e);
+            throw BusinessException.Type.INVALID_AMOUNT_OR_DELIVERY_DATE.build();
+        }
+    }
+
+    /**
+     * Actualizar el estado de un plan de abastecimiento
+     */
+    @PatchMapping("/{id}/status")
+    public ResponseEntity<SupplyPlanResponseDTO> updateSupplyPlanStatus(
+            @PathVariable String id,
+            @Valid @RequestBody UpdateSupplyPlanStatusDTO statusDTO) {
+        try {
+            log.info("Actualizando estado del plan de abastecimiento: {} -> {}", id, statusDTO.getStatus());
+            var command = new UpdateSupplyPlanUseCase.UpdateSupplyPlanCommand(
+                null,
+                null,
+                null,
+                null,
+                SupplyPlanStatus.valueOf(statusDTO.getStatus().toUpperCase())
+            );
+
+            SupplyPlan updatedPlan = updateSupplyPlanUseCase.execute(id, command);
+            SupplyPlanResponseDTO responseDTO = supplyPlanMapper.toDTO(updatedPlan);
+            return ResponseEntity.ok(responseDTO);
+        } catch (BusinessException e) {
+            log.error("Error de negocio al actualizar estado del plan de abastecimiento: {}", id);
+            throw e;
+        } catch (IllegalArgumentException e) {
+            log.error("Estado no válido al actualizar estado del plan de abastecimiento: {}", statusDTO.getStatus());
+            return ResponseEntity.badRequest().build();
+        } catch (Exception e) {
+            log.error("Error al actualizar estado del plan de abastecimiento: {}", id, e);
             throw BusinessException.Type.INVALID_AMOUNT_OR_DELIVERY_DATE.build();
         }
     }
@@ -214,8 +280,8 @@ public class SupplyPlanController {
             log.info("Plan de abastecimiento eliminado exitosamente: {}", id);
             return ResponseEntity.noContent().build();
             
-        } catch (BusinessException e) {
-            log.error("Error de negocio al eliminar plan de abastecimiento: {}", id);
+        } catch (BusinessException | co.com.datacom.util.BusinessException e) {
+            log.error("Error de negocio al eliminar plan de abastecimiento {}: {}", id, e.getMessage());
             throw e;
         } catch (Exception e) {
             log.error("Error al eliminar plan de abastecimiento: {}", id, e);
@@ -279,10 +345,11 @@ public class SupplyPlanController {
     public static class SupplyPlanSelectDTO {
         private String id;
         private String name;
+        private String description;
         private int year;
         private String status;
         private String statusDescription;
         private BigDecimal totalBudget;
         private BigDecimal availableBudget;
     }
-} 
+}

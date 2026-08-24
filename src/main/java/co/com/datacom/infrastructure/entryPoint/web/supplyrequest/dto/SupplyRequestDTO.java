@@ -14,11 +14,16 @@ import java.util.List;
 @AllArgsConstructor
 public class SupplyRequestDTO {
     private String id;
+    private String nombreOrden;
     private String subdireccion;
     private String descripcionNecesidad;
     private BigDecimal presupuestoDisponible;
     private String nivelAprobacion;
     private String observacionesProductos;
+    private String estado;
+    private List<String> encargados;
+
+    // Datos de entrega
     private String departamento;
     private String municipio;
     private String direccion;
@@ -27,9 +32,10 @@ public class SupplyRequestDTO {
     private String fechaEntrega;
     private Boolean requiereFlete;
     private String garantias;
-    private String estado;
-    private List<String> encargados;
-    
+    private String departamentoId;
+    private String departamentoNombre;
+    private String areaNombre;
+
     private List<ProjectDTO> proyectos;
     private List<HistoryDTO> historial;
 
@@ -55,6 +61,8 @@ public class SupplyRequestDTO {
         private String itemId;
         private String item;
         private Double porcentaje;
+        private Double presupuestoDisponibleRubro;
+        private Double presupuestoAsignado;
         private List<ProductDTO> productosServicios;
     }
 
@@ -68,6 +76,8 @@ public class SupplyRequestDTO {
         private Double cantidad;
         private String unidadMedida;
         private BigDecimal valorUnitario;
+        private String fechaInicio;
+        private String fechaFin;
     }
 
     @Data

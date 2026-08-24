@@ -6,6 +6,7 @@ import java.util.Collection;
 
 public class CustomUserDetail extends User {
     private final String tenant;
+    private final Long userId;
 
     public CustomUserDetail(
             String username,
@@ -15,7 +16,8 @@ public class CustomUserDetail extends User {
             boolean credentialsNonExpired,
             boolean accountNonLocked,
             Collection<? extends GrantedAuthority> authorities,
-            String tenant
+            String tenant,
+            Long userId
     ) {
         super(
                 username,
@@ -27,10 +29,14 @@ public class CustomUserDetail extends User {
                 authorities
         );
         this.tenant = tenant;
+        this.userId = userId;
     }
 
-    // Getters para los campos adicionales
     public String getTenant() {
         return tenant;
+    }
+
+    public Long getUserId() {
+        return userId;
     }
 }

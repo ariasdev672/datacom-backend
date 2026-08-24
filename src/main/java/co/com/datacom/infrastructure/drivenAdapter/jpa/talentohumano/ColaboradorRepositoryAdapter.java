@@ -7,6 +7,7 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Repository;
 
 import java.util.List;
+import java.util.Optional;
 import java.util.UUID;
 import java.util.stream.Collectors;
 
@@ -34,6 +35,14 @@ public class ColaboradorRepositoryAdapter implements ColaboradorRepository {
     }
 
     @Override
+    public Optional<Colaborador> findById(String id) {
+        if (id == null || id.trim().isEmpty()) {
+            return Optional.empty();
+        }
+        return repository.findById(id).map(this::toDomain);
+    }
+
+    @Override
     public boolean existsById(String id) {
         return repository.existsById(id);
     }
@@ -46,10 +55,6 @@ public class ColaboradorRepositoryAdapter implements ColaboradorRepository {
     private ColaboradorData toData(Colaborador domain) {
         return ColaboradorData.builder()
                 .id(domain.getId())
-                .nombreCargo(domain.getNombreCargo())
-                .codigoCargo(domain.getCodigoCargo())
-                .areaDepartamento(domain.getAreaDepartamento())
-                .nivelJerarquico(domain.getNivelJerarquico())
                 .nombreCompleto(domain.getNombreCompleto())
                 .tipoDocumento(domain.getTipoDocumento())
                 .numeroDocumento(domain.getNumeroDocumento())
@@ -59,12 +64,13 @@ public class ColaboradorRepositoryAdapter implements ColaboradorRepository {
                 .telefono(domain.getTelefono())
                 .correoElectronico(domain.getCorreoElectronico())
                 .direccionResidencia(domain.getDireccionResidencia())
-                .idPuestoTrabajo(domain.getIdPuestoTrabajo())
-                .cargoAsignado(domain.getCargoAsignado())
                 .fechaIngreso(domain.getFechaIngreso())
                 .tipoContrato(domain.getTipoContrato())
                 .salario(domain.getSalario())
                 .estado(domain.getEstado())
+                .cargoAsignado(domain.getCargoAsignado())
+                .nombreCargo(domain.getNombreCargo())
+                .areaDepartamento(domain.getAreaDepartamento())
                 .nivelEducativo(domain.getNivelEducativo())
                 .profesion(domain.getProfesion())
                 .experienciaLaboral(domain.getExperienciaLaboral())
@@ -79,10 +85,6 @@ public class ColaboradorRepositoryAdapter implements ColaboradorRepository {
     private Colaborador toDomain(ColaboradorData data) {
         return Colaborador.builder()
                 .id(data.getId())
-                .nombreCargo(data.getNombreCargo())
-                .codigoCargo(data.getCodigoCargo())
-                .areaDepartamento(data.getAreaDepartamento())
-                .nivelJerarquico(data.getNivelJerarquico())
                 .nombreCompleto(data.getNombreCompleto())
                 .tipoDocumento(data.getTipoDocumento())
                 .numeroDocumento(data.getNumeroDocumento())
@@ -92,12 +94,13 @@ public class ColaboradorRepositoryAdapter implements ColaboradorRepository {
                 .telefono(data.getTelefono())
                 .correoElectronico(data.getCorreoElectronico())
                 .direccionResidencia(data.getDireccionResidencia())
-                .idPuestoTrabajo(data.getIdPuestoTrabajo())
-                .cargoAsignado(data.getCargoAsignado())
                 .fechaIngreso(data.getFechaIngreso())
                 .tipoContrato(data.getTipoContrato())
                 .salario(data.getSalario())
                 .estado(data.getEstado())
+                .cargoAsignado(data.getCargoAsignado())
+                .nombreCargo(data.getNombreCargo())
+                .areaDepartamento(data.getAreaDepartamento())
                 .nivelEducativo(data.getNivelEducativo())
                 .profesion(data.getProfesion())
                 .experienciaLaboral(data.getExperienciaLaboral())

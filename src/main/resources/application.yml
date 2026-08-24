@@ -5,9 +5,9 @@ server:
 
 spring:
   datasource:
-    url: jdbc:mariadb://mariadb:3306/datacomdb?allowPublicKeyRetrieval=true&createDatabaseIfNotExist=true
-    username: root
-    password: ${DB_PASSWORD}
+    url: ${SPRING_DATASOURCE_URL:jdbc:mariadb://localhost:3309/datacomdb?allowPublicKeyRetrieval=true&createDatabaseIfNotExist=true}
+    username: ${SPRING_DATASOURCE_USERNAME:root}
+    password: ${DB_PASSWORD:datacom1234}
     driver-class-name: org.mariadb.jdbc.Driver
     hikari:
       maximum-pool-size: 10
@@ -41,12 +41,15 @@ spring:
             enabled: true
             path: /h2-console
 
-tenant-id: ${AZURE_TENANT_ID}
-client-id: ${AZURE_CLIENT_ID}
-client-secret: ${AZURE_CLIENT_SECRET}
+tenant-id: ${AZURE_TENANT_ID:}
+client-id: ${AZURE_CLIENT_ID:}
+client-secret: ${AZURE_CLIENT_SECRET:}
 datacom:
   multitenant:
     enabled: ${DATACOM_MULTITENANT_ENABLED:true}
+  # allTenants-local omite tenant_ocensa (puerto 13306). Para incluir Ocensa: DATACOM_TENANTS_LOCATION=allTenants
+  tenants:
+    location: ${DATACOM_TENANTS_LOCATION:allTenants-local}
   defaultTenant: tenant_fodc
   path-files: /home/datacom/datacom-backend/upload
   #path-files: /home/enarvaezo/code/datacom-project/upload

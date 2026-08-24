@@ -13,6 +13,7 @@ import co.com.datacom.infrastructure.drivenAdapter.jpa.supplyorder.data.SupplyOr
 import co.com.datacom.infrastructure.drivenAdapter.jpa.supplyorder.mappers.SupplyOrderDataMapper;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 import java.util.Date;
 import java.util.GregorianCalendar;
@@ -145,6 +146,7 @@ public class SupplyOrderDataRepositoryAdapter implements SupplyOrderRepository {
     }
 
     @Override
+    @Transactional(readOnly = true)
     public SupplyOrder findById(String orderId) {
         log.info("Buscando supply order por ID: {}", orderId);
 
@@ -152,7 +154,7 @@ public class SupplyOrderDataRepositoryAdapter implements SupplyOrderRepository {
             throw new IllegalArgumentException("El ID de la orden es requerido");
         }
 
-        Optional<SupplyOrderData> supplyOrderOpt = repository.findById(orderId);
+        Optional<SupplyOrderData> supplyOrderOpt = repository.findByIdWithDetails(orderId);
         if (supplyOrderOpt.isEmpty()) {
             throw new IllegalArgumentException("Supply order no encontrada con ID: " + orderId);
         }
@@ -252,8 +254,9 @@ public class SupplyOrderDataRepositoryAdapter implements SupplyOrderRepository {
     }
 
     @Override
+    @Transactional(readOnly = true)
     public List<SupplyOrder> findFullyApproved() {
-        return repository.findFullyApproved().stream()
+        return repository.findFullyApprovedWithDetails().stream()
                 .map(SupplyOrderDataMapper::toEntity)
                 .collect(Collectors.toList());
     }

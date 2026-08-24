@@ -18,6 +18,15 @@ public class UpdateSupplyRequestUseCase {
         SupplyRequest existing = repository.findById(id)
                 .orElseThrow(() -> BusinessException.Type.INVALID_AMOUNT_OR_DELIVERY_DATE.build());
 
+        requestUpdate.setId(id);
+
+        if (requestUpdate.getNombreOrden() != null
+                && !requestUpdate.getNombreOrden().trim().isEmpty()) {
+            requestUpdate.setNombreOrden(requestUpdate.getNombreOrden().trim());
+        } else if (existing.getNombreOrden() != null && !existing.getNombreOrden().trim().isEmpty()) {
+            requestUpdate.setNombreOrden(existing.getNombreOrden());
+        }
+
         // Mantener el estado original si no se envía uno nuevo
         if (requestUpdate.getEstado() == null) {
             requestUpdate.setEstado(existing.getEstado());

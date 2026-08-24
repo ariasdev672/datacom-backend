@@ -17,8 +17,30 @@ public class GetAccessStatusUseCase {
 
     public Result execute(String collaboratorId) {
         Optional<UserAccess> existing = userAccessRepository.findByCollaboratorId(collaboratorId);
-        return new Result(existing.isPresent(), existing.map(UserAccess::getId).orElse(null));
+        if (existing.isEmpty()) {
+            return new Result(false, null, null, null, null, null, null, null);
+        }
+        UserAccess access = existing.get();
+        return new Result(
+                true,
+                access.getId(),
+                access.getUsername(),
+                access.getActive(),
+                access.getForcePasswordChange(),
+                access.getSendWelcomeEmail(),
+                access.getRequireMfa(),
+                access.getAccessToken()
+        );
     }
 
-    public record Result(boolean hasAccess, Long accessId) {}
+    public record Result(
+            boolean hasAccess,
+            Long accessId,
+            String username,
+            Boolean active,
+            Boolean forcePasswordChange,
+            Boolean sendWelcomeEmail,
+            Boolean requireMfa,
+            String accessToken
+    ) {}
 }

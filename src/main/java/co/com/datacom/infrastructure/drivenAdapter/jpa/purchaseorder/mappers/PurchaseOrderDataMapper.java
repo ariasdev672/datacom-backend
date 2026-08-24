@@ -71,12 +71,16 @@ public class PurchaseOrderDataMapper {
                 .build();
     }
 
-    private static Calendar dateToCalendar(java.util.Date date) {
+    public static Calendar toCalendar(java.util.Date date) {
         if (date == null)
             return null;
         Calendar cal = Calendar.getInstance();
         cal.setTime(date);
         return cal;
+    }
+
+    private static Calendar dateToCalendar(java.util.Date date) {
+        return toCalendar(date);
     }
 
     private static java.util.Date calendarToDate(Calendar cal) {

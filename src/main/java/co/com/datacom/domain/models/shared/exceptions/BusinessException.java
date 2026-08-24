@@ -15,7 +15,11 @@ public class BusinessException extends ApplicationException{
         INVALID_APROBADORES_LIST("", "Se requieren aprobadores", ""),
         SOLICITUD_NOT_FOUND("", "La solicitud indicada no existe!", ""),
         INVALID_AMOUNT_OR_DELIVERY_DATE("", "No hay fondos suficientes o está fuera del período de los proyectos relacionados!", ""),
+        INVALID_STATUS_TRANSITION("", "Transición de estado no permitida para el plan de abastecimiento!", "STATUS_TRANSITION_INVALID"),
         INVALID_JAC_DATA(FIELD_REQUIRED, "Los datos de la Jac son obligatorios!", "JAC_INVALID_FIELD"),
+        INVALID_COLABORADOR_NOMBRE(FIELD_REQUIRED, "El nombre completo del colaborador es obligatorio.", "COLABORADOR_NOMBRE_REQUIRED"),
+        INVALID_COLABORADOR_DOCUMENTO(FIELD_REQUIRED, "El número de documento del colaborador es obligatorio.", "COLABORADOR_DOCUMENTO_REQUIRED"),
+        INVALID_COLABORADOR_CORREO(FIELD_REQUIRED, "El correo electrónico del colaborador es obligatorio y debe ser válido.", "COLABORADOR_CORREO_INVALID"),
         ;
 
         private final String title;

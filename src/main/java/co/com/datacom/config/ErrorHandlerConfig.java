@@ -1,7 +1,9 @@
 package co.com.datacom.config;
 
+import co.com.datacom.domain.models.shared.exceptions.BusinessException;
 import co.com.datacom.exceptions.InvalidRequestServiceException;
 import co.com.datacom.exceptions.NotFoundException;
+import co.com.datacom.util.RubroBaseException;
 import co.com.datacom.util.WrapperResponse;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -30,6 +32,45 @@ public class ErrorHandlerConfig extends ResponseEntityExceptionHandler {
     public ResponseEntity<?> invalidRequestServiceException(InvalidRequestServiceException e, WebRequest request){
         WrapperResponse<?> response = new WrapperResponse<>(e.getMessage(), null);
         return new ResponseEntity<>(response, HttpStatus.BAD_REQUEST);
+    }
+
+    @ExceptionHandler(co.com.datacom.util.BusinessException.class)
+    public ResponseEntity<?> utilBusinessException(co.com.datacom.util.BusinessException e, WebRequest request) {
+        java.util.Map<String, Object> errorDetails = new java.util.HashMap<>();
+        errorDetails.put("code", e.getCode() != null ? e.getCode() : "BUSINESS_RULE_VIOLATION");
+        errorDetails.put("message", e.getMessage());
+
+        java.util.Map<String, Object> body = new java.util.HashMap<>();
+        body.put("error", errorDetails);
+
+        HttpStatus status = e.getHttpStatus() != null ? e.getHttpStatus() : HttpStatus.BAD_REQUEST;
+        return new ResponseEntity<>(body, status);
+    }
+
+    @ExceptionHandler(BusinessException.class)
+    public ResponseEntity<?> businessException(BusinessException e, WebRequest request) {
+        java.util.Map<String, Object> errorDetails = new java.util.HashMap<>();
+        errorDetails.put("code", e.getCode() != null ? e.getCode() : "BUSINESS_RULE_VIOLATION");
+        errorDetails.put("message", e.getMessage());
+
+        java.util.Map<String, Object> body = new java.util.HashMap<>();
+        body.put("error", errorDetails);
+
+        return new ResponseEntity<>(body, HttpStatus.BAD_REQUEST);
+    }
+
+    @ExceptionHandler(RubroBaseException.class)
+    public ResponseEntity<?> rubroBaseException(RubroBaseException e, WebRequest request) {
+        java.util.Map<String, Object> errorDetails = new java.util.HashMap<>();
+        errorDetails.put("code", e.getErrorCode() != null ? e.getErrorCode().getCode() : "RUBRO_ERROR");
+        errorDetails.put("message", e.getMessage());
+
+        java.util.Map<String, Object> body = new java.util.HashMap<>();
+        body.put("error", errorDetails);
+
+        HttpStatus status = (e instanceof co.com.datacom.util.RubroDatabaseException)
+                ? HttpStatus.CONFLICT : HttpStatus.BAD_REQUEST;
+        return new ResponseEntity<>(body, status);
     }
 
     @Override

@@ -30,6 +30,9 @@ public class SupplyOrderDataMapper {
                                 .cellphone(supplyOrder.getShippingAddress().getCellphone())
                                 .ciudad(supplyOrder.getShippingAddress().getCiudad())
                                 .departamento(supplyOrder.getShippingAddress().getDepartamento())
+                                .departamentoId(supplyOrder.getShippingAddress().getDepartamentoId())
+                                .departamentoNombre(supplyOrder.getShippingAddress().getDepartamentoNombre())
+                                .areaNombre(supplyOrder.getShippingAddress().getAreaNombre())
                                 .deliveryDate(supplyOrder.getShippingAddress().getDeliveryDate())
                                 .notes(supplyOrder.getNotes())
                                 .procurementAssigneeUserId(supplyOrder.getAssignment() == null ? null
@@ -68,6 +71,9 @@ public class SupplyOrderDataMapper {
                                 .deliveryDate(supplyOrderData.getDeliveryDate())
                                 .ciudad(supplyOrderData.getCiudad())
                                 .departamento(supplyOrderData.getDepartamento())
+                                .departamentoId(supplyOrderData.getDepartamentoId())
+                                .departamentoNombre(supplyOrderData.getDepartamentoNombre())
+                                .areaNombre(supplyOrderData.getAreaNombre())
                                 .build();
 
                 return SupplyOrder.builder()

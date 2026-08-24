@@ -122,6 +122,7 @@ public class WorkerPermissionService {
                 .id(w.getId())
                 .code(w.getCode())
                 .fullName(w.getFullName())
+                .email(w.getEmail())
                 .position(w.getPosition())
                 .department(w.getDepartment())
                 .active(w.getActive())

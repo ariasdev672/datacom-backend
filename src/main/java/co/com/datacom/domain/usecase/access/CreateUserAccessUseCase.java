@@ -3,6 +3,7 @@ package co.com.datacom.domain.usecase.access;
 import co.com.datacom.domain.models.access.AccessStatus;
 import co.com.datacom.domain.models.access.UserAccess;
 import co.com.datacom.domain.models.access.gateway.UserAccessRepository;
+import co.com.datacom.domain.models.access.gateway.UsernameRegistry;
 import co.com.datacom.domain.models.talentohumano.Colaborador;
 import co.com.datacom.domain.models.talentohumano.gateway.ColaboradorRepository;
 import lombok.RequiredArgsConstructor;
@@ -30,6 +31,7 @@ public class CreateUserAccessUseCase {
     private static final Logger log = LoggerFactory.getLogger(CreateUserAccessUseCase.class);
 
     private final UserAccessRepository userAccessRepository;
+    private final UsernameRegistry usernameRegistry;
     private final ColaboradorRepository colaboradorRepository;
     private final PasswordEncoder passwordEncoder;
     private final GenerateAccessTokenUseCase generateAccessTokenUseCase;
@@ -48,7 +50,7 @@ public class CreateUserAccessUseCase {
 
         // 3) Verificar username único
         String normalizedUsername = input.username().trim().toLowerCase();
-        if (userAccessRepository.existsByUsername(normalizedUsername)) {
+        if (usernameRegistry.exists(normalizedUsername)) {
             throw new BusinessException(409, "El username ya está en uso");
         }
 

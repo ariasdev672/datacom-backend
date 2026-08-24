@@ -6,6 +6,7 @@ import com.azure.identity.ClientSecretCredentialBuilder;
 import com.microsoft.graph.authentication.TokenCredentialAuthProvider;
 import com.microsoft.graph.models.*;
 import com.microsoft.graph.requests.GraphServiceClient;
+import org.springframework.boot.autoconfigure.condition.ConditionalOnExpression;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
 
@@ -14,6 +15,8 @@ import java.util.LinkedList;
 import java.util.List;
 
 @Service
+@ConditionalOnExpression(
+        "'${client-id:}' != '' && '${client-secret:}' != '' && '${tenant-id:}' != ''")
 public class O365Email implements EmailGateway {
     @Value("${client-id}")
     private String clientId;

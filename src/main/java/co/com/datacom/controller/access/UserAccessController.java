@@ -41,6 +41,7 @@ public class UserAccessController {
     private final GenerateAccessTokenUseCase generateTokenUseCase;
     private final GetAccessStatusUseCase getAccessStatusUseCase;
     private final CreateUserAccessUseCase createUserAccessUseCase;
+    private final UpdateUserAccessUseCase updateUserAccessUseCase;
 
     // ============================================================
     // 1) Buscar colaboradores SIN acceso aún (Paso 1)
@@ -80,8 +81,9 @@ public class UserAccessController {
     // ============================================================
     @GetMapping("/check-username")
     public ResponseEntity<UsernameAvailabilityDTO> checkUsername(
-            @RequestParam("username") String username) {
-        boolean available = checkUsernameUseCase.execute(username);
+            @RequestParam("username") String username,
+            @RequestParam(value = "excludeAccessId", required = false) Long excludeAccessId) {
+        boolean available = checkUsernameUseCase.execute(username, excludeAccessId);
         return ResponseEntity.ok(UsernameAvailabilityDTO.builder().available(available).build());
     }
 
@@ -136,7 +138,46 @@ public class UserAccessController {
     }
 
     // ============================================================
-    // 6) Estado de acceso de un colaborador
+    // 6) Actualizar credenciales de un acceso existente
+    // ============================================================
+    @PutMapping("/{accessId}")
+    public ResponseEntity<?> updateAccess(
+            @PathVariable("accessId") Long accessId,
+            @Valid @RequestBody UpdateAccessRequestDTO dto) {
+        try {
+            UpdateUserAccessUseCase.Result result = updateUserAccessUseCase.execute(
+                    new UpdateUserAccessUseCase.Input(
+                            accessId,
+                            dto.getUsername(),
+                            dto.getPassword(),
+                            dto.getAccessToken(),
+                            dto.getActive(),
+                            dto.getForcePasswordChange(),
+                            dto.getSendWelcomeEmail(),
+                            dto.getRequireMfa()
+                    )
+            );
+            UserAccess saved = result.access();
+            AccessCreatedResponseDTO body = AccessCreatedResponseDTO.builder()
+                    .id(saved.getId())
+                    .collaboratorId(saved.getCollaboratorId())
+                    .collaboratorName(result.collaboratorName())
+                    .username(saved.getUsername())
+                    .accessStatus(saved.getAccessStatus().name())
+                    .forcePasswordChange(saved.getForcePasswordChange())
+                    .emailSent(result.emailSent())
+                    .createdAt(saved.getCreatedAt())
+                    .build();
+            return ResponseEntity.ok(body);
+        } catch (UpdateUserAccessUseCase.BusinessException ex) {
+            Map<String, String> err = new HashMap<>();
+            err.put("error", ex.getMessage());
+            return ResponseEntity.status(HttpStatus.valueOf(ex.getStatus())).body(err);
+        }
+    }
+
+    // ============================================================
+    // 7) Estado de acceso de un colaborador
     // ============================================================
     @GetMapping("/collaborator/{collaboratorId}")
     public ResponseEntity<AccessStatusDTO> getStatusByCollaborator(
@@ -145,6 +186,12 @@ public class UserAccessController {
         return ResponseEntity.ok(AccessStatusDTO.builder()
                 .hasAccess(r.hasAccess())
                 .accessId(r.accessId())
+                .username(r.username())
+                .active(r.active())
+                .forcePasswordChange(r.forcePasswordChange())
+                .sendWelcomeEmail(r.sendWelcomeEmail())
+                .requireMfa(r.requireMfa())
+                .accessToken(r.accessToken())
                 .build());
     }
 

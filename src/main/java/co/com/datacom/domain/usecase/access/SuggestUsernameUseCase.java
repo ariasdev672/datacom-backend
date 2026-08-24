@@ -1,6 +1,6 @@
 package co.com.datacom.domain.usecase.access;
 
-import co.com.datacom.domain.models.access.gateway.UserAccessRepository;
+import co.com.datacom.domain.models.access.gateway.UsernameRegistry;
 import co.com.datacom.domain.models.talentohumano.Colaborador;
 import co.com.datacom.domain.models.talentohumano.gateway.ColaboradorRepository;
 import lombok.RequiredArgsConstructor;
@@ -23,7 +23,7 @@ import java.util.Optional;
 public class SuggestUsernameUseCase {
 
     private final ColaboradorRepository colaboradorRepository;
-    private final UserAccessRepository userAccessRepository;
+    private final UsernameRegistry usernameRegistry;
 
     public Result execute(String collaboratorId) {
         Colaborador c = colaboradorRepository.findAll().stream()
@@ -38,7 +38,7 @@ public class SuggestUsernameUseCase {
         String primary = (firstName + "." + lastName).toLowerCase();
         String alternative = (firstName.charAt(0) + "." + lastName).toLowerCase();
 
-        boolean available = !userAccessRepository.existsByUsername(primary);
+        boolean available = !usernameRegistry.exists(primary);
         return new Result(primary, alternative, available);
     }
 

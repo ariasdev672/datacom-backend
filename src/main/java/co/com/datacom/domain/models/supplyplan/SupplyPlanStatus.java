@@ -29,6 +29,6 @@ public enum SupplyPlanStatus {
     }
 
     public boolean canBeModified() {
-        return this == DRAFT || this == ACTIVE;
+        return this == DRAFT || this == ACTIVE || this == PENDING;
     }
 } 
