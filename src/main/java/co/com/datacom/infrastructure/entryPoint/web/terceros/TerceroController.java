@@ -2,6 +2,7 @@ package co.com.datacom.infrastructure.entryPoint.web.terceros;
 
 import co.com.datacom.domain.models.terceros.TerceroDomain;
 import co.com.datacom.domain.usecase.terceros.DeleteTerceroUseCase;
+import co.com.datacom.domain.usecase.terceros.GetTerceroByIdUseCase;
 import co.com.datacom.domain.usecase.terceros.GetTercerosUseCase;
 import co.com.datacom.domain.usecase.terceros.RegisterMassiveTercerosUseCase;
 import co.com.datacom.domain.usecase.terceros.RegisterTerceroUseCase;
@@ -27,6 +28,7 @@ public class TerceroController {
     private final RegisterTerceroUseCase registerTerceroUseCase;
     private final RegisterMassiveTercerosUseCase registerMassiveTercerosUseCase;
     private final GetTercerosUseCase getTercerosUseCase;
+    private final GetTerceroByIdUseCase getTerceroByIdUseCase;
     private final DeleteTerceroUseCase deleteTerceroUseCase;
     private final ResponseWriter writer;
 
@@ -188,6 +190,13 @@ public class TerceroController {
         var list = getTercerosUseCase.execute();
         log.info("Se encontraron {} terceros", list.size());
         return (ResponseEntity<ResponseDTO<?>>) (ResponseEntity<?>) writer.http200("Proveedores listados", list);
+    }
+
+    @GetMapping(value = "/{id}", produces = MediaType.APPLICATION_JSON_VALUE)
+    public ResponseEntity<ResponseDTO<?>> getById(@PathVariable String id) {
+        log.info("Consultando tercero por ID: {}", id);
+        var tercero = getTerceroByIdUseCase.execute(id);
+        return (ResponseEntity<ResponseDTO<?>>) (ResponseEntity<?>) writer.http200("Tercero encontrado", tercero);
     }
 
     @DeleteMapping(value = "/{id}")

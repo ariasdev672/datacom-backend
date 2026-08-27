@@ -55,7 +55,7 @@ public class SpringSecurityConfig {
                 // .requestMatchers("/api/supply-order/*").permitAll()
                 .requestMatchers("/api/users").permitAll()
                 .requestMatchers(HttpMethod.POST, "/api/v1/terceros").permitAll()
-                .requestMatchers(HttpMethod.GET, "/api/v1/terceros").permitAll()
+                .requestMatchers(HttpMethod.GET, "/api/v1/terceros", "/api/v1/terceros/*").permitAll()
                 .requestMatchers("/api/v1/solicitudes-terrestre/**").permitAll()
                 .requestMatchers(new AntPathRequestMatcher("/api/v1/cost-center/**")).permitAll()
                 .requestMatchers(new AntPathRequestMatcher("/api/v1/budget/**")).permitAll()

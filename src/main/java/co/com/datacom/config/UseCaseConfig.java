@@ -99,6 +99,7 @@ import co.com.datacom.domain.usecase.talentohumano.UpdateColaboradorUseCase;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import jakarta.validation.Validator;
 import co.com.datacom.domain.usecase.terceros.DeleteTerceroUseCase;
+import co.com.datacom.domain.usecase.terceros.GetTerceroByIdUseCase;
 import co.com.datacom.domain.usecase.terceros.GetTercerosUseCase;
 import co.com.datacom.domain.usecase.terceros.RegisterMassiveTercerosUseCase;
 import co.com.datacom.domain.usecase.terceros.RegisterTerceroUseCase;
@@ -506,6 +507,11 @@ public class UseCaseConfig {
     @Bean
     public GetTercerosUseCase getTercerosUseCase(TerceroDomainGateway gateway) {
         return new GetTercerosUseCase(gateway);
+    }
+
+    @Bean
+    public GetTerceroByIdUseCase getTerceroByIdUseCase(TerceroDomainGateway gateway) {
+        return new GetTerceroByIdUseCase(gateway);
     }
 
     @Bean
